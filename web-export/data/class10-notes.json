@@ -1,0 +1,692 @@
+{
+  "meta": {
+    "app": "SM GYAN",
+    "board": "MP Board / NCERT",
+    "classLevel": 10,
+    "languages": ["EN", "HI"],
+    "subjects": [
+      { "id": "Mathematics", "en": "Mathematics", "hi": "गणित" },
+      { "id": "Science", "en": "Science", "hi": "विज्ञान" },
+      { "id": "Social Science", "en": "Social Science", "hi": "सामाजिक विज्ञान" },
+      { "id": "Hindi", "en": "Hindi", "hi": "हिंदी" },
+      { "id": "English", "en": "English", "hi": "अंग्रेज़ी" },
+      { "id": "Sanskrit", "en": "Sanskrit", "hi": "संस्कृत" }
+    ]
+  },
+  "blueprints": [
+    {
+      "id": "mp_b_10_1",
+      "subject": { "en": "Mathematics", "hi": "गणित" },
+      "unitName": { "en": "Real Numbers & Polynomials", "hi": "वास्तविक संख्याएँ व बहुपद" },
+      "marks": 11,
+      "questionBreakdown": { "en": "4 MCQ + 2 Short + 1 Long", "hi": "4 वस्तुनिष्ठ + 2 लघु + 1 दीर्घ" }
+    },
+    {
+      "id": "mp_b_10_2",
+      "subject": { "en": "Mathematics", "hi": "गणित" },
+      "unitName": { "en": "Trigonometry & Heights", "hi": "त्रिकोणमिति एवं अनुप्रयोग" },
+      "marks": 12,
+      "questionBreakdown": { "en": "5 MCQ + 1 Short + 1 Long", "hi": "5 वस्तुनिष्ठ + 1 लघु + 1 दीर्घ" }
+    },
+    {
+      "id": "mp_b_10_3",
+      "subject": { "en": "Science", "hi": "विज्ञान" },
+      "unitName": { "en": "Chemical Reactions & Acids", "hi": "रासायनिक अभिक्रियाएँ व अम्ल" },
+      "marks": 13,
+      "questionBreakdown": { "en": "5 MCQ + 2 Short + 1 Analytical", "hi": "5 वस्तुनिष्ठ + 2 लघु + 1 विश्लेषणात्मक" }
+    },
+    {
+      "id": "mp_b_10_4",
+      "subject": { "en": "Science", "hi": "विज्ञान" },
+      "unitName": { "en": "Electricity & Light", "hi": "विद्युत एवं प्रकाश" },
+      "marks": 18,
+      "questionBreakdown": { "en": "6 MCQ + 2 Short + 2 Long", "hi": "6 वस्तुनिष्ठ + 2 लघु + 2 दीर्घ" }
+    },
+    {
+      "id": "mp_b_10_5",
+      "subject": { "en": "Social Science", "hi": "सामाजिक विज्ञान" },
+      "unitName": { "en": "History, Geo, Civics & Eco", "hi": "इतिहास, भूगोल, राजनीति व अर्थशास्त्र" },
+      "marks": 75,
+      "questionBreakdown": { "en": "30 MCQ + 12 Short + Map Work", "hi": "30 वस्तुनिष्ठ + 12 लघु + मानचित्र कार्य" }
+    },
+    {
+      "id": "mp_b_10_6",
+      "subject": { "en": "Hindi", "hi": "हिंदी" },
+      "unitName": { "en": "Kshitij, Kritika & Grammar", "hi": "क्षितिज, कृतिका, व्याकरण व निबंध" },
+      "marks": 75,
+      "questionBreakdown": { "en": "30 MCQ + Prose/Poetry + Essay/Letter", "hi": "30 वस्तुनिष्ठ + गद्य/पद्य + पत्र/निबंध" }
+    },
+    {
+      "id": "mp_b_10_7",
+      "subject": { "en": "English", "hi": "अंग्रेज़ी" },
+      "unitName": { "en": "Reading, Grammar, First Flight", "hi": "पठन, व्याकरण, लेखन व पाठ्यपुस्तक" },
+      "marks": 75,
+      "questionBreakdown": { "en": "Unseen Passage + Grammar + Writing + Text", "hi": "अपठित गद्यांश + व्याकरण + पत्र + प्रश्नोत्तर" }
+    },
+    {
+      "id": "mp_b_10_8",
+      "subject": { "en": "Sanskrit", "hi": "संस्कृत" },
+      "unitName": { "en": "Shemushi, Grammar & Shlokas", "hi": "शेमुषी, व्याकरण, श्लोक व निबंध" },
+      "marks": 75,
+      "questionBreakdown": { "en": "30 MCQ + Shloka + Translation + Essay", "hi": "30 वस्तुनिष्ठ + श्लोक + अनुवाद + निबंध" }
+    }
+  ],
+  "chapters": [
+    {
+      "id": "sch_10_math_1",
+      "subject": { "en": "Mathematics", "hi": "गणित" },
+      "chapterNumber": 1,
+      "title": { "en": "Real Numbers", "hi": "वास्तविक संख्याएँ" },
+      "summary": {
+        "en": "Learn the Fundamental Theorem of Arithmetic, prime factorization for HCF and LCM, and proofs of irrationality for numbers like √2, √3, and √5.",
+        "hi": "अंकगणित की आधारभूत प्रमेय, अभाज्य गुणनखंड द्वारा HCF व LCM निकालना तथा √2, √3, √5 जैसी अपरिमेय संख्याओं की सिद्धि सीखें।"
+      },
+      "keyPoints": [
+        { "en": "Every composite number can be expressed uniquely as a product of prime numbers.", "hi": "प्रत्येक भाज्य संख्या को अभाज्य संख्याओं के गुणनफल के रूप में अद्वितीय ढंग से लिखा जा सकता है।" },
+        { "en": "For any two positive integers a and b, HCF(a, b) × LCM(a, b) = a × b.", "hi": "किन्हीं दो धनात्मक पूर्णांकों a और b के लिए HCF(a, b) × LCM(a, b) = a × b होता है।" },
+        { "en": "If a prime p divides a², then p also divides a.", "hi": "यदि कोई अभाज्य संख्या p, a² को विभाजित करती है, तो p, a को भी विभाजित करेगी।" }
+      ],
+      "formulas": [
+        { "en": "HCF(a, b) × LCM(a, b) = a × b", "hi": "HCF(a, b) × LCM(a, b) = a × b" },
+        { "en": "HCF = lowest powers, LCM = highest powers", "hi": "HCF = न्यूनतम घात, LCM = अधिकतम घात" }
+      ],
+      "examTip": {
+        "en": "Proof that √2 or √5 is irrational is a recurring 3-mark MP Board question.",
+        "hi": "√2 या √5 को अपरिमेय सिद्ध करना एमपी बोर्ड का बार-बार पूछा जाने वाला 3 अंक का प्रश्न है।"
+      },
+      "estimatedMinutes": 25
+    },
+    {
+      "id": "sch_10_math_2",
+      "subject": { "en": "Mathematics", "hi": "गणित" },
+      "chapterNumber": 2,
+      "title": { "en": "Polynomials", "hi": "बहुपद" },
+      "summary": {
+        "en": "Understand geometrical meaning of zeroes of a polynomial and the relationship between zeroes and coefficients of quadratic polynomials.",
+        "hi": "बहुपद के शून्यकों का ज्यामितीय अर्थ और द्विघात बहुपद के शून्यकों व गुणांकों के बीच संबंध को समझें।"
+      },
+      "keyPoints": [
+        { "en": "Number of zeroes equals the number of times the graph intersects the x-axis.", "hi": "शून्यकों की संख्या वह संख्या है जितनी बार ग्राफ x-अक्ष को काटता है।" },
+        { "en": "For quadratic p(x) = ax² + bx + c, sum of zeroes α + β = -b/a and product αβ = c/a.", "hi": "द्विघात बहुपद ax² + bx + c के लिए α + β = -b/a और αβ = c/a होता है।" },
+        { "en": "A quadratic polynomial can be formed from zeroes using k[x² - (α+β)x + αβ].", "hi": "शून्यकों से द्विघात बहुपद k[x² - (α+β)x + αβ] सूत्र द्वारा बनाया जा सकता है।" }
+      ],
+      "formulas": [
+        { "en": "α + β = -b/a  |  αβ = c/a", "hi": "α + β = -b/a  |  αβ = c/a" },
+        { "en": "p(x) = x² - (Sum)x + (Product)", "hi": "p(x) = x² - (योग)x + (गुणनफल)" }
+      ],
+      "examTip": {
+        "en": "Always verify your zeroes by substituting sum and product back into the coefficient formulas.",
+        "hi": "उत्तर की जाँच हमेशा योग और गुणनफल के सूत्रों में मान रखकर अवश्य करें।"
+      },
+      "estimatedMinutes": 22
+    },
+    {
+      "id": "sch_10_math_4",
+      "subject": { "en": "Mathematics", "hi": "गणित" },
+      "chapterNumber": 4,
+      "title": { "en": "Quadratic Equations", "hi": "द्विघात समीकरण" },
+      "summary": {
+        "en": "Solve quadratic equations using factorization, completing the square, and the quadratic formula, and classify roots using the discriminant.",
+        "hi": "गुणनखंड, पूर्ण वर्ग विधि और द्विघात सूत्र द्वारा समीकरण हल करना और विविक्तकर (D) से मूलों की प्रकृति पहचानना।"
+      },
+      "keyPoints": [
+        { "en": "Standard form: ax² + bx + c = 0 where a ≠ 0.", "hi": "मानक रूप: ax² + bx + c = 0 जहाँ a ≠ 0।" },
+        { "en": "If D > 0, two distinct real roots; if D = 0, two equal real roots; if D < 0, no real roots.", "hi": "यदि D > 0 दो भिन्न वास्तविक मूल; D = 0 दो समान वास्तविक मूल; D < 0 कोई वास्तविक मूल नहीं।" }
+      ],
+      "formulas": [
+        { "en": "D = b² - 4ac", "hi": "D = b² - 4ac" },
+        { "en": "x = (-b ± √(b² - 4ac)) / 2a", "hi": "x = (-b ± √(b² - 4ac)) / 2a" }
+      ],
+      "examTip": {
+        "en": "Board exams frequently test nature of roots and train/age word problems from this chapter.",
+        "hi": "बोर्ड परीक्षा में मूलों की प्रकृति और रेलगाड़ी/आयु वाले प्रश्न अक्सर पूछे जाते हैं।"
+      },
+      "estimatedMinutes": 35
+    },
+    {
+      "id": "sch_10_math_7",
+      "subject": { "en": "Mathematics", "hi": "गणित" },
+      "chapterNumber": 7,
+      "title": { "en": "Coordinate Geometry", "hi": "निर्देशांक ज्यामिति" },
+      "summary": {
+        "en": "Compute distances between points on the Cartesian plane, find section points dividing a line segment internally, and locate midpoints.",
+        "hi": "कार्तीय तल पर दो बिंदुओं के बीच की दूरी, विभाजन सूत्र से आंतरिक विभाजन बिंदु तथा मध्य-बिंदु ज्ञात करना सीखें।"
+      },
+      "keyPoints": [
+        { "en": "Distance from the origin (0, 0) to (x, y) simplifies to √(x² + y²).", "hi": "मूल बिंदु (0, 0) से बिंदु (x, y) की दूरी √(x² + y²) होती है।" },
+        { "en": "Three points are collinear if the sum of two smaller distances equals the largest distance.", "hi": "तीन बिंदु संरेख होते हैं यदि दो छोटी दूरियों का योग सबसे बड़ी दूरी के बराबर हो।" },
+        { "en": "Midpoint formula is the special case of the section formula when m₁ : m₂ = 1 : 1.", "hi": "मध्य-बिंदु सूत्र विभाजन सूत्र का विशेष रूप है जहाँ m₁ : m₂ = 1 : 1 होता है।" }
+      ],
+      "formulas": [
+        { "en": "d = √[(x₂ - x₁)² + (y₂ - y₁)²]", "hi": "d = √[(x₂ - x₁)² + (y₂ - y₁)²]" },
+        { "en": "Midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)", "hi": "मध्य-बिंदु M = ((x₁+x₂)/2, (y₁+y₂)/2)" },
+        { "en": "Section: ((m₁x₂+m₂x₁)/(m₁+m₂), (m₁y₂+m₂y₁)/(m₁+m₂))", "hi": "विभाजन: ((m₁x₂+m₂x₁)/(m₁+m₂), (m₁y₂+m₂y₁)/(m₁+m₂))" }
+      ],
+      "examTip": {
+        "en": "Keep signs carefully inside parentheses when substituting negative coordinates.",
+        "hi": "ऋणात्मक निर्देशांक रखते समय कोष्ठक और चिह्नों का विशेष ध्यान रखें।"
+      },
+      "estimatedMinutes": 26
+    },
+    {
+      "id": "sch_10_math_8",
+      "subject": { "en": "Mathematics", "hi": "गणित" },
+      "chapterNumber": 8,
+      "title": { "en": "Introduction to Trigonometry", "hi": "त्रिकोणमिति का परिचय" },
+      "summary": {
+        "en": "Master the six trigonometric ratios, standard values for 0°, 30°, 45°, 60°, 90°, and the three core Pythagorean trigonometric identities.",
+        "hi": "छह त्रिकोणमितीय अनुपात, 0°, 30°, 45°, 60°, 90° के मानक मान तथा तीन प्रमुख त्रिकोणमितीय सर्वसमिकाएँ याद करें।"
+      },
+      "keyPoints": [
+        { "en": "In a right triangle: sinθ = Perpendicular/Hypotenuse, cosθ = Base/Hypotenuse, tanθ = P/B.", "hi": "समकोण त्रिभुज में: sinθ = लंब/कर्ण, cosθ = आधार/कर्ण, tanθ = लंब/आधार।" },
+        { "en": "Reciprocal pairs: sinθ ↔ cosecθ, cosθ ↔ secθ, tanθ ↔ cotθ.", "hi": "व्युत्क्रम युग्म: sinθ ↔ cosecθ, cosθ ↔ secθ, tanθ ↔ cotθ।" },
+        { "en": "Convert complex LHS expressions into sinθ and cosθ when proving identities.", "hi": "सर्वसमिकाएँ सिद्ध करते समय LHS को sinθ और cosθ में बदलना सबसे आसान तरीका है।" }
+      ],
+      "formulas": [
+        { "en": "sin²θ + cos²θ = 1", "hi": "sin²θ + cos²θ = 1" },
+        { "en": "1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ", "hi": "1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ" },
+        { "en": "tanθ = sinθ / cosθ", "hi": "tanθ = sinθ / cosθ" }
+      ],
+      "examTip": {
+        "en": "Memorize the standard trigonometric value table—it guarantees 4–6 easy marks in board MCQs.",
+        "hi": "त्रिकोणमितीय मान सारणी याद रखने से बोर्ड के वस्तुनिष्ठ प्रश्नों में 4–6 अंक पक्के हो जाते हैं।"
+      },
+      "estimatedMinutes": 35
+    },
+    {
+      "id": "sch_10_sci_1",
+      "subject": { "en": "Science", "hi": "विज्ञान" },
+      "chapterNumber": 1,
+      "title": { "en": "Chemical Reactions & Equations", "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण" },
+      "summary": {
+        "en": "Balance chemical equations and distinguish combination, decomposition, displacement, double displacement, oxidation-reduction, corrosion, and rancidity.",
+        "hi": "रासायनिक समीकरणों को संतुलित करना तथा संयोजन, वियोजन, विस्थापन, द्वि-विस्थापन, उपचयन-अपचयन, संक्षारण और विकृतगंधिता को समझें।"
+      },
+      "keyPoints": [
+        { "en": "A balanced chemical equation satisfies the Law of Conservation of Mass.", "hi": "संतुलित रासायनिक समीकरण द्रव्यमान संरक्षण नियम का पालन करता है।" },
+        { "en": "Exothermic reactions release heat (respiration); endothermic absorb heat (thermal decomposition).", "hi": "ऊष्माक्षेपी अभिक्रिया में ऊष्मा निकलती है (श्वसन); ऊष्माशोषी में ऊष्मा अवशोषित होती है।" },
+        { "en": "Oxidation is gain of O₂ or loss of H₂; reduction is loss of O₂ or gain of H₂.", "hi": "उपचयन में O₂ की वृद्धि या H₂ की कमी; अपचयन में O₂ की कमी या H₂ की वृद्धि होती है।" }
+      ],
+      "formulas": [
+        { "en": "2Mg + O₂ → 2MgO  (Combination)", "hi": "2Mg + O₂ → 2MgO  (संयोजन)" },
+        { "en": "CaCO₃(s) —Δ→ CaO(s) + CO₂(g)  (Decomposition)", "hi": "CaCO₃(s) —Δ→ CaO(s) + CO₂(g)  (वियोजन)" }
+      ],
+      "examTip": {
+        "en": "Write physical states (s, l, g, aq) when writing chemical equations in long answers.",
+        "hi": "दीर्घ उत्तरों में रासायनिक समीकरण के साथ भौतिक अवस्था (s, l, g, aq) जरूर लिखें।"
+      },
+      "estimatedMinutes": 28
+    },
+    {
+      "id": "sch_10_sci_2",
+      "subject": { "en": "Science", "hi": "विज्ञान" },
+      "chapterNumber": 2,
+      "title": { "en": "Acids, Bases and Salts", "hi": "अम्ल, क्षारक एवं लवण" },
+      "summary": {
+        "en": "Explore chemical properties of acids and bases, pH scale applications in daily life, and preparation/uses of key industrial salts.",
+        "hi": "अम्ल व क्षारक के गुण, दैनिक जीवन में pH का महत्व और प्रमुख लवणों (विरंजक चूर्ण, बेकिंग सोडा, धोने का सोडा, POP) के उपयोग सीखें।"
+      },
+      "keyPoints": [
+        { "en": "Acids give H⁺ ions in water (pH < 7); bases give OH⁻ ions (pH > 7); neutral is pH 7.", "hi": "अम्ल जल में H⁺ आयन (pH < 7) और क्षारक OH⁻ आयन (pH > 7) देते हैं; उदासीन pH = 7 है।" },
+        { "en": "Tooth decay begins when mouth pH falls below 5.5; acid rain has pH less than 5.6.", "hi": "मुँह का pH 5.5 से कम होने पर दंत क्षय और वर्षा का pH 5.6 से कम होने पर अम्लीय वर्षा होती है।" },
+        { "en": "Always add acid slowly to water with stirring, never water to concentrated acid.", "hi": "अम्ल को सदैव धीरे-धीरे जल में मिलाना चाहिए, जल को सांद्र अम्ल में कभी नहीं।" }
+      ],
+      "formulas": [
+        { "en": "Bleaching Powder: CaOCl₂  |  Baking Soda: NaHCO₃", "hi": "विरंजक चूर्ण: CaOCl₂  |  बेकिंग सोडा: NaHCO₃" },
+        { "en": "Washing Soda: Na₂CO₃·10H₂O  |  POP: CaSO₄·½H₂O", "hi": "धोने का सोडा: Na₂CO₃·10H₂O  |  POP: CaSO₄·½H₂O" }
+      ],
+      "examTip": {
+        "en": "Chemical formulas and two daily uses of POP, Baking Soda, and Bleaching Powder are board favorites.",
+        "hi": "POP, बेकिंग सोडा और विरंजक चूर्ण के सूत्र व दो उपयोग बोर्ड में अक्सर पूछे जाते हैं।"
+      },
+      "estimatedMinutes": 26
+    },
+    {
+      "id": "sch_10_sci_6",
+      "subject": { "en": "Science", "hi": "विज्ञान" },
+      "chapterNumber": 6,
+      "title": { "en": "Life Processes", "hi": "जैव प्रक्रम" },
+      "summary": {
+        "en": "Understand nutrition (photosynthesis & human digestion), aerobic vs anaerobic respiration, blood circulation, xylem/phloem transport, and nephron excretion.",
+        "hi": "पोषण (प्रकाश संश्लेषण व मानव पाचन), वायवीय/अवायवीय श्वसन, रक्त परिसंचरण, जाइलम-फ्लोएम परिवहन तथा उत्सर्जन तंत्र को समझें।"
+      },
+      "keyPoints": [
+        { "en": "Human heart has 4 chambers ensuring oxygenated and deoxygenated blood do not mix.", "hi": "मानव हृदय में 4 कोष्ठ होते हैं जिससे शुद्ध व अशुद्ध रक्त आपस में नहीं मिलते।" },
+        { "en": "Xylem transports water & minerals upward; phloem translocates food in both directions.", "hi": "जाइलम जल व खनिज का ऊपर परिवहन करता है; फ्लोएम भोजन का दोनों दिशाओं में स्थानांतरण करता है।" },
+        { "en": "Nephron is the structural and functional filtration unit of the human kidney.", "hi": "नेफ्रॉन मानव वृक्क (किडनी) की संरचनात्मक एवं क्रियात्मक इकाई है।" }
+      ],
+      "formulas": [
+        { "en": "6CO₂ + 12H₂O —Sunlight/Chlorophyll→ C₆H₁₂O₆ + 6O₂ + 6H₂O", "hi": "6CO₂ + 12H₂O —सूर्यप्रकाश/क्लोरोफिल→ C₆H₁₂O₆ + 6O₂ + 6H₂O" },
+        { "en": "Aerobic: 38 ATP (mitochondria) | Anaerobic: 2 ATP", "hi": "वायवीय: अधिक ऊर्जा (माइटोकॉन्ड्रिया) | अवायवीय: कम ऊर्जा" }
+      ],
+      "examTip": {
+        "en": "Practice labelled diagrams of stomata, human digestive system, heart, and nephron.",
+        "hi": "रंध्र, मानव पाचन तंत्र, हृदय और नेफ्रॉन के नामांकित चित्र का अभ्यास अवश्य करें।"
+      },
+      "estimatedMinutes": 34
+    },
+    {
+      "id": "sch_10_sci_10",
+      "subject": { "en": "Science", "hi": "विज्ञान" },
+      "chapterNumber": 10,
+      "title": { "en": "Light: Reflection & Refraction", "hi": "प्रकाश: परावर्तन तथा अपवर्तन" },
+      "summary": {
+        "en": "Learn spherical mirror and lens ray diagrams, New Cartesian sign convention, Snell's law of refraction, refractive index, and power of a lens.",
+        "hi": "गोलीय दर्पण व लेंस के किरण आरेख, चिह्न परिपाटी, स्नेल का नियम, अपवर्तनांक तथा लेंस की क्षमता (डाइऑप्टर) समझें।"
+      },
+      "keyPoints": [
+        { "en": "Convex mirror always forms virtual, erect, diminished images—used as rear-view mirror.", "hi": "उत्तल दर्पण सदैव आभासी, सीधा व छोटा प्रतिबिंब बनाता है, अतः पश्च-दृश्य दर्पण में प्रयुक्त होता है।" },
+        { "en": "Concave mirror is used in headlights, torches, and by dentists for enlarged erect views.", "hi": "अवतल दर्पण का उपयोग टॉर्च, हेडलाइट तथा दंत चिकित्सकों द्वारा बड़ा प्रतिबिंब देखने में होता है।" },
+        { "en": "Power of convex lens is positive (+D) and concave lens is negative (-D).", "hi": "उत्तल लेंस की क्षमता धनात्मक (+D) और अवतल लेंस की ऋणात्मक (-D) होती है।" }
+      ],
+      "formulas": [
+        { "en": "Mirror: 1/f = 1/v + 1/u  |  Lens: 1/f = 1/v - 1/u", "hi": "दर्पण: 1/f = 1/v + 1/u  |  लेंस: 1/f = 1/v - 1/u" },
+        { "en": "Snell's Law: n = sin i / sin r  |  Power P = 1 / f(m)", "hi": "स्नेल नियम: n = sin i / sin r  |  क्षमता P = 1 / f(मी.)" }
+      ],
+      "examTip": {
+        "en": "Always convert focal length from cm to meters before computing Power P = 100/f(cm).",
+        "hi": "क्षमता निकालते समय फोकस दूरी को मीटर में बदलें या सीधे P = 100 / f(cm) लगाएँ।"
+      },
+      "estimatedMinutes": 32
+    },
+    {
+      "id": "sch_10_sci_12",
+      "subject": { "en": "Science", "hi": "विज्ञान" },
+      "chapterNumber": 12,
+      "title": { "en": "Electricity & Ohm's Law", "hi": "विद्युत एवं ओम का नियम" },
+      "summary": {
+        "en": "Master electric current, potential difference, Ohm's law, series vs parallel resistor combinations, Joule heating, and electric power.",
+        "hi": "विद्युत धारा, विभवांतर, ओम का नियम, श्रेणी व समानांतर संयोजन, जूल का तापन नियम और विद्युत शक्ति को सरल ढंग से समझें।"
+      },
+      "keyPoints": [
+        { "en": "Ohm's law states V is directly proportional to I at constant temperature.", "hi": "नियत ताप पर किसी चालक में प्रवाहित धारा (I) विभवांतर (V) के समानुपाती होती है।" },
+        { "en": "In parallel circuits, voltage stays equal across branches and total resistance drops.", "hi": "समानांतर क्रम में विभवांतर समान रहता है तथा तुल्य प्रतिरोध कम हो जाता है।" }
+      ],
+      "formulas": [
+        { "en": "V = I × R", "hi": "V = I × R" },
+        { "en": "H = I²Rt  |  P = VI = I²R", "hi": "H = I²Rt  |  P = VI = I²R" },
+        { "en": "1/Rp = 1/R1 + 1/R2 + 1/R3", "hi": "1/Rp = 1/R1 + 1/R2 + 1/R3" }
+      ],
+      "examTip": {
+        "en": "Draw clean labelled circuit diagrams showing ammeter in series and voltmeter in parallel.",
+        "hi": "परिपथ चित्र में अमीटर को श्रेणी क्रम में और वोल्टमीटर को समानांतर क्रम में स्पष्ट दिखाएँ।"
+      },
+      "estimatedMinutes": 28
+    },
+    {
+      "id": "sch_10_sst_his_2",
+      "subject": { "en": "Social Science", "hi": "सामाजिक विज्ञान" },
+      "chapterNumber": 2,
+      "title": { "en": "Nationalism in India (History)", "hi": "भारत में राष्ट्रवाद (इतिहास)" },
+      "summary": {
+        "en": "Trace India's freedom struggle from Satyagraha, Rowlatt Act, and Jallianwala Bagh to the Non-Cooperation and Civil Disobedience Movements.",
+        "hi": "सत्याग्रह, रॉलेट एक्ट, जलियांवाला बाग हत्याकांड से लेकर असहयोग और सविनय अवज्ञा आंदोलन तक भारतीय स्वतंत्रता संग्राम को समझें।"
+      },
+      "keyPoints": [
+        { "en": "Mahatma Gandhi led early Satyagrahas at Champaran (1917), Kheda (1917), and Ahmedabad (1918).", "hi": "गांधीजी के प्रारंभिक सत्याग्रह: चंपारण (1917), खेड़ा (1917) और अहमदाबाद (1918)।" },
+        { "en": "Non-Cooperation Movement (1920) was withdrawn in Feb 1922 after the Chauri Chaura incident.", "hi": "चौरी-चौरा घटना (फरवरी 1922) के बाद गांधीजी ने असहयोग आंदोलन वापस ले लिया।" },
+        { "en": "Dandi March began on 12 March 1930 (78 volunteers, 240 miles) launching Civil Disobedience.", "hi": "दांडी यात्रा 12 मार्च 1930 को शुरू हुई और नमक कानून तोड़कर सविनय अवज्ञा आंदोलन प्रारंभ हुआ।" }
+      ],
+      "formulas": [
+        { "en": "1919: Rowlatt Act & Jallianwala Bagh | 1928: Simon Commission", "hi": "1919: रॉलेट एक्ट व जलियांवाला बाग | 1928: साइमन कमीशन" },
+        { "en": "1929: Purna Swaraj (Lahore) | 1930: Dandi March", "hi": "1929: पूर्ण स्वराज (लाहौर) | 1930: दांडी मार्च" }
+      ],
+      "examTip": {
+        "en": "Locate Champaran, Amritsar, Dandi, Nagpur, and Chauri Chaura on India's outline map.",
+        "hi": "भारत के मानचित्र पर चंपारण, अमृतसर, दांडी, नागपुर और चौरी-चौरा का अभ्यास करें।"
+      },
+      "estimatedMinutes": 25
+    },
+    {
+      "id": "sch_10_sst_geo_1",
+      "subject": { "en": "Social Science", "hi": "सामाजिक विज्ञान" },
+      "chapterNumber": 1,
+      "title": { "en": "Resources & Development (Geography)", "hi": "संसाधन एवं विकास (भूगोल)" },
+      "summary": {
+        "en": "Classify resources, understand sustainable development and Agenda 21, and compare India's major soil types and soil conservation methods.",
+        "hi": "संसाधनों का वर्गीकरण, सतत पोषणीय विकास, एजेंडा-21 तथा भारत की प्रमुख मृदाओं और मृदा संरक्षण के उपाय जानें।"
+      },
+      "keyPoints": [
+        { "en": "Alluvial soil is the most fertile and widespread soil in the Northern Plains of India.", "hi": "जलोढ़ मृदा भारत के उत्तरी मैदानों में सबसे उपजाऊ और विस्तृत मृदा है।" },
+        { "en": "Black (Regur) soil holds moisture well and is ideal for cotton cultivation (Deccan/MP).", "hi": "काली (रेगुर) मृदा नमी धारण करने में उत्तम है और कपास की खेती के लिए सर्वश्रेष्ठ है।" },
+        { "en": "Soil conservation methods include contour ploughing, terrace farming, and shelter belts.", "hi": "मृदा संरक्षण विधियाँ: समोच्च जुताई, सीढ़ीदार कृषि और रक्षक मेखलाएँ।" }
+      ],
+      "formulas": [
+        { "en": "Bhangar = Old alluvial | Khadar = New fertile alluvial", "hi": "बांगर = पुरानी जलोढ़ | खादर = नई उपजाऊ जलोढ़" },
+        { "en": "Rio Earth Summit = 1992 (Agenda 21)", "hi": "रियो पृथ्वी सम्मेलन = 1992 (एजेंडा-21)" }
+      ],
+      "examTip": {
+        "en": "Difference between Khadar & Bhangar and features of Black soil appear frequently in MP Board.",
+        "hi": "खादर-बांगर में अंतर और काली मृदा की विशेषताएँ एमपी बोर्ड में नियमित रूप से पूछी जाती हैं।"
+      },
+      "estimatedMinutes": 22
+    },
+    {
+      "id": "sch_10_sst_pol_1",
+      "subject": { "en": "Social Science", "hi": "सामाजिक विज्ञान" },
+      "chapterNumber": 1,
+      "title": { "en": "Power Sharing (Civics)", "hi": "सत्ता की साझेदारी (राजनीति)" },
+      "summary": {
+        "en": "Learn why power sharing keeps democracies stable through the contrasting examples of Belgium and Sri Lanka and the four forms of power sharing.",
+        "hi": "बेल्जियम और श्रीलंका के उदाहरणों से लोकतंत्र में सत्ता की साझेदारी का महत्व तथा इसके चारों रूपों को समझें।"
+      },
+      "keyPoints": [
+        { "en": "Belgium accommodated ethnic diversity via community government and equal cabinet representation.", "hi": "बेल्जियम ने समान प्रतिनिधित्व और सामुदायिक सरकार द्वारा विविधता का सम्मान किया।" },
+        { "en": "Sri Lanka adopted majoritarianism (1956 Sinhala Act), which resulted in civil conflict.", "hi": "श्रीलंका में बहुसंख्यकवाद (1956 सिंहली कानून) अपनाने से गृहयुद्ध की स्थिति उत्पन्न हुई।" },
+        { "en": "Horizontal sharing splits power among Legislature, Executive, and Judiciary (checks & balances).", "hi": "क्षैतिज वितरण: विधायिका, कार्यपालिका और न्यायपालिका के बीच शक्तियों का संतुलन।" }
+      ],
+      "formulas": [
+        { "en": "Prudential: Reduces conflict | Moral: Spirit of democracy", "hi": "युक्तिपरक तर्क: टकराव कम करता है | नैतिक तर्क: लोकतंत्र की आत्मा" }
+      ],
+      "examTip": {
+        "en": "Prepare a crisp 4-point answer differentiating horizontal and vertical power sharing.",
+        "hi": "सत्ता के क्षैतिज और ऊर्ध्वाधर वितरण में अंतर के 4 स्पष्ट बिंदु तैयार रखें।"
+      },
+      "estimatedMinutes": 18
+    },
+    {
+      "id": "sch_10_sst_eco_1",
+      "subject": { "en": "Social Science", "hi": "सामाजिक विज्ञान" },
+      "chapterNumber": 1,
+      "title": { "en": "Development (Economics)", "hi": "विकास (अर्थशास्त्र)" },
+      "summary": {
+        "en": "Compare countries using Per Capita Income (World Bank) and Human Development Index (UNDP), BMI calculation, and sustainable development.",
+        "hi": "प्रति व्यक्ति आय (विश्व बैंक), मानव विकास सूचकांक (UNDP), BMI गणना और सतत विकास के आधार पर देशों की तुलना सीखें।"
+      },
+      "keyPoints": [
+        { "en": "People seek mixed goals: higher income plus equality, freedom, security, and clean air.", "hi": "विकास के लिए लोग आय के साथ समानता, सुरक्षा, स्वतंत्रता और स्वच्छ वातावरण भी चाहते हैं।" },
+        { "en": "World Bank uses only Per Capita Income; UNDP HDI adds Literacy/Schooling & Life Expectancy.", "hi": "विश्व बैंक केवल प्रति व्यक्ति आय देखता है, जबकि UNDP स्वास्थ्य और शिक्षा भी जोड़ता है।" },
+        { "en": "BMI below 18.5 indicates undernourishment; above 25 indicates overweight.", "hi": "18.5 से कम BMI कुपोषण और 25 से अधिक अधिक वजन दर्शाता है।" }
+      ],
+      "formulas": [
+        { "en": "Per Capita Income = Total National Income / Total Population", "hi": "प्रति व्यक्ति आय = कुल राष्ट्रीय आय / कुल जनसंख्या" },
+        { "en": "BMI = Weight (kg) / [Height (m)]²", "hi": "BMI = वजन (किग्रा) / [ऊँचाई (मीटर)]²" }
+      ],
+      "examTip": {
+        "en": "Highlight the difference between World Bank and UNDP development criteria in 3-mark answers.",
+        "hi": "3 अंक के उत्तर में विश्व बैंक और UNDP के विकास मानदंडों का अंतर अवश्य लिखें।"
+      },
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "sch_10_hin_1",
+      "subject": { "en": "Hindi", "hi": "हिंदी" },
+      "chapterNumber": 1,
+      "title": { "en": "Surdas Ke Pad (Kshitij)", "hi": "सूरदास के पद (क्षितिज भाग-2)" },
+      "summary": {
+        "en": "Explore the emotional devotion (Bhakti) of the Gopis toward Shri Krishna from Sur Sagar's Bhramargeet in Braj Bhasha.",
+        "hi": "सूरसागर के भ्रमरगीत से लिए गए पदों में गोपियों के कृष्ण प्रेम, उद्धव पर व्यंग्य और ब्रजभाषा की कोमलता को समझें।"
+      },
+      "keyPoints": [
+        { "en": "Gopis call Uddhav 'Bhadbhagi' ironically because he stays untouched by Krishna's love.", "hi": "गोपियाँ उद्धव को व्यंग्य में 'बड़भागी' कहती हैं क्योंकि वे कृष्ण प्रेम के बंधन से अछूते हैं।" },
+        { "en": "Metaphors used: lotus leaf in water, oil pot in water, and ants stuck to jaggery.", "hi": "उपमाएँ: जल में कमल का पत्ता, तेल की गागर और गुड़ से चिपटी चींटी।" },
+        { "en": "Language is sweet Braj Bhasha with Viyog Shringar Ras and Anupras/Upama Alankar.", "hi": "भाषा मधुर ब्रजभाषा है तथा वियोग शृंगार रस व अनुप्रास, उपमा और दृष्टांत अलंकार प्रयुक्त हैं।" }
+      ],
+      "formulas": [
+        { "en": "Poet: Mahakavi Surdas | Source: Sur Sagar (Bhramargeet)", "hi": "कवि: महाकवि सूरदास | ग्रंथ: सूरसागर (भ्रमरगीत)" }
+      ],
+      "examTip": {
+        "en": "Practice Sandarbh–Prasang–Vyakhya (Reference, Context, Meaning) with one neat line on Vishesh.",
+        "hi": "संदर्भ-प्रसंग-व्याख्या लिखते समय अंत में 'विशेष' (भाषा, रस, अलंकार) अवश्य लिखें।"
+      },
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "sch_10_hin_2",
+      "subject": { "en": "Hindi", "hi": "हिंदी" },
+      "chapterNumber": 2,
+      "title": { "en": "Ram-Lakshman-Parashuram Samvad", "hi": "राम-लक्ष्मण-परशुराम संवाद" },
+      "summary": {
+        "en": "Study Tulsidas's Ramcharitmanas dialogue during Sita Swayamvar showcasing Ram's humility, Lakshman's sharp wit, and Parashuram's anger.",
+        "hi": "तुलसीदास कृत रामचरितमानस के इस प्रसंग में श्रीराम की विनम्रता, लक्ष्मण का व्यंग्य और परशुराम के क्रोध का काव्य सौंदर्य जानें।"
+      },
+      "keyPoints": [
+        { "en": "Lord Ram calmly pacifies Parashuram by humbly claiming the breaker of Shiva's bow is his servant.", "hi": "श्रीराम विनम्रता से कहते हैं कि शिव-धनुष तोड़ने वाला उनका ही कोई सेवक होगा।" },
+        { "en": "Lakshman responds fearlessly with humour and logic, citing courage of the Raghukul lineage.", "hi": "लक्ष्मण निडरता और तर्कपूर्ण व्यंग्य से रघुकुल की वीरता का परिचय देते हैं।" },
+        { "en": "Composed in Awadhi language using Chaupai and Doha meters with Vir and Raudra Ras.", "hi": "अवधी भाषा में चौपाई व दोहा छंद तथा वीर एवं रौद्र रस का सुंदर प्रयोग है।" }
+      ],
+      "formulas": [
+        { "en": "Poet: Goswami Tulsidas | Language: Awadhi | Meter: Chaupai-Doha", "hi": "कवि: गोस्वामी तुलसीदास | भाषा: अवधी | छंद: चौपाई-दोहा" }
+      ],
+      "examTip": {
+        "en": "Remember Lakshman's key argument contrasting brave warriors and boasting cowards.",
+        "hi": "सच्चे वीर और कायर के बीच लक्ष्मण द्वारा बताए गए अंतर का प्रश्न बोर्ड में अत्यंत महत्वपूर्ण है।"
+      },
+      "estimatedMinutes": 22
+    },
+    {
+      "id": "sch_10_hin_3",
+      "subject": { "en": "Hindi", "hi": "हिंदी" },
+      "chapterNumber": 10,
+      "title": { "en": "Netaji Ka Chashma (Gadya)", "hi": "नेताजी का चश्मा (गद्य खंड)" },
+      "summary": {
+        "en": "Read Swayam Prakash's touching story proving true patriotism lives in ordinary citizens like Captain Chashmewala and village children.",
+        "hi": "स्वयं प्रकाश की यह कहानी बताती है कि देशभक्ति केवल सीमा पर नहीं, बल्कि कैप्टन चश्मेवाले और बच्चों जैसे आम नागरिकों में भी जीवित रहती है।"
+      },
+      "keyPoints": [
+        { "en": "Haldaar Saheb notices a real spectacle changing periodically on Subhas Chandra Bose's stone statue.", "hi": "हालदार साहब देखते हैं कि नेताजी की संगमरमर की मूर्ति पर हर बार असली चश्मा बदला रहता है।" },
+        { "en": "Captain Chashmewala honours Netaji by fitting spectacles on the eyeless statue from his own stock.", "hi": "कैप्टन चश्मेवाला नेताजी के प्रति सम्मान दिखाने हेतु मूर्ति पर चश्मा लगाता था।" },
+        { "en": "At the end, children putting a sarkanda (reed) spectacle on the statue restores hope in youth.", "hi": "अंत में बच्चों द्वारा सरकंडे का चश्मा लगाना नई पीढ़ी में देशभक्ति की आशा जगाता है।" }
+      ],
+      "formulas": [
+        { "en": "Author: Swayam Prakash | Theme: Everyday Patriotism", "hi": "लेखक: स्वयं प्रकाश | मूल भाव: आम नागरिक की देशभक्ति" }
+      ],
+      "examTip": {
+        "en": "Prepare character sketches of Haldaar Saheb, Paanwala, and Captain Chashmewala.",
+        "hi": "हालदार साहब, पानवाला और कैप्टन चश्मेवाले का चरित्र-चित्रण अवश्य याद रखें।"
+      },
+      "estimatedMinutes": 18
+    },
+    {
+      "id": "sch_10_hin_4",
+      "subject": { "en": "Hindi", "hi": "हिंदी" },
+      "chapterNumber": 14,
+      "title": { "en": "Hindi Grammar: Sandhi, Samas & Ras", "hi": "हिंदी व्याकरण: संधि, समास एवं रस" },
+      "summary": {
+        "en": "Quick revision of MP Board Class 10 high-scoring grammar: Sandhi, 6 types of Samas, major Ras with Sthayi Bhav, and Alankar.",
+        "hi": "एमपी बोर्ड कक्षा 10 की उच्च अंक देने वाली हिंदी व्याकरण: संधि, समास के 6 भेद, प्रमुख रस व स्थायी भाव तथा अलंकार।"
+      },
+      "keyPoints": [
+        { "en": "6 Samas types: Avyayibhav, Tatpurush, Karmadharaya, Dvigu, Dvandva, and Bahuvrihi.", "hi": "समास के 6 भेद: अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु, द्वंद्व और बहुव्रीहि।" },
+        { "en": "Key Sthayi Bhav: Shringar (Rati), Vir (Utsah), Karun (Shok), Hasya (Has), Raudra (Krodh).", "hi": "प्रमुख स्थायी भाव: शृंगार (रति), वीर (उत्साह), करुण (शोक), हास्य (हास), रौद्र (क्रोध)।" },
+        { "en": "Key Alankar: Anupras (sound repetition), Upama (sa-si-sam), Utpreksha (manu-mano), Rupak.", "hi": "अलंकार: अनुप्रास (वर्ण आवृत्ति), उपमा (सा-सी-सम), उत्प्रेक्षा (मनु-मानो), रूपक।" }
+      ],
+      "formulas": [
+        { "en": "रस सूत्र (भरतमुनि): विभावानुभावव्यभिचारिसंयोगाद् रसनिष्पत्तिः", "hi": "रस सूत्र: विभाव, अनुभाव और संचारी भाव के संयोग से रस उत्पन्न होता है।" },
+        { "en": "उदाहरण: चौराहा (द्विगु) | माता-पिता (द्वंद्व) | दशानन (बहुव्रीहि)", "hi": "उदाहरण: चौराहा (द्विगु) | माता-पिता (द्वंद्व) | दशानन (बहुव्रीहि)" }
+      ],
+      "examTip": {
+        "en": "Grammar accounts for 16–20 crisp marks in MP Board; revise Sthayi Bhav & Sandhi pairs daily.",
+        "hi": "व्याकरण से बोर्ड में लगभग 16–20 अंक के सीधे प्रश्न आते हैं, इसे रोज़ दोहराएँ।"
+      },
+      "estimatedMinutes": 24
+    },
+    {
+      "id": "sch_10_eng_1",
+      "subject": { "en": "English", "hi": "अंग्रेज़ी" },
+      "chapterNumber": 1,
+      "title": { "en": "A Letter to God", "hi": "अ लेटर टू गॉड (ईश्वर को पत्र)" },
+      "summary": {
+        "en": "Read G.L. Fuentes's classic story about Lencho, a hardworking farmer whose unwavering faith in God leads to an ironic twist.",
+        "hi": "जी.एल. फ्यूएंटेस की यह कहानी किसान लेंचो के अटूट ईश्वर-विश्वास और डाकघर कर्मचारियों की मानवीय दयालुता को दर्शाती है।"
+      },
+      "keyPoints": [
+        { "en": "Hailstones completely destroyed Lencho's cornfield, leaving him desperate for help.", "hi": "ओलावृष्टि ने लेंचो की मक्के की फसल को पूरी तरह नष्ट कर दिया।" },
+        { "en": "He wrote a letter asking God for 100 pesos; the postmaster kindly collected 70 pesos.", "hi": "उसने ईश्वर से 100 पेसो माँगे; पोस्टमास्टर ने कर्मचारियों की मदद से 70 पेसो इकट्ठा कर भेजे।" },
+        { "en": "Irony: Lencho thanked God yet called the generous post office staff 'a bunch of crooks'.", "hi": "व्यंग्य: लेंचो ने मदद करने वाले डाक कर्मचारियों को ही 'ठगों का समूह' समझ लिया।" }
+      ],
+      "formulas": [
+        { "en": "Author: G.L. Fuentes | Metaphor: Raindrops compared to new coins", "hi": "लेखक: जी.एल. फ्यूएंटेस | रूपक: वर्षा की बूँदों की तुलना सिक्कों से" }
+      ],
+      "examTip": {
+        "en": "Prepare the 2-part question: 'Why did the postmaster send money?' and 'Why did Lencho get angry?'",
+        "hi": "दोनों प्रश्न तैयार रखें: पोस्टमास्टर ने पैसे क्यों भेजे और लेंचो नाराज़ क्यों हुआ?"
+      },
+      "estimatedMinutes": 18
+    },
+    {
+      "id": "sch_10_eng_2",
+      "subject": { "en": "English", "hi": "अंग्रेज़ी" },
+      "chapterNumber": 2,
+      "title": { "en": "Nelson Mandela: Long Walk to Freedom", "hi": "नेल्सन मंडेला: स्वतंत्रता की लंबी यात्रा" },
+      "summary": {
+        "en": "Learn from Nelson Mandela's historic 1994 inauguration speech ending apartheid in South Africa and his message on courage and twin obligations.",
+        "hi": "दक्षिण अफ्रीका में रंगभेद समाप्ति पर नेल्सन मंडेला के 1994 के ऐतिहासिक भाषण से साहस, स्वतंत्रता और दोहरे कर्तव्यों को समझें।"
+      },
+      "keyPoints": [
+        { "en": "Inauguration occurred on 10 May 1994 at the Union Buildings amphitheatre in Pretoria.", "hi": "शपथ समारोह 10 मई 1994 को प्रिटोरिया की यूनियन बिल्डिंग में आयोजित हुआ।" },
+        { "en": "Courage is not the absence of fear, but the triumph over it.", "hi": "साहस का अर्थ भय का अभाव नहीं, बल्कि भय पर विजय प्राप्त करना है।" },
+        { "en": "Every person has twin obligations: one to family, and one to community and country.", "hi": "प्रत्येक व्यक्ति के दो कर्तव्य हैं: पहला परिवार के प्रति और दूसरा समाज व देश के प्रति।" }
+      ],
+      "formulas": [
+        { "en": "Theme: Freedom is indivisible | Both oppressor & oppressed need liberation", "hi": "मूल विचार: स्वतंत्रता अविभाज्य है; शोषक व शोषित दोनों को मुक्ति चाहिए।" }
+      ],
+      "examTip": {
+        "en": "Quote Mandela's exact line on courage in 3-mark answers to impress examiners.",
+        "hi": "3 अंक के उत्तर में साहस पर मंडेला का सटीक वाक्य लिखने से अच्छे अंक मिलते हैं।"
+      },
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "sch_10_eng_3",
+      "subject": { "en": "English", "hi": "अंग्रेज़ी" },
+      "chapterNumber": 3,
+      "title": { "en": "Two Stories About Flying", "hi": "उड़ान के बारे में दो कहानियाँ" },
+      "summary": {
+        "en": "Compare 'His First Flight' (a young seagull overcoming fear) and 'Black Aeroplane' (a mysterious pilot guiding a storm-lost flyer safely).",
+        "hi": "'हिज फर्स्ट फ्लाइट' (छोटे सीगल द्वारा भय पर जीत) और 'ब्लैक एरोप्लेन' (तूफान में रहस्यमयी मदद) का सार समझें।"
+      },
+      "keyPoints": [
+        { "en": "The young seagull's hunger drove him to dive at his mother's fish, sparking his first flight.", "hi": "भूख के कारण छोटा सीगल मछली की ओर झपटा और अपनी पहली उड़ान भरी।" },
+        { "en": "In 'Black Aeroplane', the narrator risks flying his Dakota into storm clouds to reach England.", "hi": "'ब्लैक एरोप्लेन' में पायलट अपने डकोटा विमान को तूफानी बादलों के बीच ले जाता है।" },
+        { "en": "A ghostly black aeroplane with no lights guides him down safely; radar shows no other plane.", "hi": "बिना रोशनी वाला काला विमान उसे सुरक्षित उतारता है, जबकि रडार पर कोई दूसरा विमान नहीं था।" }
+      ],
+      "formulas": [
+        { "en": "Authors: Liam O'Flaherty (I) | Frederick Forsyth (II)", "hi": "लेखक: लियाम ओ'फ्लैहर्टी (I) | फ्रेडरिक फोर्सिथ (II)" }
+      ],
+      "examTip": {
+        "en": "Highlight how family motivation and self-belief overcome hesitation in both stories.",
+        "hi": "दोनों कहानियों में आत्मविश्वास और धैर्य से कठिन स्थिति पार करने का संदेश लिखें।"
+      },
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "sch_10_eng_4",
+      "subject": { "en": "English", "hi": "अंग्रेज़ी" },
+      "chapterNumber": 12,
+      "title": { "en": "English Grammar: Tenses & Voice", "hi": "अंग्रेज़ी व्याकरण: काल एवं वाच्य" },
+      "summary": {
+        "en": "Master MP Board 'Do as directed' essentials: Tense structures, Active-to-Passive Voice conversion, Modals, and Determiners.",
+        "hi": "एमपी बोर्ड के 'Do as directed' प्रश्न हेतु Tense संरचना, Active-Passive Voice, Modals और Determiners की त्वरित पुनरावृत्ति।"
+      },
+      "keyPoints": [
+        { "en": "In Passive Voice, the verb always uses a 'be' form + Past Participle (V3).", "hi": "Passive Voice में हमेशा 'be' रूप के साथ क्रिया का तीसरा रूप (V3) आता है।" },
+        { "en": "Use 'since' for a point of time (since 2020) and 'for' for duration (for 3 hours).", "hi": "निश्चित समय के लिए 'since' और अवधि के लिए 'for' का प्रयोग करें।" },
+        { "en": "Simple Present third-person singular subjects take -s/-es (He writes, She goes).", "hi": "Simple Present में एकवचन कर्ता (He/She/It) के साथ क्रिया में -s/-es लगता है।" }
+      ],
+      "formulas": [
+        { "en": "Active: Sub + V2 + Obj  →  Passive: Obj + was/were + V3 + by Sub", "hi": "Active: Sub + V2 + Obj  →  Passive: Obj + was/were + V3 + by Sub" },
+        { "en": "Unless = If ... not  |  Too ... to = So ... that ... cannot", "hi": "Unless = If ... not  |  Too ... to = So ... that ... cannot" }
+      ],
+      "examTip": {
+        "en": "Practice converting 'So...that' ↔ 'Too...to' and 'If...not' ↔ 'Unless' every week.",
+        "hi": "'So...that' ↔ 'Too...to' तथा 'If...not' ↔ 'Unless' के नियम हर सप्ताह दोहराएँ।"
+      },
+      "estimatedMinutes": 25
+    },
+    {
+      "id": "sch_10_san_1",
+      "subject": { "en": "Sanskrit", "hi": "संस्कृत" },
+      "chapterNumber": 1,
+      "title": { "en": "Shuchiparyavaranam (Shemushi)", "hi": "शुचिपर्यावरणम् (शेमुषी भाग-2)" },
+      "summary": {
+        "en": "Learn Prof. Haridatta Sharma's ecological poem highlighting urban pollution and the urgent need to protect clean nature.",
+        "hi": "प्रो. हरिदत्त शर्मा रचित इस पाठ में महानगरीय प्रदूषण की चिंता और शुद्ध पर्यावरण (प्रकृति की शरण) का महत्व बताया गया है।"
+      },
+      "keyPoints": [
+        { "en": "Iron wheels (vehicles) run day and night in cities, crushing body and mind.", "hi": "महानगरों में दिन-रात चलता लोहे का चक्र (वाहन) शरीर और मन को सुखा रहा है।" },
+        { "en": "Pure air, clean water, and fresh food are polluted by smoke and noise.", "hi": "धुएँ और शोर के कारण वायुमंडल, जल, भक्ष्य पदार्थ और धरातल दूषित हो चुके हैं।" },
+        { "en": "The poet wishes to go to serene forests where birds chirp and rivers flow cleanly.", "hi": "कवि पक्षियों की ध्वनि और स्वच्छ जल से युक्त प्राकृतिक वन में शांति की कामना करता है।" }
+      ],
+      "formulas": [
+        { "en": "पर्याय: अनलम् = अग्निः | सलिलम् = जलम् | दुर्वहम् = कठिनम्", "hi": "पर्याय: अनलम् = अग्निः | सलिलम् = जलम् | दुर्वहम् = कठिनम्" },
+        { "en": "संधि: प्रकृतिरेव = प्रकृतिः + एव | स्यान्नैव = स्यात् + न + एव", "hi": "संधि: प्रकृतिरेव = प्रकृतिः + एव | स्यान्नैव = स्यात् + न + एव" }
+      ],
+      "examTip": {
+        "en": "Memorize one-word answers (एकपदेन उत्तरत) and Sandhi splits from this first chapter.",
+        "hi": "प्रथम पाठ से एकपदेन उत्तर और संधि-विच्छेद बोर्ड में लगभग हर वर्ष पूछे जाते हैं।"
+      },
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "sch_10_san_2",
+      "subject": { "en": "Sanskrit", "hi": "संस्कृत" },
+      "chapterNumber": 2,
+      "title": { "en": "Budhirbalavati Sada", "hi": "बुद्धिर्बलवती सदा (पाठ-2)" },
+      "summary": {
+        "en": "Adapted from Shukasaptati, this lively story shows how clever Buddhimati outsmarts a fierce tiger using presence of mind.",
+        "hi": "शुकसप्तति से ली गई इस कथा में चतुर स्त्री बुद्धिमती अपनी बुद्धि से भयंकर बाघ को डराकर बच्चों की रक्षा करती है।"
+      },
+      "keyPoints": [
+        { "en": "Buddhimati walked to her father's house with two sons through a dense forest.", "hi": "बुद्धिमती अपने दो पुत्रों के साथ घने जंगल से होकर पिता के घर जा रही थी।" },
+        { "en": "Seeing a tiger, she scolded her sons loudly for fighting over who gets to eat the tiger.", "hi": "बाघ को देखकर उसने बेटों को चपत लगाकर कहा—अभी एक बाघ बाँटकर खा लो, बाद में दूसरा।" },
+        { "en": "Believing her to be 'Vyaghramari' (tiger-killer), the terrified tiger fled.", "hi": "उसे 'व्याघ्रमारी' मानकर डरा हुआ बाघ जंगल की ओर भाग गया।" }
+      ],
+      "formulas": [
+        { "en": "संधि: बुद्धिर्बलवती = बुद्धिः + बलवती | व्याघ्रोऽपि = व्याघ्रः + अपि", "hi": "संधि: बुद्धिर्बलवती = बुद्धिः + बलवती | व्याघ्रोऽपि = व्याघ्रः + अपि" }
+      ],
+      "examTip": {
+        "en": "Prepare the moral: 'बुद्धिर्बलवती तन्वि सर्वकार्येषु सर्वदा' (Wisdom is always stronger).",
+        "hi": "कथा की शिक्षा और प्रमुख विलोम/पर्याय शब्द (बुद्धिमती, भयाकुलः, शृगालः) अवश्य तैयार करें।"
+      },
+      "estimatedMinutes": 18
+    },
+    {
+      "id": "sch_10_san_3",
+      "subject": { "en": "Sanskrit", "hi": "संस्कृत" },
+      "chapterNumber": 6,
+      "title": { "en": "Subhashitani (Golden Verses)", "hi": "सुभाषितानि (पाठ-6)" },
+      "summary": {
+        "en": "Understand timeless Sanskrit shlokas on hard work, avoiding laziness, valuing virtue, patience in adversity, and wise speech.",
+        "hi": "आलस्य त्याग, परिश्रम, गुणों के महत्व, क्रोध से हानि और मधुर वचन पर आधारित अनमोल संस्कृत श्लोकों का अर्थ समझें।"
+      },
+      "keyPoints": [
+        { "en": "Laziness (आलस्यम्) is the greatest enemy dwelling inside the human body.", "hi": "आलस्य मनुष्य के शरीर में स्थित सबसे बड़ा शत्रु है।" },
+        { "en": "Hard work (उद्यमः) is the true friend; nobody who works sincerely ever suffers ruin.", "hi": "परिश्रम जैसा कोई मित्र नहीं, जिसे करके मनुष्य कभी दुःखी नहीं होता।" },
+        { "en": "True greatness stays calm in both prosperity and adversity, like the rising and setting sun.", "hi": "महान व्यक्ति संपत्ति और विपत्ति दोनों में सूर्य की भाँति एकसमान रहते हैं।" }
+      ],
+      "formulas": [
+        { "en": "श्लोक: आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः।", "hi": "श्लोक: आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः।" }
+      ],
+      "examTip": {
+        "en": "Memorize any two Subhashitani shlokas neatly—writing two shlokas gives 4 guaranteed marks.",
+        "hi": "दो श्लोक शुद्ध रूप से कंठस्थ रखें; एमपी बोर्ड प्रश्न-पत्र में इसके 4 अंक निश्चित होते हैं।"
+      },
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "sch_10_san_4",
+      "subject": { "en": "Sanskrit", "hi": "संस्कृत" },
+      "chapterNumber": 12,
+      "title": { "en": "Sanskrit Grammar: Sandhi, Samas & Pratyaya", "hi": "संस्कृत व्याकरण: संधि, समास व प्रत्यय" },
+      "summary": {
+        "en": "Essential MP Board Class 10 Sanskrit grammar rules: Swar/Vyanjan/Visarga Sandhi, Samas vigraha, Ktvā/Tumun/Lyap/Ktā Pratyaya, and Avyaya.",
+        "hi": "एमपी बोर्ड संस्कृत हेतु स्वर-व्यंजन-विसर्ग संधि, समास विग्रह, प्रमुख प्रत्यय (क्त्वा, तुमुन्, ल्यप्, क्त) और अव्यय शब्दों का अभ्यास।"
+      },
+      "keyPoints": [
+        { "en": "Ktvā (-त्वा) and Lyap (-य) mean 'having done' (e.g., पठित्वा = having read, आगत्य = having come).", "hi": "क्त्वा (-त्वा) तथा ल्यप् (-य) का अर्थ 'करके' होता है (जैसे पठित्वा, आगत्य)।" },
+        { "en": "Tumun (-तुम्) expresses purpose 'to do' (e.g., गन्तुम् = to go, पठितुम् = to read).", "hi": "तुमुन् (-तुम्) उद्देश्य दर्शाता है (जैसे गन्तुम् = जाने के लिए, पठितुम् = पढ़ने के लिए)।" },
+        { "en": "Key Dhatu/Shabda Roop: पठ्, गम्, अस् in Lat/Lrit/Lang Lakar and राम/लता/फल.", "hi": "प्रमुख शब्द रूप (राम, लता, फल) व धातु रूप (पठ्, गम्, अस्) की लट्-लृट्-लङ् लकार।" }
+      ],
+      "formulas": [
+        { "en": "यथाशक्ति = शक्तिम् अनतिक्रम्य (अव्ययीभाव) | त्रिभुवनम् (द्विगु)", "hi": "यथाशक्ति = शक्तिम् अनतिक्रम्य (अव्ययीभाव) | त्रिभुवनम् (द्विगु)" },
+        { "en": "पठ् + क्त्वा = पठित्वा | गम् + तुमुन् = गन्तुम् | आ + गम् + ल्यप् = आगत्य", "hi": "पठ् + क्त्वा = पठित्वा | गम् + तुमुन् = गन्तुम् | आ + गम् + ल्यप् = आगत्य" }
+      ],
+      "examTip": {
+        "en": "Always include the correct Visarga (ः) and Halant (्) in Sanskrit grammar and application answers.",
+        "hi": "संस्कृत के उत्तरों में विसर्ग (ः) और हलन्त (्) का सही प्रयोग करने से पूर्ण अंक मिलते हैं।"
+      },
+      "estimatedMinutes": 25
+    }
+  ]
+}

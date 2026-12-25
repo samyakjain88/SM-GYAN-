@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "app": "SM GYAN",
+    "board": "MP Board",
+    "classLevel": 10,
+    "years": [2023, 2024, 2025]
+  },
+  "papers": [
+    {
+      "id": "pyq_mp10_math_2025",
+      "subjectId": "Mathematics",
+      "year": 2025,
+      "durationMinutes": 180,
+      "totalMarks": 75,
+      "categoryLabel": { "en": "MP Board 10th", "hi": "एमपी बोर्ड 10वीं" },
+      "title": { "en": "MP Board Class 10 Mathematics (Sample PYQ)", "hi": "एमपी बोर्ड कक्षा 10 गणित (मॉडल पेपर)" },
+      "questions": [
+        {
+          "number": 1,
+          "marks": 2,
+          "question": { "en": "Find the HCF of 96 and 404 by prime factorization.", "hi": "अभाज्य गुणनखंड विधि से 96 और 404 का HCF ज्ञात कीजिए।" },
+          "answer": { "en": "96 = 2⁵ × 3, 404 = 2² × 101 → HCF = 2² = 4.", "hi": "96 = 2⁵ × 3, 404 = 2² × 101 → HCF = 2² = 4।" }
+        },
+        {
+          "number": 2,
+          "marks": 3,
+          "question": { "en": "Find the discriminant of 2x² - 4x + 3 = 0 and state the nature of roots.", "hi": "समीकरण 2x² - 4x + 3 = 0 का विविक्तकर ज्ञात करें और मूलों की प्रकृति बताइए।" },
+          "answer": { "en": "D = (-4)² - 4(2)(3) = 16 - 24 = -8 < 0 → No real roots.", "hi": "D = (-4)² - 4(2)(3) = 16 - 24 = -8 < 0 → कोई वास्तविक मूल नहीं।" }
+        },
+        {
+          "number": 3,
+          "marks": 4,
+          "question": { "en": "State the Basic Proportionality Theorem (Thales Theorem) and its ratio.", "hi": "आधारभूत समानुपातिकता प्रमेय (थेल्स प्रमेय) का कथन लिखिए और उपयोग बताइए।" },
+          "answer": { "en": "A line drawn parallel to one side of a triangle divides the other two sides in the same ratio (AD/DB = AE/EC).", "hi": "किसी त्रिभुज की एक भुजा के समांतर खींची गई रेखा अन्य दो भुजाओं को समान अनुपात में विभाजित करती है (AD/DB = AE/EC)।" }
+        }
+      ]
+    },
+    {
+      "id": "pyq_mp10_sci_2025",
+      "subjectId": "Science",
+      "year": 2025,
+      "durationMinutes": 180,
+      "totalMarks": 75,
+      "categoryLabel": { "en": "MP Board 10th", "hi": "एमपी बोर्ड 10वीं" },
+      "title": { "en": "MP Board Class 10 Science (Solved PYQ)", "hi": "एमपी बोर्ड कक्षा 10 विज्ञान (हल प्रश्नपत्र)" },
+      "questions": [
+        {
+          "number": 1,
+          "marks": 2,
+          "question": { "en": "Write the chemical formula and two uses of Plaster of Paris (POP).", "hi": "प्लास्टर ऑफ पेरिस (POP) का रासायनिक सूत्र तथा दो उपयोग लिखिए।" },
+          "answer": { "en": "Formula: CaSO₄·½H₂O. Uses: (1) Setting fractured bones, (2) Making toys, statues, and decorative ceilings.", "hi": "सूत्र: CaSO₄·½H₂O। उपयोग: (1) टूटी हड्डियों को जोड़ने में, (2) खिलौने व मूर्तियाँ बनाने में।" }
+        },
+        {
+          "number": 2,
+          "marks": 3,
+          "question": { "en": "State Ohm's Law and calculate current when 12 V is applied across a 4 Ω resistor.", "hi": "ओम का नियम लिखिए तथा 4 Ω प्रतिरोध पर 12 V लगाने पर धारा ज्ञात कीजिए।" },
+          "answer": { "en": "At constant temperature, V ∝ I (V = IR). Given V = 12 V, R = 4 Ω → I = V/R = 12/4 = 3 A.", "hi": "नियत ताप पर V ∝ I (V = IR)। दिया है V = 12 V, R = 4 Ω → I = V/R = 12/4 = 3 A।" }
+        },
+        {
+          "number": 3,
+          "marks": 4,
+          "question": { "en": "Write four differences between aerobic and anaerobic respiration.", "hi": "वायवीय और अवायवीय श्वसन में चार अंतर लिखिए।" },
+          "answer": { "en": "Aerobic needs O₂, occurs in mitochondria, yields 38 ATP, forms CO₂ + H₂O. Anaerobic needs no O₂, occurs in cytoplasm, yields 2 ATP, forms lactic acid/ethanol.", "hi": "वायवीय O₂ में, माइटोकॉन्ड्रिया में, अधिक ऊर्जा (38 ATP), CO₂+H₂O बनता है। अवायवीय बिना O₂ के, कोशिकाद्रव्य में, कम ऊर्जा (2 ATP), लैक्टिक अम्ल/एथेनॉल बनता है।" }
+        }
+      ]
+    },
+    {
+      "id": "pyq_mp10_sst_2024",
+      "subjectId": "Social Science",
+      "year": 2024,
+      "durationMinutes": 180,
+      "totalMarks": 75,
+      "categoryLabel": { "en": "MP Board 10th", "hi": "एमपी बोर्ड 10वीं" },
+      "title": { "en": "MP Board Class 10 Social Science (Solved PYQ)", "hi": "एमपी बोर्ड कक्षा 10 सामाजिक विज्ञान (हल प्रश्नपत्र)" },
+      "questions": [
+        {
+          "number": 1,
+          "marks": 2,
+          "question": { "en": "Write any two differences between Khadar and Bhangar alluvial soils.", "hi": "खादर और बांगर जलोढ़ मृदा में कोई दो अंतर लिखिए।" },
+          "answer": { "en": "Khadar is new, fine, and very fertile alluvial soil. Bhangar is older alluvial soil with higher kankar nodules and lower fertility.", "hi": "खादर नई, महीन और अधिक उपजाऊ जलोढ़ मिट्टी है। बांगर पुरानी जलोढ़ मिट्टी है जिसमें कंकड़ अधिक व उपजाऊपन कम होता है।" }
+        },
+        {
+          "number": 2,
+          "marks": 3,
+          "question": { "en": "Why did Gandhiji withdraw the Non-Cooperation Movement in 1922?", "hi": "गांधीजी ने 1922 में असहयोग आंदोलन क्यों वापस ले लिया था?" },
+          "answer": { "en": "Because in February 1922 at Chauri Chaura (Gorakhpur), a peaceful procession turned violent and set a police station ablaze. Gandhiji felt satyagrahis needed proper non-violent training.", "hi": "फरवरी 1922 में चौरी-चौरा (गोरखपुर) में हिंसक घटना हुई जिसमें एक पुलिस थाना जला दिया गया। अहिंसा के सिद्धांत की रक्षा हेतु गांधीजी ने आंदोलन स्थगित किया।" }
+        },
+        {
+          "number": 3,
+          "marks": 4,
+          "question": { "en": "Explain horizontal and vertical power sharing in democracy.", "hi": "लोकतंत्र में सत्ता के क्षैतिज और ऊर्ध्वाधर वितरण को समझाइए।" },
+          "answer": { "en": "Horizontal: Power shared among Legislature, Executive, and Judiciary at the same level. Vertical: Power shared across Central, State, and Local governments.", "hi": "क्षैतिज: एक ही स्तर पर विधायिका, कार्यपालिका और न्यायपालिका में शक्ति विभाजन। ऊर्ध्वाधर: केंद्र, राज्य और स्थानीय सरकारों के बीच शक्ति विभाजन।" }
+        }
+      ]
+    },
+    {
+      "id": "pyq_mp10_hin_2024",
+      "subjectId": "Hindi",
+      "year": 2024,
+      "durationMinutes": 180,
+      "totalMarks": 75,
+      "categoryLabel": { "en": "MP Board 10th", "hi": "एमपी बोर्ड 10वीं" },
+      "title": { "en": "MP Board Class 10 Hindi (Solved PYQ)", "hi": "एमपी बोर्ड कक्षा 10 हिंदी (हल प्रश्नपत्र)" },
+      "questions": [
+        {
+          "number": 1,
+          "marks": 2,
+          "question": { "en": "गोपियों ने उद्धव को 'बड़भागी' क्यों कहा है?", "hi": "गोपियों ने उद्धव को 'बड़भागी' क्यों कहा है?" },
+          "answer": { "en": "Gopis used 'Bhadbhagi' ironically because Uddhav remained untouched by Krishna's love despite living close to him.", "hi": "गोपियों ने उद्धव को व्यंग्य में 'बड़भागी' (भाग्यशाली) कहा है क्योंकि कृष्ण के पास रहकर भी वे उनके प्रेम बंधन से अछूते रहे।" }
+        },
+        {
+          "number": 2,
+          "marks": 3,
+          "question": { "en": "समास की परिभाषा लिखकर द्वंद्व और द्विगु समास के उदाहरण दीजिए।", "hi": "समास की परिभाषा लिखकर द्वंद्व और द्विगु समास के उदाहरण दीजिए।" },
+          "answer": { "en": "Joining two or more words into a concise word is Samas. Dvandva: माता-पिता. Dvigu: चौराहा.", "hi": "दो या अधिक शब्दों के मेल से नया संक्षिप्त शब्द बनाना समास है। द्वंद्व: माता-पिता, दिन-रात। द्विगु: चौराहा, पंचवटी।" }
+        },
+        {
+          "number": 3,
+          "marks": 4,
+          "question": { "en": "रस के चार अंग लिखिए तथा वीर रस का एक उदाहरण दीजिए।", "hi": "रस के चार अंग लिखिए तथा वीर रस का एक उदाहरण दीजिए।" },
+          "answer": { "en": "Four limbs: स्थायी भाव, विभाव, अनुभाव, संचारी भाव. Vir Ras example: 'बुंदेले हरबोलों के मुँह हमने सुनी कहानी थी, खूब लड़ी मर्दानी वह तो झाँसी वाली रानी थी।'", "hi": "रस के 4 अंग: स्थायी भाव, विभाव, अनुभाव, संचारी भाव। वीर रस (उत्साह): 'बुंदेले हरबोलों के मुँह हमने सुनी कहानी थी, खूब लड़ी मर्दानी वह तो झाँसी वाली रानी थी।'" }
+        }
+      ]
+    },
+    {
+      "id": "pyq_mp10_eng_2024",
+      "subjectId": "English",
+      "year": 2024,
+      "durationMinutes": 180,
+      "totalMarks": 75,
+      "categoryLabel": { "en": "MP Board 10th", "hi": "एमपी बोर्ड 10वीं" },
+      "title": { "en": "MP Board Class 10 English (Solved PYQ)", "hi": "एमपी बोर्ड कक्षा 10 अंग्रेज़ी (हल प्रश्नपत्र)" },
+      "questions": [
+        {
+          "number": 1,
+          "marks": 2,
+          "question": { "en": "What made Lencho angry when he counted the money in the envelope?", "hi": "लिफाफे में पैसे गिनकर लेंचो क्यों नाराज़ हो गया?" },
+          "answer": { "en": "Lencho had asked God for 100 pesos but received only 70 pesos. He believed God never makes a mistake, so the post office staff must have stolen 30 pesos.", "hi": "लेंचो ने ईश्वर से 100 पेसो माँगे थे पर केवल 70 पेसो मिले। उसने सोचा कि डाकघर कर्मचारियों ने बाकी 30 पेसो चुरा लिए हैं।" }
+        },
+        {
+          "number": 2,
+          "marks": 2,
+          "question": { "en": "Do as directed: (a) He writes a letter. (Change to Passive)  (b) He is too weak to walk. (Use 'so...that')", "hi": "निर्देशानुसार बदलें: (a) He writes a letter. (Passive)  (b) He is too weak to walk. ('so...that')" },
+          "answer": { "en": "(a) A letter is written by him.  (b) He is so weak that he cannot walk.", "hi": "(a) A letter is written by him.  (b) He is so weak that he cannot walk." }
+        },
+        {
+          "number": 3,
+          "marks": 3,
+          "question": { "en": "According to Nelson Mandela, what are the 'twin obligations' of every man?", "hi": "नेल्सन मंडेला के अनुसार प्रत्येक व्यक्ति के 'दोहरे कर्तव्य' क्या हैं?" },
+          "answer": { "en": "First obligation is to his family, parents, wife, and children. Second obligation is to his people, community, and country.", "hi": "पहला कर्तव्य अपने परिवार, माता-पिता, पत्नी और बच्चों के प्रति है। दूसरा कर्तव्य अपने समाज, समुदाय और देश के प्रति है।" }
+        }
+      ]
+    },
+    {
+      "id": "pyq_mp10_san_2023",
+      "subjectId": "Sanskrit",
+      "year": 2023,
+      "durationMinutes": 180,
+      "totalMarks": 75,
+      "categoryLabel": { "en": "MP Board 10th", "hi": "एमपी बोर्ड 10वीं" },
+      "title": { "en": "MP Board Class 10 Sanskrit (Solved PYQ)", "hi": "एमपी बोर्ड कक्षा 10 संस्कृत (हल प्रश्नपत्र)" },
+      "questions": [
+        {
+          "number": 1,
+          "marks": 2,
+          "question": { "en": "एकपदेन उत्तरत: (क) अस्माकं पर्यावरणस्य किं दूषितम् अस्ति? (ख) बुद्धिमती कुत्र व्याघ्रं ददर्श?", "hi": "एकपदेन उत्तरत: (क) अस्माकं पर्यावरणस्य किं दूषितम् अस्ति? (ख) बुद्धिमती कुत्र व्याघ्रं ददर्श?" },
+          "answer": { "en": "(क) वायुमण्डलम् / जलम्।  (ख) गहनकानने (घने जंगल में)।", "hi": "(क) वायुमण्डलम् / जलम्।  (ख) गहनकानने (घने जंगल में)।" }
+        },
+        {
+          "number": 2,
+          "marks": 2,
+          "question": { "en": "संधि-विच्छेदं कुरुत: प्रकृतिरेव, बुद्धिर्बलवती, सूर्योदयः।", "hi": "संधि-विच्छेदं कुरुत: प्रकृतिरेव, बुद्धिर्बलवती, सूर्योदयः।" },
+          "answer": { "en": "प्रकृतिः + एव (विसर्ग), बुद्धिः + बलवती (विसर्ग), सूर्य + उदयः (गुण स्वर संधि)।", "hi": "प्रकृतिः + एव (विसर्ग), बुद्धिः + बलवती (विसर्ग), सूर्य + उदयः (गुण स्वर संधि)।" }
+        },
+        {
+          "number": 3,
+          "marks": 4,
+          "question": { "en": "स्वपाठ्यपुस्तकात् एकं सुभाषितं श्लोकं लिखत यः प्रश्नपत्रे न समागतः।", "hi": "स्वपाठ्यपुस्तकात् एकं सुभाषितं श्लोकं लिखत यः प्रश्नपत्रे न समागतः।" },
+          "answer": { "en": "आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः। नास्त्युद्यमसमो बन्धुः कृत्वा यं नावसीदति॥", "hi": "आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः। नास्त्युद्यमसमो बन्धुः कृत्वा यं नावसीदति॥" }
+        }
+      ]
+    },
+    {
+      "id": "pyq_mp10_math_2024",
+      "subjectId": "Mathematics",
+      "year": 2024,
+      "durationMinutes": 180,
+      "totalMarks": 75,
+      "categoryLabel": { "en": "MP Board 10th", "hi": "एमपी बोर्ड 10वीं" },
+      "title": { "en": "MP Board Class 10 Mathematics (2024 Solved)", "hi": "एमपी बोर्ड कक्षा 10 गणित (2024 हल पेपर)" },
+      "questions": [
+        {
+          "number": 1,
+          "marks": 2,
+          "question": { "en": "Find the zeroes of quadratic polynomial x² - 3.", "hi": "द्विघात बहुपद x² - 3 के शून्यक ज्ञात कीजिए।" },
+          "answer": { "en": "x² - 3 = 0 → x² = 3 → x = +√3 and x = -√3.", "hi": "x² - 3 = 0 → x² = 3 → शून्यक: +√3 और -√3।" }
+        },
+        {
+          "number": 2,
+          "marks": 3,
+          "question": { "en": "Find the distance between points A(2, 3) and B(4, 1).", "hi": "बिंदु A(2, 3) और B(4, 1) के बीच की दूरी ज्ञात कीजिए।" },
+          "answer": { "en": "AB = √[(4-2)² + (1-3)²] = √(4 + 4) = √8 = 2√2 units.", "hi": "AB = √[(4-2)² + (1-3)²] = √(4 + 4) = √8 = 2√2 मात्रक।" }
+        },
+        {
+          "number": 3,
+          "marks": 3,
+          "question": { "en": "If sin A = 3/5, calculate cos A and tan A.", "hi": "यदि sin A = 3/5 हो, तो cos A और tan A का मान ज्ञात कीजिए।" },
+          "answer": { "en": "Base = √(5² - 3²) = √16 = 4. Thus cos A = 4/5 and tan A = 3/4.", "hi": "आधार = √(5² - 3²) = 4। अतः cos A = 4/5 तथा tan A = 3/4।" }
+        }
+      ]
+    }
+  ]
+}

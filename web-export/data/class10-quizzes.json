@@ -1,0 +1,430 @@
+{
+  "meta": {
+    "app": "SM GYAN",
+    "board": "MP Board / NCERT",
+    "classLevel": 10,
+    "totalQuestions": 30
+  },
+  "questions": [
+    {
+      "id": "q_c10_math_1",
+      "subjectId": "Mathematics",
+      "subject": { "en": "Class 10 Math", "hi": "कक्षा 10 गणित" },
+      "prompt": { "en": "If HCF(306, 657) = 9, what is LCM(306, 657)?", "hi": "यदि HCF(306, 657) = 9 हो, तो LCM(306, 657) क्या होगा?" },
+      "options": [
+        { "en": "22338", "hi": "22338" },
+        { "en": "22348", "hi": "22348" },
+        { "en": "23338", "hi": "23338" },
+        { "en": "21338", "hi": "21338" }
+      ],
+      "correctIndex": 0,
+      "explanation": { "en": "LCM = (306 × 657) / 9 = 34 × 657 = 22338.", "hi": "LCM = (306 × 657) / 9 = 34 × 657 = 22338।" }
+    },
+    {
+      "id": "q_c10_math_2",
+      "subjectId": "Mathematics",
+      "subject": { "en": "Class 10 Math", "hi": "कक्षा 10 गणित" },
+      "prompt": { "en": "The sum of zeroes of polynomial x² - 7x + 12 is:", "hi": "बहुपद x² - 7x + 12 के शून्यकों का योग है:" },
+      "options": [
+        { "en": "-7", "hi": "-7" },
+        { "en": "7", "hi": "7" },
+        { "en": "12", "hi": "12" },
+        { "en": "-12", "hi": "-12" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Sum α + β = -b/a = -(-7)/1 = 7.", "hi": "शून्यकों का योग α + β = -b/a = -(-7)/1 = 7।" }
+    },
+    {
+      "id": "q_c10_math_3",
+      "subjectId": "Mathematics",
+      "subject": { "en": "Class 10 Math", "hi": "कक्षा 10 गणित" },
+      "prompt": { "en": "What is the distance of point (3, 4) from the origin (0, 0)?", "hi": "मूल बिंदु (0, 0) से बिंदु (3, 4) की दूरी है:" },
+      "options": [
+        { "en": "7 units", "hi": "7 मात्रक" },
+        { "en": "5 units", "hi": "5 मात्रक" },
+        { "en": "1 unit", "hi": "1 मात्रक" },
+        { "en": "√7 units", "hi": "√7 मात्रक" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "d = √(3² + 4²) = √(9 + 16) = √25 = 5 units.", "hi": "d = √(3² + 4²) = √25 = 5 मात्रक।" }
+    },
+    {
+      "id": "q_c10_math_4",
+      "subjectId": "Mathematics",
+      "subject": { "en": "Class 10 Math", "hi": "कक्षा 10 गणित" },
+      "prompt": { "en": "The value of 1 + tan²θ is equal to:", "hi": "1 + tan²θ का मान बराबर होता है:" },
+      "options": [
+        { "en": "cosec²θ", "hi": "cosec²θ" },
+        { "en": "sec²θ", "hi": "sec²θ" },
+        { "en": "cot²θ", "hi": "cot²θ" },
+        { "en": "sin²θ", "hi": "sin²θ" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Core trigonometric identity: 1 + tan²θ = sec²θ.", "hi": "प्रमुख त्रिकोणमितीय सर्वसमिका: 1 + tan²θ = sec²θ।" }
+    },
+    {
+      "id": "q_c10_math_5",
+      "subjectId": "Mathematics",
+      "subject": { "en": "Class 10 Math", "hi": "कक्षा 10 गणित" },
+      "prompt": { "en": "What is the value of sin 30° + cos 60°?", "hi": "sin 30° + cos 60° का मान कितना है?" },
+      "options": [
+        { "en": "0", "hi": "0" },
+        { "en": "1/2", "hi": "1/2" },
+        { "en": "1", "hi": "1" },
+        { "en": "√3", "hi": "√3" }
+      ],
+      "correctIndex": 2,
+      "explanation": { "en": "sin 30° = 1/2 and cos 60° = 1/2, so 1/2 + 1/2 = 1.", "hi": "sin 30° = 1/2 तथा cos 60° = 1/2, अतः योग = 1।" }
+    },
+    {
+      "id": "q_c10_sci_1",
+      "subjectId": "Science",
+      "subject": { "en": "Class 10 Science", "hi": "कक्षा 10 विज्ञान" },
+      "prompt": { "en": "What is the chemical formula of Plaster of Paris?", "hi": "प्लास्टर ऑफ पेरिस का रासायनिक सूत्र क्या है?" },
+      "options": [
+        { "en": "CaSO₄·2H₂O", "hi": "CaSO₄·2H₂O" },
+        { "en": "CaSO₄·½H₂O", "hi": "CaSO₄·½H₂O" },
+        { "en": "CaOCl₂", "hi": "CaOCl₂" },
+        { "en": "NaHCO₃", "hi": "NaHCO₃" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Plaster of Paris is calcium sulphate hemihydrate: CaSO₄·½H₂O.", "hi": "POP कैल्सियम सल्फेट हेमीहाइड्रेट (CaSO₄·½H₂O) है।" }
+    },
+    {
+      "id": "q_c10_sci_2",
+      "subjectId": "Science",
+      "subject": { "en": "Class 10 Science", "hi": "कक्षा 10 विज्ञान" },
+      "prompt": { "en": "What is the pH value of a neutral aqueous solution at 25°C?", "hi": "उदासीन विलयन का pH मान कितना होता है?" },
+      "options": [
+        { "en": "0", "hi": "0" },
+        { "en": "5.5", "hi": "5.5" },
+        { "en": "7", "hi": "7" },
+        { "en": "14", "hi": "14" }
+      ],
+      "correctIndex": 2,
+      "explanation": { "en": "pH < 7 is acidic, pH = 7 is neutral, and pH > 7 is basic.", "hi": "pH = 7 उदासीन, < 7 अम्लीय तथा > 7 क्षारीय होता है।" }
+    },
+    {
+      "id": "q_c10_sci_3",
+      "subjectId": "Science",
+      "subject": { "en": "Class 10 Science", "hi": "कक्षा 10 विज्ञान" },
+      "prompt": { "en": "Which tissue transports water and minerals in plants?", "hi": "पौधों में जल एवं खनिज का वहन कौन सा ऊतक करता है?" },
+      "options": [
+        { "en": "Phloem", "hi": "फ्लोएम" },
+        { "en": "Xylem", "hi": "जाइलम" },
+        { "en": "Epidermis", "hi": "एपिडर्मिस" },
+        { "en": "Stomata", "hi": "रंध्र" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Xylem transports water & minerals; phloem transports food.", "hi": "जाइलम जल व खनिज तथा फ्लोएम भोजन का परिवहन करता है।" }
+    },
+    {
+      "id": "q_c10_sci_4",
+      "subjectId": "Science",
+      "subject": { "en": "Class 10 Science", "hi": "कक्षा 10 विज्ञान" },
+      "prompt": { "en": "Which mirror is used as a rear-view mirror in vehicles?", "hi": "वाहनों के पश्च-दृश्य दर्पण में किस दर्पण का उपयोग होता है?" },
+      "options": [
+        { "en": "Concave mirror", "hi": "अवतल दर्पण" },
+        { "en": "Convex mirror", "hi": "उत्तल दर्पण" },
+        { "en": "Plane mirror", "hi": "समतल दर्पण" },
+        { "en": "Cylindrical mirror", "hi": "बेलनाकार दर्पण" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Convex mirrors always give an erect image and a wider field of view.", "hi": "उत्तल दर्पण सदैव सीधा प्रतिबिंब व विस्तृत दृष्टि क्षेत्र देता है।" }
+    },
+    {
+      "id": "q_c10_sci_5",
+      "subjectId": "Science",
+      "subject": { "en": "Class 10 Science", "hi": "कक्षा 10 विज्ञान" },
+      "prompt": { "en": "Respiration is classified as which type of chemical reaction?", "hi": "श्वसन किस प्रकार की रासायनिक अभिक्रिया है?" },
+      "options": [
+        { "en": "Endothermic", "hi": "ऊष्माशोषी" },
+        { "en": "Exothermic", "hi": "ऊष्माक्षेपी" },
+        { "en": "Decomposition", "hi": "वियोजन" },
+        { "en": "Displacement", "hi": "विस्थापन" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Glucose breaks down releasing energy (ATP), making respiration exothermic.", "hi": "ग्लूकोज के टूटने से ऊर्जा मुक्त होती है, अतः यह ऊष्माक्षेपी है।" }
+    },
+    {
+      "id": "q_c10_sst_1",
+      "subjectId": "Social Science",
+      "subject": { "en": "Class 10 Social Science", "hi": "कक्षा 10 सा. विज्ञान" },
+      "prompt": { "en": "In which year did the Jallianwala Bagh massacre take place?", "hi": "जलियांवाला बाग हत्याकांड किस वर्ष हुआ था?" },
+      "options": [
+        { "en": "1917", "hi": "1917" },
+        { "en": "1919", "hi": "1919" },
+        { "en": "1922", "hi": "1922" },
+        { "en": "1930", "hi": "1930" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "It happened on 13 April 1919 in Amritsar during Baisakhi.", "hi": "यह 13 अप्रैल 1919 को अमृतसर में वैशाखी के दिन हुआ था।" }
+    },
+    {
+      "id": "q_c10_sst_2",
+      "subjectId": "Social Science",
+      "subject": { "en": "Class 10 Social Science", "hi": "कक्षा 10 सा. विज्ञान" },
+      "prompt": { "en": "Which soil is best suited for cotton cultivation in India?", "hi": "भारत में कपास की खेती के लिए कौन सी मिट्टी सर्वाधिक उपयुक्त है?" },
+      "options": [
+        { "en": "Red soil", "hi": "लाल मिट्टी" },
+        { "en": "Black (Regur) soil", "hi": "काली (रेगुर) मिट्टी" },
+        { "en": "Desert soil", "hi": "मरुस्थलीय मिट्टी" },
+        { "en": "Laterite soil", "hi": "लेटराइट मिट्टी" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Black soil retains moisture well and is ideal for growing cotton.", "hi": "काली मिट्टी में नमी धारण करने की उच्च क्षमता होती है।" }
+    },
+    {
+      "id": "q_c10_sst_3",
+      "subjectId": "Social Science",
+      "subject": { "en": "Class 10 Social Science", "hi": "कक्षा 10 सा. विज्ञान" },
+      "prompt": { "en": "Which organization publishes the Human Development Report (HDI)?", "hi": "मानव विकास रिपोर्ट (HDI) कौन सा संस्थान जारी करता है?" },
+      "options": [
+        { "en": "World Bank", "hi": "विश्व बैंक" },
+        { "en": "UNDP", "hi": "UNDP" },
+        { "en": "IMF", "hi": "IMF" },
+        { "en": "WHO", "hi": "WHO" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "UNDP measures development using health, education, and income.", "hi": "UNDP स्वास्थ्य, शिक्षा और आय के आधार पर HDI जारी करता है।" }
+    },
+    {
+      "id": "q_c10_sst_4",
+      "subjectId": "Social Science",
+      "subject": { "en": "Class 10 Social Science", "hi": "कक्षा 10 सा. विज्ञान" },
+      "prompt": { "en": "In Belgium, which language is spoken by around 59% in the Flemish region?", "hi": "बेल्जियम के फ्लेमिश क्षेत्र में लगभग 59% कौन सी भाषा बोलते हैं?" },
+      "options": [
+        { "en": "French", "hi": "फ्रेंच" },
+        { "en": "Dutch", "hi": "डच" },
+        { "en": "German", "hi": "जर्मन" },
+        { "en": "English", "hi": "अंग्रेज़ी" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "59% speak Dutch in Flemish region; 40% speak French in Wallonia.", "hi": "59% लोग डच और 40% लोग फ्रेंच बोलते हैं।" }
+    },
+    {
+      "id": "q_c10_sst_5",
+      "subjectId": "Social Science",
+      "subject": { "en": "Class 10 Social Science", "hi": "कक्षा 10 सा. विज्ञान" },
+      "prompt": { "en": "When did Mahatma Gandhi launch the historic Dandi March?", "hi": "महात्मा गांधी ने ऐतिहासिक दांडी मार्च कब शुरू किया था?" },
+      "options": [
+        { "en": "12 March 1930", "hi": "12 मार्च 1930" },
+        { "en": "26 January 1930", "hi": "26 जनवरी 1930" },
+        { "en": "15 August 1942", "hi": "15 अगस्त 1942" },
+        { "en": "5 February 1922", "hi": "5 फरवरी 1922" }
+      ],
+      "correctIndex": 0,
+      "explanation": { "en": "Gandhiji started the Salt March from Sabarmati Ashram on 12 March 1930.", "hi": "गांधीजी ने 12 मार्च 1930 को साबरमती आश्रम से दांडी यात्रा शुरू की थी।" }
+    },
+    {
+      "id": "q_c10_hin_1",
+      "subjectId": "Hindi",
+      "subject": { "en": "Class 10 Hindi", "hi": "कक्षा 10 हिंदी" },
+      "prompt": { "en": "'सूरदास के पद' किस भाषा में लिखे गए हैं?", "hi": "'सूरदास के पद' किस भाषा में लिखे गए हैं?" },
+      "options": [
+        { "en": "अवधी", "hi": "अवधी" },
+        { "en": "ब्रजभाषा", "hi": "ब्रजभाषा" },
+        { "en": "खड़ी बोली", "hi": "खड़ी बोली" },
+        { "en": "मैथिली", "hi": "मैथिली" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Surdas composed Sur Sagar's Bhramargeet verses in sweet Braj Bhasha.", "hi": "सूरदास ने सूरसागर के पद मधुर ब्रजभाषा में रचे हैं।" }
+    },
+    {
+      "id": "q_c10_hin_2",
+      "subjectId": "Hindi",
+      "subject": { "en": "Class 10 Hindi", "hi": "कक्षा 10 हिंदी" },
+      "prompt": { "en": "'राम-लक्ष्मण-परशुराम संवाद' किस ग्रंथ से लिया गया है?", "hi": "'राम-लक्ष्मण-परशुराम संवाद' किस ग्रंथ से लिया गया है?" },
+      "options": [
+        { "en": "गीतावली", "hi": "गीतावली" },
+        { "en": "रामचरितमानस", "hi": "रामचरितमानस" },
+        { "en": "कवितावली", "hi": "कवितावली" },
+        { "en": "सूरसागर", "hi": "सूरसागर" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "This excerpt is taken from Bal Kand of Tulsidas's Ramcharitmanas.", "hi": "यह अंश तुलसीदास कृत रामचरितमानस के बालकांड से लिया गया है।" }
+    },
+    {
+      "id": "q_c10_hin_3",
+      "subjectId": "Hindi",
+      "subject": { "en": "Class 10 Hindi", "hi": "कक्षा 10 हिंदी" },
+      "prompt": { "en": "वीर रस का स्थायी भाव क्या होता है?", "hi": "वीर रस का स्थायी भाव क्या होता है?" },
+      "options": [
+        { "en": "रति", "hi": "रति" },
+        { "en": "उत्साह", "hi": "उत्साह" },
+        { "en": "शोक", "hi": "शोक" },
+        { "en": "क्रोध", "hi": "क्रोध" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "The Sthayi Bhav of Vir Ras is Utsah (enthusiasm/courage).", "hi": "वीर रस का स्थायी भाव उत्साह होता है।" }
+    },
+    {
+      "id": "q_c10_hin_4",
+      "subjectId": "Hindi",
+      "subject": { "en": "Class 10 Hindi", "hi": "कक्षा 10 हिंदी" },
+      "prompt": { "en": "'चौराहा' शब्द में कौन सा समास है?", "hi": "'चौराहा' शब्द में कौन सा समास है?" },
+      "options": [
+        { "en": "द्वंद्व समास", "hi": "द्वंद्व समास" },
+        { "en": "द्विगु समास", "hi": "द्विगु समास" },
+        { "en": "तत्पुरुष समास", "hi": "तत्पुरुष समास" },
+        { "en": "अव्ययीभाव समास", "hi": "अव्ययीभाव समास" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "When the first word indicates a number (चार राहें), it is Dvigu Samas.", "hi": "जहाँ प्रथम पद संख्यावाची हो, वहाँ द्विगु समास होता है।" }
+    },
+    {
+      "id": "q_c10_hin_5",
+      "subjectId": "Hindi",
+      "subject": { "en": "Class 10 Hindi", "hi": "कक्षा 10 हिंदी" },
+      "prompt": { "en": "'नेताजी का चश्मा' पाठ के लेखक कौन हैं?", "hi": "'नेताजी का चश्मा' पाठ के लेखक कौन हैं?" },
+      "options": [
+        { "en": "रामवृक्ष बेनीपुरी", "hi": "रामवृक्ष बेनीपुरी" },
+        { "en": "स्वयं प्रकाश", "hi": "स्वयं प्रकाश" },
+        { "en": "यशपाल", "hi": "यशपाल" },
+        { "en": "मन्नू भंडारी", "hi": "मन्नू भंडारी" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Netaji Ka Chashma was authored by Swayam Prakash.", "hi": "'नेताजी का चश्मा' कहानी के लेखक स्वयं प्रकाश हैं।" }
+    },
+    {
+      "id": "q_c10_eng_1",
+      "subjectId": "English",
+      "subject": { "en": "Class 10 English", "hi": "कक्षा 10 अंग्रेज़ी" },
+      "prompt": { "en": "How many pesos did Lencho ask God for in his first letter?", "hi": "लेंचो ने अपने पहले पत्र में ईश्वर से कितने पेसो माँगे थे?" },
+      "options": [
+        { "en": "70 pesos", "hi": "70 पेसो" },
+        { "en": "100 pesos", "hi": "100 पेसो" },
+        { "en": "30 pesos", "hi": "30 पेसो" },
+        { "en": "50 pesos", "hi": "50 पेसो" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Lencho requested 100 pesos to sow his field again and survive until harvest.", "hi": "लेंचो ने नई फसल बोने के लिए 100 पेसो माँगे थे।" }
+    },
+    {
+      "id": "q_c10_eng_2",
+      "subjectId": "English",
+      "subject": { "en": "Class 10 English", "hi": "कक्षा 10 अंग्रेज़ी" },
+      "prompt": { "en": "According to Nelson Mandela, courage means:", "hi": "नेल्सन मंडेला के अनुसार साहस का अर्थ है:" },
+      "options": [
+        { "en": "Absence of fear", "hi": "भय का न होना" },
+        { "en": "Triumph over fear", "hi": "भय पर विजय" },
+        { "en": "Running from danger", "hi": "खतरे से भागना" },
+        { "en": "Holding weapons", "hi": "हथियार रखना" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Mandela famously stated courage is not the absence of fear, but the triumph over it.", "hi": "मंडेला ने कहा: साहस भय की अनुपस्थिति नहीं, बल्कि भय पर विजय है।" }
+    },
+    {
+      "id": "q_c10_eng_3",
+      "subjectId": "English",
+      "subject": { "en": "Class 10 English", "hi": "कक्षा 10 अंग्रेज़ी" },
+      "prompt": { "en": "Choose the correct Passive Voice of: 'She sings a song.'", "hi": "'She sings a song.' का सही Passive Voice चुनें:" },
+      "options": [
+        { "en": "A song was sung by her.", "hi": "A song was sung by her." },
+        { "en": "A song is sung by her.", "hi": "A song is sung by her." },
+        { "en": "A song is singing by her.", "hi": "A song is singing by her." },
+        { "en": "A song sung by her.", "hi": "A song sung by her." }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Simple Present Passive uses: is/am/are + V3 + by agent.", "hi": "Simple Present Passive: Object + is/am/are + V3 + by + Subject।" }
+    },
+    {
+      "id": "q_c10_eng_4",
+      "subjectId": "English",
+      "subject": { "en": "Class 10 English", "hi": "कक्षा 10 अंग्रेज़ी" },
+      "prompt": { "en": "He has been studying here ___ 2021. (Choose correct preposition)", "hi": "He has been studying here ___ 2021. (सही विकल्प चुनें)" },
+      "options": [
+        { "en": "for", "hi": "for" },
+        { "en": "since", "hi": "since" },
+        { "en": "from", "hi": "from" },
+        { "en": "by", "hi": "by" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Use 'since' for a specific starting point in time (2021).", "hi": "निश्चित प्रारंभिक समय (2021) के लिए 'since' का प्रयोग होता है।" }
+    },
+    {
+      "id": "q_c10_eng_5",
+      "subjectId": "English",
+      "subject": { "en": "Class 10 English", "hi": "कक्षा 10 अंग्रेज़ी" },
+      "prompt": { "en": "What motivated the young seagull to make his first flight?", "hi": "छोटे सीगल को उसकी पहली उड़ान के लिए किस चीज़ ने प्रेरित किया?" },
+      "options": [
+        { "en": "A loud storm", "hi": "तेज़ तूफान" },
+        { "en": "Extreme hunger & sight of fish", "hi": "तेज़ भूख और मछली" },
+        { "en": "A hunter", "hi": "एक शिकारी" },
+        { "en": "His friends", "hi": "उसके मित्र" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "Driven mad by hunger, he dived at the piece of fish held by his mother.", "hi": "तेज़ भूख से व्याकुल होकर वह अपनी माँ की चोंच में मछली की ओर झपटा।" }
+    },
+    {
+      "id": "q_c10_san_1",
+      "subjectId": "Sanskrit",
+      "subject": { "en": "Class 10 Sanskrit", "hi": "कक्षा 10 संस्कृत" },
+      "prompt": { "en": "'प्रकृतिरेव' पदस्य संधि-विच्छेदः अस्ति:", "hi": "'प्रकृतिरेव' पद का संधि-विच्छेद है:" },
+      "options": [
+        { "en": "प्रकृति + रेव", "hi": "प्रकृति + रेव" },
+        { "en": "प्रकृतिः + एव", "hi": "प्रकृतिः + एव" },
+        { "en": "प्रकृ + तिरैव", "hi": "प्रकृ + तिरैव" },
+        { "en": "प्रकृतिर् + वे", "hi": "प्रकृतिर् + वे" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "प्रकृतिः + एव = प्रकृतिरेव (विसर्ग ऋत्व संधि).", "hi": "प्रकृतिः + एव = प्रकृतिरेव (विसर्ग संधि)।" }
+    },
+    {
+      "id": "q_c10_san_2",
+      "subjectId": "Sanskrit",
+      "subject": { "en": "Class 10 Sanskrit", "hi": "कक्षा 10 संस्कृत" },
+      "prompt": { "en": "मनुष्याणां शरीरस्थः महान् रिपुः कः?", "hi": "मनुष्यों के शरीर में स्थित सबसे बड़ा शत्रु कौन है?" },
+      "options": [
+        { "en": "उद्यमः", "hi": "उद्यमः" },
+        { "en": "आलस्यम्", "hi": "आलस्यम्" },
+        { "en": "विद्या", "hi": "विद्या" },
+        { "en": "क्षमा", "hi": "क्षमा" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "From Subhashitani: आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः।", "hi": "सुभाषितानि के अनुसार आलस्य ही सबसे बड़ा शत्रु है।" }
+    },
+    {
+      "id": "q_c10_san_3",
+      "subjectId": "Sanskrit",
+      "subject": { "en": "Class 10 Sanskrit", "hi": "कक्षा 10 संस्कृत" },
+      "prompt": { "en": "'पठित्वा' इत्यस्मिन् पदे कः प्रत्ययः अस्ति?", "hi": "'पठित्वा' पद में कौन सा प्रत्यय है?" },
+      "options": [
+        { "en": "तुमुन्", "hi": "तुमुन्" },
+        { "en": "क्त्वा", "hi": "क्त्वा" },
+        { "en": "ल्यप्", "hi": "ल्यप्" },
+        { "en": "क्त", "hi": "क्त" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "पठ् + क्त्वा = पठित्वा (having read).", "hi": "पठ् + क्त्वा = पठित्वा (पढ़कर)।" }
+    },
+    {
+      "id": "q_c10_san_4",
+      "subjectId": "Sanskrit",
+      "subject": { "en": "Class 10 Sanskrit", "hi": "कक्षा 10 संस्कृत" },
+      "prompt": { "en": "'बुद्धिर्बलवती सदा' कथा कस्मात् ग्रन्थात् संगृहीता?", "hi": "'बुद्धिर्बलवती सदा' कथा किस ग्रंथ से ली गई है?" },
+      "options": [
+        { "en": "हितोपदेशात्", "hi": "हितोपदेशात्" },
+        { "en": "शुकसप्ततेः", "hi": "शुकसप्ततेः" },
+        { "en": "पञ्चतन्त्रात्", "hi": "पञ्चतन्त्रात्" },
+        { "en": "रामायणात्", "hi": "रामायणात्" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "This story is adapted from Shukasaptati.", "hi": "यह कथा प्रसिद्ध ग्रंथ 'शुकसप्तति' से ली गई है।" }
+    },
+    {
+      "id": "q_c10_san_5",
+      "subjectId": "Sanskrit",
+      "subject": { "en": "Class 10 Sanskrit", "hi": "कक्षा 10 संस्कृत" },
+      "prompt": { "en": "'सलिलम्' इत्यस्य पर्यायपदं किम्?", "hi": "'सलिलम्' का पर्यायवाची शब्द क्या है?" },
+      "options": [
+        { "en": "अग्निः", "hi": "अग्निः" },
+        { "en": "जलम्", "hi": "जलम्" },
+        { "en": "वायुः", "hi": "वायुः" },
+        { "en": "वृक्षः", "hi": "वृक्षः" }
+      ],
+      "correctIndex": 1,
+      "explanation": { "en": "सलिलम् means water (जलम् / नीरम्).", "hi": "सलिलम् का अर्थ जल (जलम् / नीरम्) होता है।" }
+    }
+  ]
+}

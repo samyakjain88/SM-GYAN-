@@ -1,0 +1,217 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Security Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidLanguage(lang) {
+      return lang is string && lang in ['EN', 'HI'];
+    }
+
+    function isValidMainTrack(track) {
+      return track is string && track in ['SCHOOL', 'MP_BOARD', 'GOVT'];
+    }
+
+    function isValidQuizTrack(track) {
+      return track is string && track in ['MIXED', 'SCHOOL', 'MP_BOARD', 'GOVT', 'SSC', 'RAILWAY', 'POLICE', 'PATWARI', 'BANKING'];
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        isValidLanguage(data.language) &&
+        isValidMainTrack(data.preferredTrack) &&
+        data.streakCount is int && data.streakCount >= 0 && data.streakCount <= 10000 &&
+        (!('lastQuizDate' in data) || (data.lastQuizDate is string && data.lastQuizDate.size() <= 20)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidChapterProgress(data, userId) {
+      return data.userId == userId &&
+        data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 80 &&
+        isValidMainTrack(data.track) &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 60 &&
+        data.completed is bool &&
+        data.bookmarked is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidQuizAttempt(data, userId) {
+      return data.userId == userId &&
+        isValidQuizTrack(data.track) &&
+        data.score is int && data.score >= 0 && data.score <= 100 &&
+        data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 100 &&
+        data.score <= data.totalQuestions &&
+        data.accuracyPercent is int && data.accuracyPercent >= 0 && data.accuracyPercent <= 100 &&
+        isValidLanguage(data.language) &&
+        data.dateKey is string && data.dateKey.size() >= 1 && data.dateKey.size() <= 20 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidTimetableSlot(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 60 &&
+        isValidMainTrack(data.track) &&
+        data.dayOfWeek is int && data.dayOfWeek >= 0 && data.dayOfWeek <= 6 &&
+        data.startTime is string && data.startTime.size() >= 1 && data.startTime.size() <= 20 &&
+        data.endTime is string && data.endTime.size() >= 1 && data.endTime.size() <= 20 &&
+        data.completed is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSolvedDoubt(data, userId) {
+      return data.userId == userId &&
+        data.source is string && data.source in ['PHOTO', 'CHAT'] &&
+        isValidMainTrack(data.track) &&
+        data.questionText is string && data.questionText.size() >= 1 && data.questionText.size() <= 1000 &&
+        data.solutionText is string && data.solutionText.size() >= 1 && data.solutionText.size() <= 8000 &&
+        isValidLanguage(data.language) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidAiChatMessage(data, userId) {
+      return data.userId == userId &&
+        data.role is string && data.role in ['USER', 'MODEL'] &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 8000 &&
+        data.trackContext is string && data.trackContext.size() >= 1 && data.trackContext.size() <= 40 &&
+        isValidLanguage(data.language) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll(['userId', 'displayName', 'language', 'preferredTrack', 'streakCount', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'language', 'preferredTrack', 'streakCount', 'lastQuizDate', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'language', 'preferredTrack', 'streakCount', 'lastQuizDate', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /chapterProgress/{chapterId} {
+        allow get: if isOwner(userId) && isValidId(chapterId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(chapterId) &&
+          incoming().keys().hasAll(['userId', 'chapterId', 'track', 'subject', 'completed', 'bookmarked', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'chapterId', 'track', 'subject', 'completed', 'bookmarked', 'createdAt', 'updatedAt']) &&
+          isValidChapterProgress(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(chapterId) &&
+          isValidChapterProgress(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().chapterId == existing().chapterId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'bookmarked', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(chapterId);
+      }
+
+      match /quizAttempts/{attemptId} {
+        allow get: if isOwner(userId) && isValidId(attemptId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(attemptId) &&
+          incoming().keys().hasAll(['userId', 'track', 'score', 'totalQuestions', 'accuracyPercent', 'language', 'dateKey', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'track', 'score', 'totalQuestions', 'accuracyPercent', 'language', 'dateKey', 'createdAt']) &&
+          isValidQuizAttempt(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(attemptId);
+      }
+
+      match /timetable/{slotId} {
+        allow get: if isOwner(userId) && isValidId(slotId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(slotId) &&
+          incoming().keys().hasAll(['userId', 'title', 'subject', 'track', 'dayOfWeek', 'startTime', 'endTime', 'completed', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'title', 'subject', 'track', 'dayOfWeek', 'startTime', 'endTime', 'completed', 'createdAt', 'updatedAt']) &&
+          isValidTimetableSlot(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(slotId) &&
+          isValidTimetableSlot(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'subject', 'track', 'dayOfWeek', 'startTime', 'endTime', 'completed', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(slotId);
+      }
+
+      match /solvedDoubts/{doubtId} {
+        allow get: if isOwner(userId) && isValidId(doubtId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(doubtId) &&
+          incoming().keys().hasAll(['userId', 'source', 'track', 'questionText', 'solutionText', 'language', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'source', 'track', 'questionText', 'solutionText', 'language', 'createdAt']) &&
+          isValidSolvedDoubt(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(doubtId);
+      }
+
+      match /aiMessages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(messageId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(messageId) &&
+          incoming().keys().hasAll(['userId', 'role', 'text', 'trackContext', 'language', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'role', 'text', 'trackContext', 'language', 'createdAt']) &&
+          isValidAiChatMessage(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(messageId);
+      }
+    }
+  }
+}
