@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SM GYAN</title>
+  <style>
+    :root {
+      --blue: #1565c0;
+      --blue-dark: #0d47a1;
+      --navy: #0d2b52;
+      --sky: #2196f3;
+      --tint: #e3f2fd;
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --border: #dce6f5;
+      --text: #0f2138;
+      --muted: #4a607d;
+      --green: #0f9d58;
+      --green-bg: #e6f4ea;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #d93025;
+      --red-bg: #fce8e6;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* Splash Screen */
+    #splash {
+      position: fixed; inset: 0; z-index: 100;
+      background: linear-gradient(180deg, #081d38 0%, #0d2b52 55%, #0d47a1 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; text-align: center; transition: opacity 0.45s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    .logo-box {
+      width: 96px; height: 96px; border-radius: 26px;
+      background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.3);
+      display: grid; place-items: center; font-size: 40px; margin-bottom: 18px;
+    }
+    #splash h1 { font-size: 32px; letter-spacing: 2px; }
+    #splash p { opacity: 0.85; margin-top: 6px; font-size: 14px; }
+
+    /* App Container */
+    .container { max-width: 760px; margin: 0 auto; padding: 16px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .brand { font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: 0.6px; }
+    .title { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .streak-pill {
+      background: var(--amber-bg); color: #92400e;
+      padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .lang-toggle {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; cursor: pointer;
+    }
+    .lang-toggle span {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .lang-toggle span.active { background: var(--blue); color: #fff; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(125deg, #081d38 0%, #0d47a1 58%, #1e88e5 100%);
+      color: #fff; border-radius: 22px; padding: 20px; margin-bottom: 16px;
+    }
+    .hero .badge {
+      display: inline-block; background: rgba(255,255,255,0.18);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 21px; line-height: 1.3; margin-bottom: 8px; }
+    .hero p { font-size: 13px; opacity: 0.9; margin-bottom: 14px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 16px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-white { background: #fff; color: var(--blue-dark); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .btn-sm { padding: 8px 12px; font-size: 12px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+    }
+    .card-click { cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .card-click:hover { border-color: var(--sky); transform: translateY(-1px); }
+    .section-title { font-size: 16px; font-weight: 800; margin: 16px 0 10px; color: var(--navy); }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .track-card { display: flex; align-items: center; gap: 14px; }
+    .icon-box {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 22px; background: var(--tint); color: var(--blue);
+    }
+    .progress-bar {
+      width: 100%; height: 7px; border-radius: 999px; background: var(--tint);
+      overflow: hidden; margin-top: 8px;
+    }
+    .progress-bar > div { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.25s; }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .tabs {
+      display: flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 4px; gap: 4px; margin-bottom: 12px;
+    }
+    .tab {
+      flex: 1; border: none; background: transparent; padding: 10px 8px;
+      border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .tab.active { background: var(--blue); color: #fff; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: var(--tint); color: var(--blue);
+    }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); color: #92400e; }
+
+    .formula-box {
+      background: var(--navy); color: #fff; border-radius: 14px;
+      padding: 12px 14px; margin: 10px 0; font-family: ui-monospace, monospace; font-size: 13px;
+    }
+
+    /* Quiz Options */
+    .quiz-opt {
+      width: 100%; text-align: left; border: 1.5px solid var(--border);
+      background: #f8fbff; padding: 13px 14px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; margin-top: 8px; cursor: pointer;
+    }
+    .quiz-opt.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+    .quiz-opt.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+    /* Form Controls */
+    input, select {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
+      border-radius: 12px; font-size: 14px; margin-top: 8px; background: #fff;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; justify-content: center; padding: 6px 8px 10px;
+    }
+    nav.bottom-nav .inner {
+      width: 100%; max-width: 760px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    }
+    nav.bottom-nav button {
+      border: none; background: transparent; padding: 8px 4px; border-radius: 14px;
+      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    nav.bottom-nav button .ico { font-size: 18px; }
+    nav.bottom-nav button.active { background: var(--tint); color: var(--blue); }
+
+    .hidden { display: none !important; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  </style>
+</head>
+<body>
+
+  <div id="splash">
+    <div class="logo-box">📘</div>
+    <h1>SM GYAN</h1>
+    <p>School • MP Board • Govt Exams</p>
+    <p style="color:#64b5f6; margin-top:4px;">ज्ञान ही शक्ति है • Learn Smarter</p>
+  </div>
+
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand">SM GYAN</div>
+        <div class="title" id="headerTitle">Welcome, Student</div>
+      </div>
+      <div class="header-actions">
+        <div class="streak-pill" id="streakBadge">🔥 0</div>
+        <div class="lang-toggle" onclick="toggleLang()" title="Toggle Language">
+          <span id="langEn" class="active">EN</span>
+          <span id="langHi">हिं</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="app"></main>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="inner" id="bottomNav"></div>
+  </nav>
+
+  <script>
+    const STATE_KEY = "sm_gyan_web_state_v1";
+    const defaultState = {
+      lang: "EN",
+      tab: "home",
+      studyTrack: "SCHOOL",
+      schoolClass: 0,
+      govtCat: "SSC",
+      selectedChapterId: null,
+      paperFilter: "ALL",
+      quizFilter: "MIXED",
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: null,
+      quizDone: false,
+      completedChapters: [],
+      bookmarkedChapters: [],
+      quizAttempts: [],
+      streak: 0,
+      timetableDay: 0,
+      timetable: [
+        { id: 1, day: 0, title: "Quadratic Equations", subject: "Mathematics", track: "SCHOOL", start: "06:30 AM", end: "07:30 AM", done: false },
+        { id: 2, day: 0, title: "Percentage Shortcuts", subject: "SSC Quant", track: "GOVT", start: "05:00 PM", end: "06:00 PM", done: false }
+      ]
+    };
+
+    let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STATE_KEY) || "{}"));
+    const save = () => localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    const tr = (en, hi) => state.lang === "HI" ? hi : en;
+
+    const CHAPTERS = [
+      {
+        id: "sch_9_math_1", track: "SCHOOL", cls: 9, govt: null,
+        subject: { en: "Mathematics", hi: "गणित" },
+        title: { en: "Number Systems", hi: "संख्या पद्धति" },
+        summary: { en: "Rational, irrational numbers, decimal expansions, and laws of exponents.", hi: "परिमेय व अपरिमेय संख्याएँ, दशमलव प्रसार और घातांक नियम।" },
+        points: [
+          { en: "Rational numbers can be written as p/q (q ≠ 0).", hi: "परिमेय संख्याएँ p/q (q ≠ 0) के रूप में लिखी जा सकती हैं।" },
+          { en: "Irrational numbers have non-terminating, non-repeating decimals.", hi: "अपरिमेय संख्याओं का दशमलव प्रसार असांत व अनावर्ती होता है।" }
+        ],
+        formulas: ["a^m × a^n = a^(m+n)", "(a + √b)(a - √b) = a² - b"]
+      },
+      {
+        id: "sch_10_math_4", track: "SCHOOL", cls: 10, govt: null,
+        subject: { en: "Mathematics", hi: "गणित" },
+        title: { en: "Quadratic Equations", hi: "द्विघात समीकरण" },
+        summary: { en: "Factorization, quadratic formula, and discriminant analysis.", hi: "गुणनखंड, द्विघात सूत्र और विविक्तकर (D) से मूलों की प्रकृति।" },
+        points: [
+          { en: "D > 0: Two distinct real roots; D = 0: Equal roots.", hi: "D > 0: दो भिन्न वास्तविक मूल; D = 0: समान मूल।" }
+        ],
+        formulas: ["D = b² - 4ac", "x = (-b ± √D) / 2a"]
+      },
+      {
+        id: "sch_11_phy_5", track: "SCHOOL", cls: 11, govt: null,
+        subject: { en: "Physics", hi: "भौतिकी" },
+        title: { en: "Laws of Motion", hi: "गति के नियम" },
+        summary: { en: "Newton's laws, momentum conservation, and friction.", hi: "न्यूटन के नियम, संवेग संरक्षण और घर्षण।" },
+        points: [
+          { en: "Force equals rate of change of momentum.", hi: "बल संवेग परिवर्तन की दर के बराबर होता है।" }
+        ],
+        formulas: ["F = m × a", "p = m × v"]
+      },
+      {
+        id: "sch_12_math_7", track: "SCHOOL", cls: 12, govt: null,
+        subject: { en: "Mathematics", hi: "गणित" },
+        title: { en: "Integrals & Applications", hi: "समाकलन एवं अनुप्रयोग" },
+        summary: { en: "Substitution, ILATE integration by parts, and definite integrals.", hi: "प्रतिस्थापन, खंडशः समाकलन (ILATE) और निश्चित समाकलन।" },
+        points: [
+          { en: "Always add constant +C for indefinite integrals.", hi: "अनिश्चित समाकलन में हमेशा +C जोड़ें।" }
+        ],
+        formulas: ["∫ u·v dx = u∫v dx - ∫(u'∫v dx)dx"]
+      },
+      {
+        id: "mp_10_sci", track: "MP_BOARD", cls: 10, govt: null,
+        subject: { en: "MP Board Science", hi: "एमपी बोर्ड विज्ञान" },
+        title: { en: "Light: Reflection & Refraction", hi: "प्रकाश: परावर्तन व अपवर्तन" },
+        summary: { en: "Mirror formula, lens power, and ray diagrams for board exams.", hi: "दर्पण सूत्र, लेंस क्षमता और किरण आरेख।" },
+        points: [
+          { en: "SI unit of lens power is Dioptre (D).", hi: "लेंस क्षमता का SI मात्रक डाइऑप्टर (D) है।" }
+        ],
+        formulas: ["1/f = 1/v + 1/u (Mirror)", "1/f = 1/v - 1/u (Lens)"]
+      },
+      {
+        id: "govt_ssc_1", track: "GOVT", cls: null, govt: "SSC",
+        subject: { en: "SSC Quant", hi: "एसएससी गणित" },
+        title: { en: "Percentage & Profit-Loss", hi: "प्रतिशत व लाभ-हानि" },
+        summary: { en: "Fast fraction conversions and successive change tricks.", hi: "तेज भिन्न-प्रतिशत रूपांतरण और क्रमिक परिवर्तन सूत्र।" },
+        points: [
+          { en: "1/8 = 12.5%, 1/6 = 16.67%, 1/7 = 14.28%", hi: "1/8 = 12.5%, 1/6 = 16.67%, 1/7 = 14.28%" }
+        ],
+        formulas: ["Net Change = x + y + (xy/100)%"]
+      },
+      {
+        id: "govt_rail_1", track: "GOVT", cls: null, govt: "RAILWAY",
+        subject: { en: "Railway Science", hi: "रेलवे विज्ञान" },
+        title: { en: "SI Units & Vitamins", hi: "SI मात्रक व विटामिन" },
+        summary: { en: "RRB NTPC & Group D high-frequency science revision.", hi: "आरआरबी एनटीपीसी एवं ग्रुप-D के लिए सामान्य विज्ञान नोट्स।" },
+        points: [
+          { en: "Vitamin A: Night Blindness | B1: Beriberi | C: Scurvy | D: Rickets", hi: "विटामिन A: रतौंधी | B1: बेरी-बेरी | C: स्कर्वी | D: रिकेट्स" }
+        ],
+        formulas: ["1 kWh = 3.6 × 10⁶ Joules"]
+      },
+      {
+        id: "govt_pol_1", track: "GOVT", cls: null, govt: "POLICE",
+        subject: { en: "MP Police GK", hi: "मप्र पुलिस जीके" },
+        title: { en: "Fundamental Rights & MP Rivers", hi: "मौलिक अधिकार व मप्र की नदियाँ" },
+        summary: { en: "Articles 12–35 and major Madhya Pradesh geography facts.", hi: "अनुच्छेद 12–35 और मध्य प्रदेश का भूगोल।" },
+        points: [
+          { en: "Narmada originates at Amarkantak.", hi: "नर्मदा नदी का उद्गम अमरकंटक है।" }
+        ],
+        formulas: ["Kanha • Bandhavgarh • Pench • Panna • Satpura"]
+      },
+      {
+        id: "govt_pat_1", track: "GOVT", cls: null, govt: "PATWARI",
+        subject: { en: "Patwari Hindi & Computer", hi: "पटवारी हिंदी व कंप्यूटर" },
+        title: { en: "Sandhi, Samas & Memory", hi: "संधि, समास एवं मेमोरी" },
+        summary: { en: "Scoring topics for MP Patwari exam.", hi: "मप्र पटवारी परीक्षा के लिए मुख्य स्कोरिंग विषय।" },
+        points: [
+          { en: "1 Byte = 8 Bits. RAM is volatile, ROM is non-volatile.", hi: "1 बाइट = 8 बिट। RAM अस्थायी और ROM स्थायी मेमोरी है।" }
+        ],
+        formulas: ["Ctrl+C Copy | Ctrl+V Paste | Ctrl+P Print"]
+      },
+      {
+        id: "govt_bank_1", track: "GOVT", cls: null, govt: "BANKING",
+        subject: { en: "Banking Reasoning", hi: "बैंकिंग रीजनिंग" },
+        title: { en: "Syllogism & Speed Math", hi: "न्याय निगमन व गति गणित" },
+        summary: { en: "Venn diagram strategy for IBPS & SBI exams.", hi: "आईबीपीएस एवं एसबीआई परीक्षा के लिए वेन आरेख रणनीति।" },
+        points: [
+          { en: "Target ~34 sec per question in Prelims.", hi: "प्रारंभिक परीक्षा में ~34 सेकंड प्रति प्रश्न का लक्ष्य रखें।" }
+        ],
+        formulas: ["SI = (P × R × T) / 100"]
+      }
+    ];
+
+    const PAPERS = [
+      { id: "p1", cat: "MP_BOARD", year: 2025, title: { en: "MP Board Class 10 Math PYQ", hi: "एमपी बोर्ड कक्षा 10 गणित पेपर" }, q: { en: "Find the HCF of 96 and 404.", hi: "96 और 404 का HCF ज्ञात करें।" }, a: "HCF = 4" },
+      { id: "p2", cat: "SSC", year: 2024, title: { en: "SSC CGL Tier-1 Set", hi: "एसएससी सीजीएल टियर-1 सेट" }, q: { en: "If x + 1/x = 5, find x² + 1/x².", hi: "यदि x + 1/x = 5, तो x² + 1/x²?" }, a: "25 - 2 = 23" },
+      { id: "p3", cat: "RAILWAY", year: 2024, title: { en: "RRB NTPC Science Set", hi: "आरआरबी एनटीपीसी विज्ञान सेट" }, q: { en: "Chemical name of Baking Soda?", hi: "बेकिंग सोडा का रासायनिक नाम?" }, a: "Sodium Bicarbonate (NaHCO3)" },
+      { id: "p4", cat: "POLICE", year: 2023, title: { en: "MP Police Constable Set", hi: "मप्र पुलिस कांस्टेबल पेपर" }, q: { en: "Where is MP High Court HQ?", hi: "मप्र उच्च न्यायालय का मुख्यालय?" }, a: "Jabalpur" },
+      { id: "p5", cat: "PATWARI", year: 2023, title: { en: "MP Patwari Solved Set", hi: "मप्र पटवारी हल पेपर" }, q: { en: "'विद्यालय' का संधि-विच्छेद?", hi: "'विद्यालय' का संधि-विच्छेद?" }, a: "विद्या + आलय (दीर्घ संधि)" },
+      { id: "p6", cat: "BANKING", year: 2024, title: { en: "IBPS Clerk Prelims Set", hi: "IBPS क्लर्क प्रारंभिक पेपर" }, q: { en: "Full form of SLR?", hi: "SLR का पूर्ण रूप क्या है?" }, a: "Statutory Liquidity Ratio" }
+    ];
+
+    const QUIZ = [
+      { filter: "SCHOOL", q: { en: "SI unit of electrical resistance?", hi: "विद्युत प्रतिरोध का SI मात्रक?" }, opts: ["Watt", "Ohm (Ω)", "Ampere", "Volt"], ans: 1, exp: { en: "R = V/I → Ohm (Ω).", hi: "R = V/I → ओम (Ω)।" } },
+      { filter: "MP_BOARD", q: { en: "SI unit of lens power?", hi: "लेंस की क्षमता का SI मात्रक?" }, opts: ["Meter", "Dioptre", "Tesla", "Joule"], ans: 1, exp: { en: "P = 1/f(m) measured in Dioptre.", hi: "P = 1/f(m), मात्रक डाइऑप्टर।" } },
+      { filter: "SSC", q: { en: "Article abolishing Untouchability?", hi: "अस्पृश्यता समाप्त करने वाला अनुच्छेद?" }, opts: ["Art 14", "Art 17", "Art 19", "Art 21"], ans: 1, exp: { en: "Article 17 abolishes untouchability.", hi: "अनुच्छेद 17 अस्पृश्यता का अंत करता है।" } },
+      { filter: "RAILWAY", q: { en: "72 km/h in m/s is:", hi: "72 km/h को m/s में बदलें:" }, opts: ["15 m/s", "20 m/s", "25 m/s", "18 m/s"], ans: 1, exp: { en: "72 × 5/18 = 20 m/s.", hi: "72 × 5/18 = 20 m/s।" } },
+      { filter: "POLICE", q: { en: "Origin of Narmada River?", hi: "नर्मदा नदी का उद्गम स्थल?" }, opts: ["Bhopal", "Amarkantak", "Ujjain", "Indore"], ans: 1, exp: { en: "Originates in Amarkantak, MP.", hi: "अमरकंटक, मप्र।" } },
+      { filter: "PATWARI", q: { en: "1 Byte equals how many bits?", hi: "1 बाइट में कितने बिट?" }, opts: ["4", "8", "16", "32"], ans: 1, exp: { en: "1 Byte = 8 bits.", hi: "1 बाइट = 8 बिट।" } },
+      { filter: "BANKING", q: { en: "Central Bank of India is:", hi: "भारत का केंद्रीय बैंक कौन सा है?" }, opts: ["SBI", "NABARD", "RBI", "SEBI"], ans: 2, exp: { en: "Reserve Bank of India (RBI).", hi: "भारतीय रिजर्व बैंक (RBI)।" } }
+    ];
+
+    const DAYS = [
+      { en: "Mon", hi: "सोम" }, { en: "Tue", hi: "मंगल" }, { en: "Wed", hi: "बुध" },
+      { en: "Thu", hi: "गुरु" }, { en: "Fri", hi: "शुक्र" }, { en: "Sat", hi: "शनि" }, { en: "Sun", hi: "रवि" }
+    ];
+
+    function toggleLang() {
+      state.lang = state.lang === "EN" ? "HI" : "EN";
+      save(); render();
+    }
+
+    function setTab(tab) {
+      state.tab = tab; state.selectedChapterId = null;
+      save(); render();
+    }
+
+    function toggleChapterDone(id) {
+      const i = state.completedChapters.indexOf(id);
+      if (i >= 0) state.completedChapters.splice(i, 1); else state.completedChapters.push(id);
+      save(); render();
+    }
+
+    function toggleBookmark(id) {
+      const i = state.bookmarkedChapters.indexOf(id);
+      if (i >= 0) state.bookmarkedChapters.splice(i, 1); else state.bookmarkedChapters.push(id);
+      save(); render();
+    }
+
+    function filteredQuiz() {
+      if (state.quizFilter === "MIXED") return QUIZ;
+      return QUIZ.filter(q => q.filter === state.quizFilter);
+    }
+
+    function selectQuizOption(idx) {
+      if (state.quizAnswered !== null) return;
+      const list = filteredQuiz();
+      state.quizAnswered = idx;
+      if (idx === list[state.quizIndex].ans) state.quizScore++;
+      save(); render();
+    }
+
+    function nextQuiz() {
+      const list = filteredQuiz();
+      if (state.quizIndex + 1 < list.length) {
+        state.quizIndex++; state.quizAnswered = null;
+      } else {
+        state.quizDone = true;
+        state.streak++;
+        state.quizAttempts.unshift({
+          filter: state.quizFilter,
+          score: state.quizScore,
+          total: list.length,
+          pct: Math.round((state.quizScore / list.length) * 100),
+          date: new Date().toLocaleDateString()
+        });
+      }
+      save(); render();
+    }
+
+    function restartQuiz(filter) {
+      state.quizFilter = filter || state.quizFilter;
+      state.quizIndex = 0; state.quizScore = 0; state.quizAnswered = null; state.quizDone = false;
+      save(); render();
+    }
+
+    function addTimetable() {
+      const title = document.getElementById("ttTitle").value.trim();
+      const subject = document.getElementById("ttSub").value.trim();
+      const start = document.getElementById("ttStart").value.trim() || "06:00 AM";
+      const end = document.getElementById("ttEnd").value.trim() || "07:00 AM";
+      if (!title || !subject) return;
+      state.timetable.push({ id: Date.now(), day: state.timetableDay, title, subject, track: "SCHOOL", start, end, done: false });
+      save(); render();
+    }
+
+    function toggleSlot(id) {
+      const s = state.timetable.find(x => x.id === id);
+      if (s) s.done = !s.done;
+      save(); render();
+    }
+
+    function deleteSlot(id) {
+      state.timetable = state.timetable.filter(x => x.id !== id);
+      save(); render();
+    }
+
+    function render() {
+      document.getElementById("langEn").classList.toggle("active", state.lang === "EN");
+      document.getElementById("langHi").classList.toggle("active", state.lang === "HI");
+      document.getElementById("streakBadge").textContent = "🔥 " + state.streak;
+
+      const navItems = [
+        { id: "home", ico: "🏠", label: tr("Home", "होम") },
+        { id: "study", ico: "📚", label: tr("Study", "अध्ययन") },
+        { id: "papers", ico: "📄", label: tr("Papers", "पेपर") },
+        { id: "quiz", ico: "❓", label: tr("Quiz", "क्विज़") },
+        { id: "progress", ico: "📊", label: tr("Progress", "प्रगति") }
+      ];
+      document.getElementById("bottomNav").innerHTML = navItems.map(n =>
+        `<button class="${state.tab === n.id ? 'active' : ''}" onclick="setTab('${n.id}')">
+          <span class="ico">${n.ico}</span><span>${n.label}</span>
+        </button>`
+      ).join("");
+
+      const titles = {
+        home: tr("Welcome, Student", "नमस्ते, विद्यार्थी"),
+        study: tr("Study & Exams", "अध्ययन एवं परीक्षाएँ"),
+        papers: tr("Previous Year Papers", "पुराने प्रश्नपत्र"),
+        quiz: tr("Daily Quiz", "दैनिक क्विज़"),
+        progress: tr("Progress & Timetable", "प्रगति एवं टाइमटेबल")
+      };
+      document.getElementById("headerTitle").textContent = titles[state.tab];
+
+      const app = document.getElementById("app");
+      if (state.selectedChapterId) {
+        const ch = CHAPTERS.find(c => c.id === state.selectedChapterId);
+        const done = state.completedChapters.includes(ch.id);
+        const bm = state.bookmarkedChapters.includes(ch.id);
+        app.innerHTML = `
+          <button class="btn btn-outline btn-sm" onclick="state.selectedChapterId=null;render();">← ${tr("Back", "वापस")}</button>
+          <div class="card" style="margin-top:12px;">
+            <span class="pill">${ch.subject[state.lang.toLowerCase()]}</span>
+            <h2 style="margin-top:8px;">${ch.title[state.lang.toLowerCase()]}</h2>
+            <p class="muted" style="margin-top:8px;">${ch.summary[state.lang.toLowerCase()]}</p>
+            <div class="section-title">${tr("Key Points", "मुख्य बिंदु")}</div>
+            <ul style="padding-left:18px; line-height:1.7;">
+              ${ch.points.map(p => `<li>${p[state.lang.toLowerCase()]}</li>`).join("")}
+            </ul>
+            <div class="section-title">${tr("Formulas", "प्रमुख सूत्र")}</div>
+            ${ch.formulas.map(f => `<div class="formula-box">${f}</div>`).join("")}
+            <div class="btn-row" style="margin-top:14px;">
+              <button class="btn btn-primary" onclick="toggleChapterDone('${ch.id}')">
+                ${done ? tr("✓ Completed", "✓ पूर्ण") : tr("Mark Complete", "पूर्ण चिह्नित करें")}
+              </button>
+              <button class="btn btn-outline" onclick="toggleBookmark('${ch.id}')">
+                ${bm ? tr("★ Bookmarked", "★ बुकमार्क") : tr("☆ Bookmark", "☆ बुकमार्क")}
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (state.tab === "home") {
+        const schTotal = CHAPTERS.filter(c => c.track === "SCHOOL").length;
+        const schDone = CHAPTERS.filter(c => c.track === "SCHOOL" && state.completedChapters.includes(c.id)).length;
+        app.innerHTML = `
+          <div class="hero">
+            <span class="badge">${tr("Bilingual Learning Hub", "द्विभाषी अध्ययन केंद्र")}</span>
+            <h2>${tr("Master School, MP Board & Govt Exams", "स्कूल, एमपी बोर्ड एवं सरकारी परीक्षा की पूरी तैयारी")}</h2>
+            <p>${tr("Switch English / Hindi anytime. Track notes, PYQs, quizzes, and your daily timetable.", "कभी भी हिंदी / अंग्रेज़ी बदलें। नोट्स, पुराने पेपर, क्विज़ और टाइमटेबल ट्रैक करें।")}</p>
+            <div class="btn-row">
+              <button class="btn btn-white" onclick="setTab('quiz')">⚡ ${tr("Daily Quiz", "दैनिक क्विज़")}</button>
+              <button class="btn btn-ghost" onclick="setTab('papers')">📄 ${tr("PYQ Papers", "पुराने पेपर")}</button>
+            </div>
+          </div>
+          <div class="section-title">${tr("Your Study Tracks", "आपके मुख्य अध्ययन ट्रैक")}</div>
+          <div class="card card-click track-card" onclick="state.studyTrack='SCHOOL';setTab('study')">
+            <div class="icon-box">🏫</div>
+            <div style="flex:1;">
+              <strong>${tr("School Study (Classes 9–12)", "स्कूल अध्ययन (कक्षा 9–12)")}</strong>
+              <div class="muted">${schDone}/${schTotal} ${tr("chapters completed", "अध्याय पूर्ण")}</div>
+              <div class="progress-bar"><div style="width:${(schDone / schTotal) * 100}%"></div></div>
+            </div>
+          </div>
+          <div class="card card-click track-card" onclick="state.studyTrack='MP_BOARD';setTab('study')">
+            <div class="icon-box">📘</div>
+            <div style="flex:1;">
+              <strong>${tr("MP Board Preparation", "एमपी बोर्ड तैयारी")}</strong>
+              <div class="muted">${tr("Class 10 & 12 Blueprint & Revision Notes", "कक्षा 10 व 12 ब्लूप्रिंट और नोट्स")}</div>
+            </div>
+          </div>
+          <div class="card card-click track-card" onclick="state.studyTrack='GOVT';setTab('study')">
+            <div class="icon-box">🏛️</div>
+            <div style="flex:1;">
+              <strong>${tr("Government Exam Preparation", "सरकारी परीक्षा तैयारी")}</strong>
+              <div class="muted">SSC • Railway • Police • Patwari • Banking</div>
+            </div>
+          </div>
+          <div class="section-title">${tr("Government Exam Categories", "सरकारी परीक्षा श्रेणियाँ")}</div>
+          <div class="chips">
+            ${["SSC","RAILWAY","POLICE","PATWARI","BANKING"].map(c =>
+              `<button class="chip" onclick="state.studyTrack='GOVT';state.govtCat='${c}';setTab('study')">${c}</button>`
+            ).join("")}
+          </div>`;
+      } else if (state.tab === "study") {
+        let list = CHAPTERS.filter(c => c.track === state.studyTrack);
+        if (state.studyTrack === "SCHOOL" && state.schoolClass > 0) list = list.filter(c => c.cls === state.schoolClass);
+        if (state.studyTrack === "GOVT") list = list.filter(c => c.govt === state.govtCat);
+        app.innerHTML = `
+          <div class="tabs">
+            ${["SCHOOL","MP_BOARD","GOVT"].map(t =>
+              `<button class="tab ${state.studyTrack === t ? 'active' : ''}" onclick="state.studyTrack='${t}';save();render();">
+                ${t === "SCHOOL" ? tr("School", "स्कूल") : t === "MP_BOARD" ? tr("MP Board", "एमपी बोर्ड") : tr("Govt Exams", "सरकारी परीक्षा")}
+              </button>`
+            ).join("")}
+          </div>
+          ${state.studyTrack === "SCHOOL" ? `<div class="chips">${[0,9,10,11,12].map(cls =>
+            `<button class="chip ${state.schoolClass === cls ? 'active' : ''}" onclick="state.schoolClass=${cls};save();render();">
+              ${cls === 0 ? tr("All", "सभी") : tr("Class " + cls, "कक्षा " + cls)}
+            </button>`).join("")}</div>` : ""}
+          ${state.studyTrack === "GOVT" ? `<div class="chips">${["SSC","RAILWAY","POLICE","PATWARI","BANKING"].map(cat =>
+            `<button class="chip ${state.govtCat === cat ? 'active' : ''}" onclick="state.govtCat='${cat}';save();render();">${cat}</button>`).join("")}</div>` : ""}
+          ${list.map(ch => {
+            const done = state.completedChapters.includes(ch.id);
+            return `<div class="card card-click" onclick="state.selectedChapterId='${ch.id}';render();">
+              <div class="row-between">
+                <span class="pill">${ch.subject[state.lang.toLowerCase()]}</span>
+                ${done ? `<span class="pill pill-green">${tr("Done", "पूर्ण")}</span>` : ""}
+              </div>
+              <h3 style="margin-top:8px;">${ch.title[state.lang.toLowerCase()]}</h3>
+              <p class="muted" style="margin-top:4px;">${ch.summary[state.lang.toLowerCase()]}</p>
+            </div>`;
+          }).join("")}`;
+      } else if (state.tab === "papers") {
+        const list = state.paperFilter === "ALL" ? PAPERS : PAPERS.filter(p => p.cat === state.paperFilter);
+        app.innerHTML = `
+          <div class="chips">
+            ${["ALL","MP_BOARD","SSC","RAILWAY","POLICE","PATWARI","BANKING"].map(f =>
+              `<button class="chip ${state.paperFilter === f ? 'active' : ''}" onclick="state.paperFilter='${f}';save();render();">${f}</button>`
+            ).join("")}
+          </div>
+          ${list.map(p => `<div class="card">
+            <div class="row-between"><span class="pill">${p.cat}</span><span class="muted">${p.year}</span></div>
+            <h3 style="margin-top:8px;">${p.title[state.lang.toLowerCase()]}</h3>
+            <p style="margin-top:8px;"><strong>Q:</strong> ${p.q[state.lang.toLowerCase()]}</p>
+            <details style="margin-top:8px;">
+              <summary style="color:var(--blue);font-weight:700;cursor:pointer;">${tr("Show Answer", "उत्तर देखें")}</summary>
+              <div style="margin-top:6px;padding:10px;background:var(--green-bg);color:var(--green);border-radius:10px;font-weight:600;">${p.a}</div>
+            </details>
+          </div>`).join("")}`;
+      } else if (state.tab === "quiz") {
+        const list = filteredQuiz();
+        const q = list[state.quizIndex];
+        app.innerHTML = `
+          <div class="chips">
+            ${["MIXED","SCHOOL","MP_BOARD","SSC","RAILWAY","POLICE","PATWARI","BANKING"].map(f =>
+              `<button class="chip ${state.quizFilter === f ? 'active' : ''}" onclick="restartQuiz('${f}')">${f}</button>`
+            ).join("")}
+          </div>
+          ${state.quizDone ? `<div class="card" style="text-align:center;padding:28px 16px;">
+            <div style="font-size:42px;">🏆</div>
+            <h2 style="margin-top:8px;">${tr("Quiz Complete!", "क्विज़ पूर्ण हुआ!")}</h2>
+            <div style="font-size:32px;font-weight:800;color:var(--blue);margin:10px 0;">${state.quizScore} / ${list.length}</div>
+            <button class="btn btn-primary" onclick="restartQuiz('${state.quizFilter}')">${tr("Practice Again", "फिर से अभ्यास करें")}</button>
+          </div>` : `<div class="card">
+            <div class="row-between"><span class="pill">${q.filter}</span><span class="muted">${state.quizIndex + 1} / ${list.length}</span></div>
+            <h3 style="margin-top:10px;">${q.q[state.lang.toLowerCase()]}</h3>
+            ${q.opts.map((opt, idx) => {
+              let cls = "quiz-opt";
+              if (state.quizAnswered !== null) {
+                if (idx === q.ans) cls += " correct";
+                else if (idx === state.quizAnswered) cls += " wrong";
+              }
+              return `<button class="${cls}" onclick="selectQuizOption(${idx})">${opt}</button>`;
+            }).join("")}
+            ${state.quizAnswered !== null ? `
+              <div style="margin-top:12px;padding:12px;background:var(--tint);border-radius:12px;font-size:13px;">
+                <strong>${tr("Explanation:", "व्याख्या:")}</strong> ${q.exp[state.lang.toLowerCase()]}
+              </div>
+              <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="nextQuiz()">
+                ${state.quizIndex + 1 < list.length ? tr("Next Question", "अगला प्रश्न") : tr("Finish & Save", "समाप्त करें")}
+              </button>` : ""}
+          </div>`}`;
+      } else if (state.tab === "progress") {
+        const pct = Math.round((state.completedChapters.length / CHAPTERS.length) * 100);
+        const daySlots = state.timetable.filter(t => t.day === state.timetableDay);
+        app.innerHTML = `
+          <div class="grid-2">
+            <div class="card"><div class="muted">${tr("Mastery", "प्रगति")}</div><h2 style="color:var(--blue);">${pct}%</h2></div>
+            <div class="card"><div class="muted">${tr("Bookmarks", "बुकमार्क")}</div><h2 style="color:var(--amber);">${state.bookmarkedChapters.length}</h2></div>
+          </div>
+          <div class="section-title">${tr("Study Timetable", "अध्ययन टाइमटेबल")}</div>
+          <div class="chips">${DAYS.map((d, i) =>
+            `<button class="chip ${state.timetableDay === i ? 'active' : ''}" onclick="state.timetableDay=${i};save();render();">${d[state.lang.toLowerCase()]}</button>`
+          ).join("")}</div>
+          ${daySlots.map(s => `<div class="card row-between">
+            <div>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" style="width:auto;margin:0;" ${s.done ? "checked" : ""} onchange="toggleSlot(${s.id})" />
+                <strong style="${s.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">${s.title}</strong>
+              </label>
+              <div class="muted" style="margin-left:24px;">${s.subject} • ${s.start} – ${s.end}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="deleteSlot(${s.id})">✕</button>
+          </div>`).join("")}
+          <div class="card">
+            <strong>${tr("Add Study Session", "अध्ययन सत्र जोड़ें")}</strong>
+            <input id="ttTitle" placeholder="${tr("Topic / Goal", "विषय / लक्ष्य")}" />
+            <input id="ttSub" placeholder="${tr("Subject", "विषय")}" />
+            <div class="grid-2">
+              <input id="ttStart" value="06:30 AM" />
+              <input id="ttEnd" value="07:30 AM" />
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="addTimetable()">+ ${tr("Save Session", "सत्र सहेजें")}</button>
+          </div>`;
+      }
+    }
+
+    render();
+    setTimeout(() => document.getElementById("splash").classList.add("hide"), 1100);
+  </script>
+</body>
+</html>
