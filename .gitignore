@@ -1,20 +1,46 @@
+# IDE & OS
 *.iml
-.gradle
-.kotlin
-/local.properties
+.DS_Store
+Thumbs.db
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+
+# Gradle & Android Build Outputs
+.gradle/
+.kotlin/
+/build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+.build-outputs/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local Config, Secrets & Signing Keys (NEVER commit these to GitHub)
 local.properties
+/local.properties
 .env
+.env.*
+!.env.example
+web-export/.env
+web-export/.env.*
+!web-export/.env.example
+*.jks
+*.keystore
 debug.keystore
-.android-preview/
+debug.keystore.base64
+my-upload-key.jks
 *-debug.log
+
+# Web & Serverless Tooling
+node_modules/
+.vercel/
+.netlify/
+.android-preview/

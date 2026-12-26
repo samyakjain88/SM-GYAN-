@@ -534,4 +534,39 @@ class SmGyanRepository(private val db: FirebaseFirestore) {
             Result.failure(e)
         }
     }
+
+    suspend fun deleteAllUserData(): Result<Unit> {
+        var path = "users/${auth.currentUser?.uid ?: "unauth"}"
+        return try {
+            val uid = requireUserId()
+            val rootDoc = userDoc(uid)
+            val subCollections = listOf(
+                "chapterProgress",
+                "quizAttempts",
+                "timetable",
+                "solvedDoubts",
+                "aiMessages"
+            )
+            for (sub in subCollections) {
+                path = "users/$uid/$sub"
+                val snap = rootDoc.collection(sub).get().await()
+                if (!snap.isEmpty) {
+                    val chunks = snap.documents.chunked(400)
+                    for (chunk in chunks) {
+                        val batch = db.batch()
+                        chunk.forEach { batch.delete(it.reference) }
+                        batch.commit().await()
+                    }
+                }
+            }
+            path = rootDoc.path
+            rootDoc.delete().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.DELETE, path)
+            Result.failure(e)
+        }
+    }
 }

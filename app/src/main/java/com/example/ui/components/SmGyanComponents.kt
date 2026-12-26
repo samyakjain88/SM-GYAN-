@@ -156,6 +156,7 @@ fun StreakBadge(
 @Composable
 fun SoftSectionCard(
     modifier: Modifier = Modifier,
+    containerColor: Color = MaterialTheme.colorScheme.surface,
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
@@ -170,11 +171,13 @@ fun SoftSectionCard(
     Card(
         modifier = cardModifier,
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
-        content()
+        Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
+            content()
+        }
     }
 }
 

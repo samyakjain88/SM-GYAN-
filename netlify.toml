@@ -1,0 +1,8 @@
+[build]
+  publish = "web-export"
+  functions = "web-export/netlify/functions"
+
+[[redirects]]
+  from = "/api/ai-tutor"
+  to = "/.netlify/functions/ai-tutor"
+  status = 200

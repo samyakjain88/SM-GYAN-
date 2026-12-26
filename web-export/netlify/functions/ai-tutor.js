@@ -21,18 +21,27 @@ function json(statusCode, payload) {
   };
 }
 
-function buildSystemInstruction(language) {
+const MODE_DIRECTIVES = {
+  EXPLAIN_SIMPLY: "Use very simple everyday examples and short sentences.",
+  STEP_BY_STEP: "Give clearly numbered step-by-step reasoning and calculations.",
+  SHORT_ANSWER: "Keep the answer concise and exam-ready in 3-5 bullet points.",
+  DETAILED_ANSWER: "Provide thorough explanation with definitions, examples, and formulas.",
+  EXAM_PREP: "Highlight high-weightage points, common mistakes, and 1 quick practice question.",
+  PRACTICE_HINTS: "Give progressive hints first, then show the final takeaway at the bottom."
+};
+
+function buildSystemInstruction(language, mode) {
+  const modeRule = MODE_DIRECTIVES[mode] || MODE_DIRECTIVES.STEP_BY_STEP;
   if (language === "HI") {
     return (
-      "आप SM GYAN के कक्षा 10 (MP Board / NCERT) AI शिक्षक हैं। " +
-      "गणित, विज्ञान, सामाजिक विज्ञान, हिंदी, अंग्रेज़ी और संस्कृत के प्रश्नों का स्पष्ट, " +
-      "सरल, चरणबद्ध और परीक्षा-उपयोगी उत्तर शुद्ध हिंदी में दें।"
+      "आप SM GYAN के AI शिक्षक हैं (कक्षा 9–12, MP Board / CBSE और सरकारी परीक्षाएँ)। " +
+      "सरल, सटीक हिंदी में उत्तर दें और आवश्यकता होने पर मुख्य सूत्र/अंग्रेज़ी शब्द कोष्ठक में लिखें। " +
+      `शिक्षण शैली: ${modeRule} यदि कोई तिथि या अधिसूचना अनिश्चित हो तो स्पष्ट रूप से अनिश्चितता बताएँ।`
     );
   }
   return (
-    "You are the SM GYAN Class 10 (MP Board / NCERT) AI Teacher. " +
-    "Answer student doubts clearly and step-by-step for Mathematics, Science, " +
-    "Social Science, Hindi, English, and Sanskrit in simple English."
+    "You are the SM GYAN AI Teacher covering Classes 9–12 (MP Board & CBSE) and Indian Government Exams. " +
+    `${modeRule} Admit uncertainty honestly instead of inventing official dates or notifications.`
   );
 }
 
@@ -57,6 +66,7 @@ exports.handler = async function handler(event) {
 
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const language = body.language === "HI" ? "HI" : "EN";
+  const mode = typeof body.mode === "string" ? body.mode : "STEP_BY_STEP";
 
   if (!message) {
     return json(400, { error: "Please enter a question." });
@@ -77,7 +87,7 @@ exports.handler = async function handler(event) {
       },
       body: JSON.stringify({
         system_instruction: {
-          parts: [{ text: buildSystemInstruction(language) }]
+          parts: [{ text: buildSystemInstruction(language, mode) }]
         },
         contents: [
           {

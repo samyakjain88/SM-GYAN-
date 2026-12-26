@@ -1,0 +1,92 @@
+# SM GYAN — Learn Smart. Achieve More.
+
+**SM GYAN** is a bilingual (**Hindi & English**) AI-powered educational platform designed for **Indian school students (Classes 9–12, MP Board & CBSE)** and **Government Exam aspirants (SSC, Railway, Banking, Police, MP Patwari, MPPSC & Other Exams)**.
+
+यह रिपॉजिटरी **SM GYAN** के दोनों संस्करणों को एक साथ रखती है:
+1. **Native Android App (`app/`)** — Kotlin + Jetpack Compose + Material 3 (Blue, White & Purple theme, Light/Dark mode, Guest-first + optional Google Sign-In cloud sync, Firebase AI Logic Gemini Teacher, Photo Question Solver, Voice Teacher, Notes Maker + PDF Export, Timed Quizzes, Smart Study Planner, Allowlist-gated Admin Panel, and Disabled-by-default Monetization Preview).
+2. **Responsive Web App (`web-export/`)** — Mobile-first bilingual HTML/CSS/JS companion synced with the same Blue, White & Purple Light/Dark theme, Class 10 Syllabus Tracker, Notes & Sample Papers, Timed Quizzes with Weak-Topic Analysis, Smart Study Planner, XP/Badges, and Serverless Gemini AI Proxy.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── app/                     # Native Android app (Kotlin, Jetpack Compose, Material 3)
+├── gradle/                  # Gradle wrapper & dependency version catalog
+├── firestore.rules          # Zero-trust per-user Firestore security rules
+├── firebase.json            # Firebase config
+├── web-export/              # Synced Blue-White-Purple bilingual Web app
+│   ├── index.html           # 5-tab responsive shell (Home, Learn, AI Teacher, Tests, Profile)
+│   ├── styles.css           # Light (default) & Dark mode tokens + Print/PDF styles
+│   ├── app.js               # Safe DOM rendering, syllabus, quizzes, planner, XP, AI chat
+│   ├── data/                # Class 10 notes, blueprints, MCQs & sample papers (JSON)
+│   ├── api/ai-tutor.js      # Vercel serverless Gemini AI proxy
+│   └── netlify/functions/   # Netlify serverless Gemini AI proxy
+├── index.html               # Zero-404 redirect page for GitHub Pages
+├── vercel.json              # Vercel deployment config (publishes web-export/)
+├── netlify.toml             # Netlify deployment config (publishes web-export/)
+├── .env.example             # Safe placeholder env file (never commit real keys!)
+└── .gitignore               # Protects keystores, APKs, .env, and build caches
+```
+
+---
+
+## Security First (सुरक्षा नियम)
+
+- **Never commit real API keys, `.env` files, `*.jks` / `*.keystore` files, or `debug.keystore.base64` to GitHub.** The included `.gitignore` blocks all of them automatically.
+- **Android App:** Uses **Firebase AI Logic** with App Check — **no Gemini API key is bundled in the APK**.
+- **Web App:** Uses a server-side proxy (`/api/ai-tutor`) that reads `process.env.GEMINI_API_KEY` only on Vercel/Netlify servers — never in browser JS.
+- **Monetization:** Billing, subscriptions, and ads are **strictly disabled** by default until explicitly approved and configured by the owner.
+
+---
+
+## 1. GitHub पर कोड कैसे अपलोड करें (Push to GitHub)
+
+### Option A — AI Studio से सीधे
+AI Studio चैट में दिए गए **GitHub** बटन पर क्लिक करें और अपनी रिपॉजिटरी चुनकर push करें।
+
+### Option B — Command Line से
+```bash
+git init
+git add .
+git commit -m "Initial commit: SM GYAN Android + Web app"
+git branch -M main
+git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO_NAME>.git
+git push -u origin main
+```
+
+---
+
+## 2. Web App Live कैसे करें (Zero 404 Hosting)
+
+### Option A — Vercel (Recommended — AI Teacher सहित)
+1. [Vercel](https://vercel.com) पर **Add New → Project** चुनकर इस GitHub repo को import करें (`vercel.json` अपने आप `web-export/` publish करेगा)।
+2. **Settings → Environment Variables** में जोड़ें:
+   - `GEMINI_API_KEY` = आपकी Google AI Studio Gemini API Key
+   - `GEMINI_MODEL` = `gemini-2.5-flash` (optional)
+3. **Deploy** दबाएँ।
+
+### Option B — Netlify (AI Teacher सहित)
+1. [Netlify](https://www.netlify.com) पर repo connect करें (`netlify.toml` अपने आप publish + functions route करेगा)।
+2. **Environment variables** में `GEMINI_API_KEY` जोड़ें और redeploy करें।
+
+### Option C — GitHub Pages (Static — बिना AI Server Key के)
+1. GitHub Repo → **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main`, `/ (root)`)**।
+2. रूट `index.html` बिना `404` के सीधे `./web-export/` खोल देगा। नोट्स, सिलेबस, क्विज़, सैंपल पेपर और प्लानर पूरी तरह चलेंगे। लाइव Gemini AI के लिए Vercel या Netlify इस्तेमाल करें।
+
+---
+
+## 3. Android App कैसे चलाएँ (Android Studio)
+
+1. Android Studio (latest) में इस रिपॉजिटरी का root folder खोलें।
+2. Gradle sync होने दें।
+3. **Firebase Setup:** अपना `app/google-services.json` और Firebase Console में Debug/Release **SHA-1 / SHA-256** जोड़ें ताकि Google Sign-In और Cloud Sync चल सके।
+4. Real device या emulator पर **Run** करें।
+5. Play Store के लिए अपना Upload Keystore बनाकर **Build → Generate Signed Bundle (AAB)** तैयार करें और Firebase में Release SHA-1/SHA-256 जोड़ें।
+
+---
+
+## Content Disclaimer / सामग्री सूचना
+
+All preloaded chapters, model papers, marks blueprints, and exam guides are clearly labelled as **Sample / Practice Content** for study purposes. Always verify official exam dates, syllabus updates, eligibility rules, and notifications from official MP Board (`mpbse.nic.in`), CBSE, SSC, Railway, MPPSC, or respective government portals.

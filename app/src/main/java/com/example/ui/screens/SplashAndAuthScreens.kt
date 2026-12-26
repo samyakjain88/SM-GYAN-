@@ -7,11 +7,10 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,21 +29,22 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.AccountBalance
-import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.MenuBook
-import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -56,7 +56,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -66,15 +65,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.credentials.CredentialManager
 import com.example.R
-import com.example.core.attemptAutoSignIn
 import com.example.core.onGoogleSignInClicked
 import com.example.data.AppLanguage
+import com.example.data.BoardType
+import com.example.data.GovtExamCategory
+import com.example.data.LocalizedStrings
 import com.example.data.LocalizedStrings.tr
+import com.example.data.StudyStream
 import com.example.ui.components.BrandAsyncImage
 import com.example.ui.components.ErrorStateBanner
 import com.example.ui.components.LanguageTogglePill
+import com.example.ui.components.ThemeToggleIconButton
 import com.example.ui.theme.BrandBlue
 import com.example.ui.theme.BrandBlueDark
+import com.example.ui.theme.BrandPurple
+import com.example.ui.theme.BrandPurpleDark
 import com.example.ui.theme.DeepNavy
 import com.example.ui.theme.MidnightNavy
 import com.example.ui.theme.PureWhite
@@ -83,7 +88,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun SplashScreen(onFinished: () -> Unit) {
-    val scale = remember { Animatable(0.72f) }
+    val scale = remember { Animatable(0.75f) }
     val alpha = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) {
@@ -96,8 +101,8 @@ fun SplashScreen(onFinished: () -> Unit) {
         )
     }
     LaunchedEffect(Unit) {
-        alpha.animateTo(1f, animationSpec = tween(650, easing = FastOutSlowInEasing))
-        delay(1250)
+        alpha.animateTo(1f, animationSpec = tween(600, easing = FastOutSlowInEasing))
+        delay(1100)
         onFinished()
     }
 
@@ -106,19 +111,18 @@ fun SplashScreen(onFinished: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(
-                Brush.verticalGradient(
-                    colors = listOf(MidnightNavy, DeepNavy, BrandBlueDark)
+                Brush.linearGradient(
+                    colors = listOf(MidnightNavy, BrandBlueDark, BrandPurpleDark)
                 )
             )
     ) {
-        // Decorative translucent radial glow rings
         Box(
             modifier = Modifier
                 .size(340.dp)
                 .clip(CircleShape)
                 .background(
                     Brush.radialGradient(
-                        colors = listOf(SkyHighlight.copy(alpha = 0.24f), Color.Transparent)
+                        colors = listOf(BrandPurple.copy(alpha = 0.35f), Color.Transparent)
                     )
                 )
         )
@@ -131,11 +135,11 @@ fun SplashScreen(onFinished: () -> Unit) {
                 .alpha(alpha.value)
         ) {
             Surface(
-                shape = RoundedCornerShape(32.dp),
+                shape = RoundedCornerShape(30.dp),
                 color = DeepNavy,
-                border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.22f)),
-                shadowElevation = 12.dp,
-                modifier = Modifier.size(132.dp)
+                border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.28f)),
+                shadowElevation = 14.dp,
+                modifier = Modifier.size(124.dp)
             ) {
                 BrandAsyncImage(
                     resId = R.drawable.img_sm_gyan_logo,
@@ -144,9 +148,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                     modifier = Modifier.fillMaxSize()
                 )
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
+            Spacer(modifier = Modifier.height(22.dp))
             Text(
                 text = "SM GYAN",
                 style = MaterialTheme.typography.displayLarge.copy(
@@ -156,60 +158,53 @@ fun SplashScreen(onFinished: () -> Unit) {
                 ),
                 color = PureWhite
             )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "School • MP Board • Govt Exams",
-                style = MaterialTheme.typography.titleSmall.copy(letterSpacing = 0.6.sp),
+                text = "Learn Smart. Achieve More.",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = SkyHighlight
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "School • MP Board • CBSE • Govt Exams • AI Teacher",
+                style = MaterialTheme.typography.bodySmall,
                 color = PureWhite.copy(alpha = 0.85f),
                 textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = "ज्ञान ही शक्ति है • Learn Smarter",
-                style = MaterialTheme.typography.bodySmall,
-                color = SkyHighlight.copy(alpha = 0.95f)
             )
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AuthScreen(
+fun OnboardingScreen(
     language: AppLanguage,
+    darkMode: Boolean,
+    initialName: String,
+    initialClass: Int,
+    initialBoard: BoardType,
+    initialStream: StudyStream,
+    initialExam: GovtExamCategory,
     onToggleLanguage: () -> Unit,
-    onAuthSuccess: () -> Unit
+    onToggleDarkMode: () -> Unit,
+    onContinueGuest: (String, Int, BoardType, StudyStream, GovtExamCategory) -> Unit,
+    onGoogleSignedIn: (String, Int, BoardType, StudyStream, GovtExamCategory) -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val credentialManager = remember { CredentialManager.create(context) }
 
+    var name by remember { mutableStateOf(if (initialName == "SM GYAN Learner") "" else initialName) }
+    var selectedClass by remember { mutableIntStateOf(initialClass) }
+    var selectedBoard by remember { mutableStateOf(initialBoard) }
+    var selectedStream by remember { mutableStateOf(initialStream) }
+    var selectedExam by remember { mutableStateOf(initialExam) }
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
-
-    // Silent startup auto sign-in using separate GetGoogleIdOption request
-    LaunchedEffect(Unit) {
-        attemptAutoSignIn(
-            context = context,
-            credentialManager = credentialManager,
-            onAuthSuccess = onAuthSuccess,
-            onUnauthenticated = {},
-            scope = scope
-        )
-    }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(MidnightNavy, DeepNavy, BrandBlue)
-                )
-            )
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -217,119 +212,202 @@ fun AuthScreen(
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 16.dp),
+                .padding(horizontal = 20.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                LanguageTogglePill(
-                    language = language,
-                    onToggle = onToggleLanguage,
-                    onDarkBackground = true
-                )
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Column(
-                modifier = Modifier.widthIn(max = 460.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(28.dp),
-                    color = DeepNavy,
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f)),
-                    modifier = Modifier.size(104.dp)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    BrandAsyncImage(
-                        resId = R.drawable.img_sm_gyan_logo,
-                        contentDescription = "SM GYAN crest",
-                        modifier = Modifier.fillMaxSize()
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.size(34.dp)
+                    ) {
+                        BrandAsyncImage(R.drawable.img_sm_gyan_logo, "SM GYAN", Modifier.fillMaxSize())
+                    }
+                    Text(
+                        text = "SM GYAN",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ThemeToggleIconButton(darkMode = darkMode, onToggle = onToggleDarkMode)
+                    LanguageTogglePill(language = language, onToggle = onToggleLanguage)
+                }
+            }
 
-                Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-                Text(
-                    text = "SM GYAN",
-                    style = MaterialTheme.typography.displayLarge.copy(letterSpacing = 2.sp),
-                    color = PureWhite
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = tr(
-                        language,
-                        "Your bilingual study partner for Classes 9–12, MP Board, and Government Exams.",
-                        "कक्षा 9–12, एमपी बोर्ड और सरकारी परीक्षाओं के लिए आपका द्विभाषी अध्ययन साथी।"
-                    ),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = PureWhite.copy(alpha = 0.88f),
-                    textAlign = TextAlign.Center
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+            Column(
+                modifier = Modifier.widthIn(max = 520.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(22.dp),
+                    color = Color.Transparent,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    AuthFeaturePill(Icons.Rounded.School, tr(language, "Classes 9–12", "कक्षा 9–12"))
-                    AuthFeaturePill(Icons.Rounded.MenuBook, tr(language, "MP Board", "एमपी बोर्ड"))
-                    AuthFeaturePill(Icons.Rounded.AccountBalance, tr(language, "SSC • RRB • Police", "SSC • रेलवे • पुलिस"))
-                    AuthFeaturePill(Icons.Rounded.AutoAwesome, tr(language, "AI Teacher", "AI गुरु"))
-                    AuthFeaturePill(Icons.Rounded.CameraAlt, tr(language, "Photo Solver", "फ़ोटो हल"))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                Brush.linearGradient(listOf(BrandBlue, BrandPurple)),
+                                shape = RoundedCornerShape(22.dp)
+                            )
+                            .padding(18.dp)
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = tr(language, "Learn Smart. Achieve More.", "स्मार्ट सीखें। अधिक हासिल करें।"),
+                                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                                color = PureWhite
+                            )
+                            Text(
+                                text = tr(
+                                    language,
+                                    "Set up your bilingual study workspace in 10 seconds. Start right away in Guest mode — optional Google Sign-In enables cloud sync.",
+                                    "10 सेकंड में अपना अध्ययन सेट करें। गेस्ट मोड में तुरंत शुरू करें — क्लाउड सिंक के लिए Google साइन इन वैकल्पिक है।"
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = PureWhite.copy(alpha = 0.9f)
+                            )
+                        }
+                    }
                 }
 
-                Spacer(modifier = Modifier.height(28.dp))
-
-                // Sign-in card
                 Surface(
-                    shape = RoundedCornerShape(24.dp),
-                    color = PureWhite,
-                    shadowElevation = 8.dp,
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
-                        modifier = Modifier.padding(22.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text(
-                            text = tr(language, "Start Learning Today", "आज ही पढ़ाई शुरू करें"),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = DeepNavy
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = tr(
-                                language,
-                                "Sign in with Google to sync your progress, quiz streak, bookmarks, and timetable securely across devices.",
-                                "अपनी प्रगति, क्विज़ स्ट्रीक, बुकमार्क और टाइमटेबल को सुरक्षित रूप से सिंक करने के लिए Google से साइन इन करें।"
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center
+                        OutlinedTextField(
+                            value = name,
+                            onValueChange = { name = it },
+                            label = { Text(tr(language, "Your Name (optional)", "आपका नाम (वैकल्पिक)")) },
+                            singleLine = true,
+                            leadingIcon = { Icon(Icons.Rounded.PersonOutline, contentDescription = null) },
+                            modifier = Modifier.fillMaxWidth().testTag("onboarding_name_input")
                         )
 
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Text(
+                            text = tr(language, "Select Class", "कक्षा चुनें"),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(9, 10, 11, 12).forEach { cls ->
+                                FilterChip(
+                                    selected = selectedClass == cls,
+                                    onClick = { selectedClass = cls },
+                                    label = { Text(tr(language, "Class $cls", "कक्षा $cls")) },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                )
+                            }
+                        }
 
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            BenefitRow(tr(language, "Hindi & English instant toggle", "हिंदी और अंग्रेज़ी तुरंत बदलें"))
-                            BenefitRow(tr(language, "AI Teacher & Photo Question Solver", "AI गुरु और फ़ोटो प्रश्न हल"))
-                            BenefitRow(tr(language, "Chapter notes, PYQs & Daily Quiz", "अध्याय नोट्स, पुराने पेपर व दैनिक क्विज़"))
+                        Text(
+                            text = tr(language, "Select Board", "बोर्ड चुनें"),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            BoardType.entries.forEach { board ->
+                                FilterChip(
+                                    selected = selectedBoard == board,
+                                    onClick = { selectedBoard = board },
+                                    label = { Text(LocalizedStrings.boardLabel(board, language)) },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                )
+                            }
+                        }
+
+                        if (selectedClass >= 11) {
+                            Text(
+                                text = tr(language, "Stream", "संकाय"),
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                            )
+                            Row(
+                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                listOf(StudyStream.PCM, StudyStream.PCB, StudyStream.COMMERCE, StudyStream.ARTS).forEach { st ->
+                                    FilterChip(
+                                        selected = selectedStream == st,
+                                        onClick = { selectedStream = st },
+                                        label = { Text(LocalizedStrings.streamLabel(st, language)) },
+                                        modifier = Modifier.heightIn(min = 48.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        Text(
+                            text = tr(language, "Target Govt Exam (optional)", "लक्षित सरकारी परीक्षा (वैकल्पिक)"),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        )
+                        Row(
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            GovtExamCategory.entries.forEach { cat ->
+                                FilterChip(
+                                    selected = selectedExam == cat,
+                                    onClick = { selectedExam = cat },
+                                    label = { Text(LocalizedStrings.govtExamLabel(cat, language)) },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                )
+                            }
+                        }
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = BrandPurple, modifier = Modifier.size(18.dp))
+                            Text(
+                                text = tr(language, "Guest mode saves locally. AI tools work online.", "गेस्ट मोड डिवाइस पर सहेजता है। AI टूल ऑनलाइन चलते हैं।"),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
 
                         if (!errorMessage.isNullOrBlank()) {
-                            Spacer(modifier = Modifier.height(14.dp))
                             ErrorStateBanner(message = errorMessage!!)
                         }
 
-                        Spacer(modifier = Modifier.height(20.dp))
-
                         Button(
+                            onClick = {
+                                val finalName = name.trim().ifBlank { "SM GYAN Learner" }
+                                onContinueGuest(finalName, selectedClass, selectedBoard, selectedStream, selectedExam)
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = PureWhite),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 52.dp)
+                                .testTag("continue_guest_button")
+                        ) {
+                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, modifier = Modifier.size(20.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = tr(language, "Start Learning (Guest Mode)", "पढ़ाई शुरू करें (गेस्ट मोड)"),
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                            )
+                        }
+
+                        OutlinedButton(
                             onClick = {
                                 errorMessage = null
                                 isLoading = true
@@ -338,96 +416,35 @@ fun AuthScreen(
                                     credentialManager = credentialManager,
                                     onAuthSuccess = {
                                         isLoading = false
-                                        onAuthSuccess()
+                                        val finalName = name.trim().ifBlank { "SM GYAN Learner" }
+                                        onGoogleSignedIn(finalName, selectedClass, selectedBoard, selectedStream, selectedExam)
                                     },
                                     onAuthError = { msg ->
                                         isLoading = false
                                         errorMessage = msg
                                     },
                                     scope = scope,
-                                    onAuthCancelled = {
-                                        isLoading = false
-                                    }
+                                    onAuthCancelled = { isLoading = false }
                                 )
                             },
                             enabled = !isLoading,
                             shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = BrandBlue,
-                                contentColor = PureWhite
-                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(min = 52.dp)
-                                .testTag("google_sign_in_button")
+                                .heightIn(min = 50.dp)
+                                .testTag("onboarding_google_signin_btn")
                         ) {
                             if (isLoading) {
-                                CircularProgressIndicator(
-                                    color = PureWhite,
-                                    strokeWidth = 2.dp,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
+                                CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(tr(language, "Signing in…", "साइन इन हो रहा है…"))
                             } else {
-                                Text(
-                                    text = tr(language, "Sign in with Google", "Google से साइन इन करें"),
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
-                                )
+                                Text(tr(language, "Sign in with Google (Cloud Sync)", "Google साइन इन (क्लाउड सिंक)"))
                             }
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(20.dp))
             }
         }
-    }
-}
-
-@Composable
-private fun AuthFeaturePill(icon: ImageVector, label: String) {
-    Surface(
-        shape = RoundedCornerShape(999.dp),
-        color = Color.White.copy(alpha = 0.14f),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f))
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = SkyHighlight,
-                modifier = Modifier.size(15.dp)
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = PureWhite
-            )
-        }
-    }
-}
-
-@Composable
-private fun BenefitRow(text: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.CheckCircle,
-            contentDescription = null,
-            tint = BrandBlue,
-            modifier = Modifier.size(18.dp)
-        )
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface
-        )
     }
 }

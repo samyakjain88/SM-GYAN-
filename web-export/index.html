@@ -1,266 +1,243 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SM GYAN — Class 10 Bilingual Study Hub</title>
-  <meta name="description" content="SM GYAN bilingual Hindi & English MP Board / NCERT Class 10 notes, quizzes, solved PYQs, timetable, and Gemini AI Teacher." />
+  <title>SM GYAN — Learn Smart. Achieve More.</title>
+  <meta name="description" content="SM GYAN bilingual Hindi & English study hub for Classes 9–12 (MP Board & CBSE), Government Exams, Class 10 Syllabus Tracker, Timed Quizzes, Planner & Gemini AI Teacher." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Splash Screen -->
   <div id="splash" class="splash" role="status" aria-label="Loading SM GYAN">
-    <div class="splash-card">
+    <div>
       <div class="logo-mark" aria-hidden="true">SM</div>
       <h1 class="splash-title">SM GYAN</h1>
-      <p class="splash-subtitle" data-i18n="splashSubtitle">Class 10 MP Board &amp; NCERT Bilingual Learning</p>
+      <p class="splash-sub" data-i18n="tagline">Learn Smart. Achieve More.</p>
       <div class="splash-loader" aria-hidden="true"></div>
     </div>
   </div>
 
-  <!-- App Shell -->
-  <div id="app" class="app-shell hidden">
+  <div id="app" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
           <div class="logo-mark sm" aria-hidden="true">SM</div>
           <div>
             <div class="brand-name">SM GYAN</div>
-            <div class="brand-sub" data-i18n="brandSub">Class 10 • MP Board</div>
+            <div class="brand-sub" data-i18n="brandSub">Learn Smart. Achieve More.</div>
           </div>
         </div>
         <nav class="desktop-nav" aria-label="Primary Navigation">
           <button class="nav-btn active" data-tab="home" data-i18n="navHome">Home</button>
-          <button class="nav-btn" data-tab="notes" data-i18n="navNotes">Notes</button>
-          <button class="nav-btn" data-tab="quizzes" data-i18n="navQuizzes">Quizzes</button>
-          <button class="nav-btn" data-tab="pyqs" data-i18n="navPyqs">PYQs</button>
-          <button class="nav-btn" data-tab="timetable" data-i18n="navTimetable">Timetable</button>
+          <button class="nav-btn" data-tab="learn" data-i18n="navLearn">Learn</button>
           <button class="nav-btn" data-tab="ai" data-i18n="navAi">AI Teacher</button>
+          <button class="nav-btn" data-tab="tests" data-i18n="navTests">Tests</button>
+          <button class="nav-btn" data-tab="profile" data-i18n="navProfile">Profile</button>
         </nav>
-        <button id="langToggle" class="lang-pill" type="button" aria-label="Switch Language">
-          <span class="lang-opt active" data-lang="EN">EN</span>
-          <span class="lang-opt" data-lang="HI">हिं</span>
-        </button>
+        <div class="top-actions">
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Light/Dark Mode" title="Light / Dark">🌙</button>
+          <button id="langToggle" class="lang-pill" type="button" aria-label="Switch Language">
+            <span class="lang-opt active" data-lang="EN">EN</span>
+            <span class="lang-opt" data-lang="HI">हिं</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <main class="main-content">
-      <div id="loadError" class="banner error hidden" role="alert"></div>
+      <div id="globalBanner" class="banner error hidden" role="alert"></div>
 
-      <!-- HOME TAB -->
+      <!-- HOME -->
       <section id="tab-home" class="tab-panel active">
-        <div class="hero-card">
+        <input id="globalSearch" class="input" type="search" placeholder="Search chapters, subjects, notes, exams..." aria-label="Search SM GYAN" />
+        <div id="searchResults" class="card stack hidden" style="margin-top:10px;"></div>
+
+        <div class="hero-card" style="margin-top:14px;">
           <div>
-            <span class="badge-pill" data-i18n="heroBadge">MP Board &amp; NCERT • 2025</span>
-            <h2 class="hero-title" data-i18n="heroTitle">Class 10 Complete Study Hub</h2>
+            <span class="badge-pill" data-i18n="heroBadge">School • MP Board • Govt Exams</span>
+            <h2 class="hero-title" data-i18n="heroTitle">SM GYAN Bilingual Study Hub</h2>
             <p class="hero-desc" data-i18n="heroDesc">
-              All 6 core subjects with chapter notes, formulas, 30 bilingual MCQs, solved PYQs (2023–2025), study timetable, and Gemini AI Teacher.
+              Class 10 Syllabus Tracker, chapter notes, formulas, sample papers, timed quizzes, study planner, and 6-mode Gemini AI Teacher — in Hindi &amp; English.
             </p>
             <div class="hero-actions">
-              <button class="btn primary" data-goto="notes" data-i18n="ctaNotes">Start Notes</button>
+              <button class="btn white" data-goto="learn" data-i18n="ctaLearn">Open Learn Hub</button>
               <button class="btn outline-light" data-goto="ai" data-i18n="ctaAi">Ask AI Teacher</button>
             </div>
           </div>
           <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-num" id="statCompleted">0 / 0</div>
-              <div class="stat-label" data-i18n="statChapters">Chapters Done</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statBookmarks">0</div>
-              <div class="stat-label" data-i18n="statBookmarks">Bookmarked</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statQuizBest">0%</div>
-              <div class="stat-label" data-i18n="statBestScore">Best Quiz Score</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statStreak">0</div>
-              <div class="stat-label" data-i18n="statStreak">Quiz Streak</div>
-            </div>
+            <div class="stat-box"><div class="stat-num" id="statChapters">0 / 0</div><div class="stat-label" data-i18n="statChapters">Chapters Done</div></div>
+            <div class="stat-box"><div class="stat-num" id="statXp">0 XP</div><div class="stat-label" data-i18n="statXp">Level &amp; XP</div></div>
+            <div class="stat-box"><div class="stat-num" id="statBest">0%</div><div class="stat-label" data-i18n="statBest">Best Accuracy</div></div>
+            <div class="stat-box"><div class="stat-num" id="statStreak">0d</div><div class="stat-label" data-i18n="statStreak">Study Streak</div></div>
           </div>
         </div>
 
-        <div class="section-head">
-          <h3 data-i18n="subjectsHeading">All 6 Class 10 Subjects</h3>
-          <span class="muted" data-i18n="tapToOpen">Tap a subject to filter notes</span>
+        <div class="section-head"><h3 data-i18n="sectionsHeading">Three Study Sections</h3></div>
+        <div class="grid-3">
+          <div class="card" style="cursor:pointer" data-goto-sub="school">
+            <span class="pill-blue" data-i18n="tagSchool">Classes 9–12</span>
+            <h4 style="margin:8px 0 4px;" data-i18n="schoolTitle">School Study</h4>
+            <p class="muted" style="margin:0;" data-i18n="schoolSub">Class 10 syllabus tracker, notes, formulas &amp; bookmarks.</p>
+          </div>
+          <div class="card" style="cursor:pointer" data-goto-sub="mpboard">
+            <span class="pill-ai" data-i18n="tagBoard">MP Board Special</span>
+            <h4 style="margin:8px 0 4px;" data-i18n="boardTitle">Blueprint &amp; Sample Papers</h4>
+            <p class="muted" style="margin:0;" data-i18n="boardSub">Sample question papers &amp; chapter weightage overview.</p>
+          </div>
+          <div class="card" style="cursor:pointer" data-goto-sub="govt">
+            <span class="pill-sample" data-i18n="tagSample">Sample Guides</span>
+            <h4 style="margin:8px 0 4px;" data-i18n="govtTitle">Government Exams</h4>
+            <p class="muted" style="margin:0;" data-i18n="govtSub">SSC, Railway, Banking, Police, MP Patwari, MPPSC &amp; Other.</p>
+          </div>
         </div>
-        <div id="subjectCards" class="subject-grid"></div>
 
-        <div class="section-head">
-          <h3 data-i18n="blueprintHeading">MP Board Class 10 Blueprint</h3>
-        </div>
-        <div id="blueprintList" class="card-grid"></div>
+        <div class="section-head"><h3 data-i18n="subjectsHeading">Class 10 Subjects</h3></div>
+        <div id="homeSubjectGrid" class="grid-3"></div>
       </section>
 
-      <!-- NOTES TAB -->
-      <section id="tab-notes" class="tab-panel">
-        <div class="panel-header">
+      <!-- LEARN -->
+      <section id="tab-learn" class="tab-panel">
+        <div class="row-between">
           <div>
-            <h2 data-i18n="notesTitle">Chapter-wise Notes</h2>
-            <p class="muted" data-i18n="notesSub">Summaries, key points, formulas &amp; MP Board exam tips</p>
+            <h2 style="margin:0;" data-i18n="learnTitle">Learn Hub</h2>
+            <p class="muted" style="margin:2px 0 0;" data-i18n="learnSub">Syllabus tracker, sample notes, MP Board papers &amp; Govt Exam guides</p>
           </div>
-          <input id="noteSearch" type="search" class="search-input" placeholder="Search chapters..." aria-label="Search chapters" />
         </div>
-        <div id="notesSubjectChips" class="chip-row" role="tablist" aria-label="Filter notes by subject"></div>
-        <div id="notesList" class="card-grid"></div>
+        <div class="chip-row" style="margin-top:12px;">
+          <button class="chip active" data-learn-mode="syllabus" data-i18n="learnSyllabus">Class 10 Syllabus</button>
+          <button class="chip" data-learn-mode="notes" data-i18n="learnNotes">Chapter Notes</button>
+          <button class="chip" data-learn-mode="papers" data-i18n="learnPapers">Sample Papers</button>
+          <button class="chip" data-learn-mode="govt" data-i18n="learnGovt">Govt Exams</button>
+        </div>
+
+        <div id="learnSyllabusView" class="stack"></div>
+        <div id="learnNotesView" class="hidden stack">
+          <div id="noteSubjectChips" class="chip-row"></div>
+          <div id="notesList" class="grid-2"></div>
+        </div>
+        <div id="learnPapersView" class="hidden stack"></div>
+        <div id="learnGovtView" class="hidden stack"></div>
       </section>
 
-      <!-- QUIZZES TAB -->
-      <section id="tab-quizzes" class="tab-panel">
-        <div class="panel-header">
-          <div>
-            <h2 data-i18n="quizTitle">Class 10 Bilingual Quiz</h2>
-            <p class="muted" data-i18n="quizSub">Instant explanations after every answer</p>
-          </div>
-        </div>
-        <div id="quizSubjectChips" class="chip-row" role="tablist" aria-label="Filter quiz by subject"></div>
-        <div id="quizSetupCard" class="surface-card center-card">
-          <div class="quiz-badge" id="quizCountBadge">30 MCQs</div>
-          <h3 data-i18n="quizReady">Ready to test your preparation?</h3>
-          <p class="muted" data-i18n="quizReadyDesc">Pick a subject above or attempt a mixed 10-question practice quiz.</p>
-          <button id="startQuizBtn" class="btn primary lg" type="button" data-i18n="startQuiz">Start Quiz</button>
-        </div>
-        <div id="quizActiveCard" class="surface-card hidden">
-          <div class="quiz-meta">
-            <span id="quizProgressText" class="badge-soft">Q 1 / 10</span>
-            <span id="quizSubjectTag" class="badge-outline">Math</span>
-          </div>
-          <div class="progress-bar"><div id="quizProgressFill" class="progress-fill"></div></div>
-          <h3 id="quizPrompt" class="quiz-prompt"></h3>
-          <div id="quizOptions" class="quiz-options"></div>
-          <div id="quizExplanation" class="explain-box hidden"></div>
-          <div class="quiz-footer">
-            <button id="quitQuizBtn" class="btn text" type="button" data-i18n="exitQuiz">Exit</button>
-            <button id="nextQuizBtn" class="btn primary hidden" type="button" data-i18n="nextQuestion">Next Question</button>
-          </div>
-        </div>
-        <div id="quizResultCard" class="surface-card center-card hidden">
-          <div class="result-score" id="quizScoreText">0 / 0</div>
-          <h3 id="quizResultTitle">Great Effort!</h3>
-          <p id="quizResultSub" class="muted"></p>
-          <button id="retryQuizBtn" class="btn primary lg" type="button" data-i18n="retryQuiz">Try Again</button>
-        </div>
-      </section>
-
-      <!-- PYQS TAB -->
-      <section id="tab-pyqs" class="tab-panel">
-        <div class="panel-header">
-          <div>
-            <h2 data-i18n="pyqTitle">MP Board Solved PYQs (2023–2025)</h2>
-            <p class="muted" data-i18n="pyqSub">Tap any question to reveal its bilingual model answer</p>
-          </div>
-        </div>
-        <div id="pyqSubjectChips" class="chip-row" role="tablist" aria-label="Filter PYQs by subject"></div>
-        <div id="pyqList" class="stack-list"></div>
-      </section>
-
-      <!-- TIMETABLE TAB -->
-      <section id="tab-timetable" class="tab-panel">
-        <div class="panel-header">
-          <div>
-            <h2 data-i18n="timetableTitle">Study Timetable</h2>
-            <p class="muted" data-i18n="timetableSub">Saved locally on your device</p>
-          </div>
-        </div>
-        <form id="slotForm" class="surface-card form-grid">
-          <input id="slotTitle" type="text" required maxlength="80" placeholder="Topic (e.g., Trigonometry Practice)" />
-          <select id="slotSubject" aria-label="Subject">
-            <option value="Mathematics">Mathematics / गणित</option>
-            <option value="Science">Science / विज्ञान</option>
-            <option value="Social Science">Social Science / सा. विज्ञान</option>
-            <option value="Hindi">Hindi / हिंदी</option>
-            <option value="English">English / अंग्रेज़ी</option>
-            <option value="Sanskrit">Sanskrit / संस्कृत</option>
-          </select>
-          <select id="slotDay" aria-label="Day">
-            <option value="0">Monday / सोमवार</option>
-            <option value="1">Tuesday / मंगलवार</option>
-            <option value="2">Wednesday / बुधवार</option>
-            <option value="3">Thursday / गुरुवार</option>
-            <option value="4">Friday / शुक्रवार</option>
-            <option value="5">Saturday / शनिवार</option>
-            <option value="6">Sunday / रविवार</option>
-          </select>
-          <input id="slotTime" type="time" value="18:00" required aria-label="Start Time" />
-          <button class="btn primary" type="submit" data-i18n="addSlot">Add Slot</button>
-        </form>
-        <div id="timetableList" class="stack-list"></div>
-      </section>
-
-      <!-- AI TEACHER TAB -->
+      <!-- AI TEACHER -->
       <section id="tab-ai" class="tab-panel">
-        <div class="panel-header">
-          <div>
-            <h2 data-i18n="aiTitle">SM GYAN AI Teacher</h2>
-            <p class="muted" data-i18n="aiSub">Powered securely by Gemini serverless API (/api/ai-tutor)</p>
+        <div class="card stack">
+          <div class="row-between">
+            <div>
+              <h2 style="margin:0;" data-i18n="aiTitle">Gemini AI Teacher</h2>
+              <p class="muted" style="margin:2px 0 0;" data-i18n="aiSub">Runs securely via /api/ai-tutor server proxy (Vercel / Netlify)</p>
+            </div>
+            <span class="pill-ai" data-i18n="aiSafeBadge">No API Key in Browser</span>
+          </div>
+          <div id="aiModeChips" class="chip-row"></div>
+          <div id="aiChatBox" class="chat-box"></div>
+          <div id="aiStatusBanner" class="banner info hidden"></div>
+          <form id="aiForm" class="row" style="flex-wrap:nowrap;">
+            <input id="aiInput" class="input" type="text" maxlength="800" placeholder="Ask a question in Hindi or English..." required />
+            <button id="aiSendBtn" class="btn purple" type="submit" data-i18n="sendBtn">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TESTS & PLANNER -->
+      <section id="tab-tests" class="tab-panel">
+        <div class="chip-row">
+          <button class="chip active" data-tests-mode="quiz" data-i18n="testsQuiz">Tests &amp; Quizzes</button>
+          <button class="chip" data-tests-mode="planner" data-i18n="testsPlanner">Smart Study Planner</button>
+        </div>
+
+        <div id="testsQuizView" class="stack">
+          <div class="row-between">
+            <div id="quizSubjectChips" class="chip-row" style="margin:0;"></div>
+            <label class="row" style="cursor:pointer;font-size:13px;font-weight:600;">
+              <input id="timedToggle" type="checkbox" />
+              <span data-i18n="timedMode">Timed Mode</span>
+            </label>
+          </div>
+          <div id="quizCard" class="card"></div>
+          <div id="weakTopicsCard" class="card hidden"></div>
+        </div>
+
+        <div id="testsPlannerView" class="hidden stack">
+          <div class="card stack">
+            <h3 style="margin:0;" data-i18n="plannerAdd">Add Study Slot</h3>
+            <div class="grid-3">
+              <input id="slotTitle" class="input" type="text" placeholder="Topic (e.g. Trigonometry)" />
+              <input id="slotSubject" class="input" type="text" placeholder="Subject" />
+              <select id="slotDay" class="select">
+                <option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option>
+                <option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option>
+                <option value="6">Sunday</option>
+              </select>
+            </div>
+            <div class="row">
+              <input id="slotTime" class="input" style="max-width:200px;" type="text" value="06:00 - 07:00 PM" />
+              <button id="addSlotBtn" class="btn primary" type="button" data-i18n="addBtn">Add Task</button>
+            </div>
+          </div>
+          <div id="plannerList" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="tab-profile" class="tab-panel">
+        <div class="grid-2">
+          <div class="card stack">
+            <h2 style="margin:0;" data-i18n="profileTitle">Student Profile</h2>
+            <p class="muted" style="margin:0;" data-i18n="profileNote">Local Guest Mode — progress is saved privately in this browser.</p>
+            <div class="row">
+              <span class="pill-ai" id="profileLevelPill">Level 1 • 0 XP</span>
+              <span class="pill-blue" id="profileStreakPill">0d Streak</span>
+            </div>
+            <button class="btn outline" type="button" id="printSummaryBtn" data-i18n="printBtn">Print / Save Notes PDF</button>
+            <button class="btn danger" type="button" id="clearDataBtn" data-i18n="clearBtn">Clear All Local Data</button>
+          </div>
+          <div class="card stack">
+            <h3 style="margin:0;" data-i18n="badgesTitle">Badges &amp; Milestones</h3>
+            <div id="badgesList" class="stack"></div>
           </div>
         </div>
-        <div class="surface-card chat-shell">
-          <div class="ai-notice" id="aiNotice" data-i18n="aiNotice">
-            Set GEMINI_API_KEY in your Vercel or Netlify environment variables to enable live Gemini responses. Never put your key in frontend JS.
+        <div class="card stack" style="margin-top:12px;">
+          <div class="row-between">
+            <h3 style="margin:0;" data-i18n="planPreviewTitle">Membership &amp; Billing Preview</h3>
+            <span class="pill-sample" data-i18n="disabledBadge">Disabled / Preview Only</span>
           </div>
-          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
-          <div class="quick-prompts">
-            <button type="button" class="chip" data-prompt-en="Explain Ohm's Law simply with one example" data-prompt-hi="ओम का नियम एक उदाहरण के साथ सरल भाषा में समझाएँ" data-i18n="qpOhm">Explain Ohm's Law</button>
-            <button type="button" class="chip" data-prompt-en="Summarize Surdas Ke Pad for MP Board 10th" data-prompt-hi="एमपी बोर्ड 10वीं के लिए सूरदास के पद का सार लिखें" data-i18n="qpSurdas">Surdas Ke Pad Summary</button>
-            <button type="button" class="chip" data-prompt-en="Give 3 tips to remember trigonometry formulas" data-prompt-hi="त्रिकोणमिति के सूत्र याद रखने के 3 आसान उपाय बताएँ" data-i18n="qpTrig">Trigonometry Tips</button>
-          </div>
-          <form id="chatForm" class="chat-form">
-            <input id="chatInput" type="text" maxlength="800" required placeholder="Ask any Class 10 doubt..." autocomplete="off" />
-            <button id="chatSendBtn" class="btn primary" type="submit" data-i18n="sendBtn">Send</button>
-          </form>
+          <p class="muted" style="margin:0;" data-i18n="planPreviewDesc">
+            No payments, subscriptions, or ads are active on this web app. All core study tools remain free until explicitly enabled by the owner.
+          </p>
         </div>
       </section>
     </main>
 
-    <!-- Bottom Nav (Mobile) -->
     <nav class="bottom-nav" aria-label="Mobile Navigation">
-      <button class="bnav-btn active" data-tab="home">
-        <span aria-hidden="true">🏠</span>
-        <span data-i18n="navHome">Home</span>
-      </button>
-      <button class="bnav-btn" data-tab="notes">
-        <span aria-hidden="true">📘</span>
-        <span data-i18n="navNotes">Notes</span>
-      </button>
-      <button class="bnav-btn" data-tab="quizzes">
-        <span aria-hidden="true">❓</span>
-        <span data-i18n="navQuizzes">Quiz</span>
-      </button>
-      <button class="bnav-btn" data-tab="pyqs">
-        <span aria-hidden="true">📄</span>
-        <span data-i18n="navPyqs">PYQs</span>
-      </button>
-      <button class="bnav-btn" data-tab="ai">
-        <span aria-hidden="true">✨</span>
-        <span data-i18n="navAi">AI</span>
-      </button>
+      <button class="nav-btn active" data-tab="home" data-i18n="navHome">Home</button>
+      <button class="nav-btn" data-tab="learn" data-i18n="navLearn">Learn</button>
+      <button class="nav-btn" data-tab="ai" data-i18n="navAi">AI</button>
+      <button class="nav-btn" data-tab="tests" data-i18n="navTests">Tests</button>
+      <button class="nav-btn" data-tab="profile" data-i18n="navProfile">Profile</button>
     </nav>
   </div>
 
-  <!-- Chapter Detail Modal -->
-  <div id="chapterModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div>
-          <span id="modalMeta" class="badge-soft"></span>
-          <h2 id="modalTitle"></h2>
+  <!-- Note Detail Modal -->
+  <div id="noteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card stack">
+      <div class="row-between">
+        <span class="pill-blue" id="modalSubject"></span>
+        <div class="row no-print">
+          <button class="btn outline" id="modalBookmarkBtn" type="button">Bookmark</button>
+          <button class="btn outline" id="modalPrintBtn" type="button">Print / PDF</button>
+          <button class="btn primary" id="modalCloseBtn" type="button">Close</button>
         </div>
-        <button id="modalCloseBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
       </div>
-      <div id="modalBody" class="modal-body"></div>
-      <div class="modal-foot">
-        <button id="modalBookmarkBtn" class="btn outline" type="button"></button>
-        <button id="modalCompleteBtn" class="btn primary" type="button"></button>
-      </div>
+      <h2 id="modalTitle" style="margin:0;"></h2>
+      <p id="modalSummary" style="margin:0;"></p>
+      <div id="modalBody" class="stack"></div>
     </div>
   </div>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js"></script>
 </body>
 </html>

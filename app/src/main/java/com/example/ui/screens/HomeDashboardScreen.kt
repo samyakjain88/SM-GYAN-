@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -28,14 +27,15 @@ import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.NoteAlt
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.School
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -43,6 +43,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,69 +59,68 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.AdminAnnouncement
 import com.example.data.AppLanguage
+import com.example.data.ChapterNote
 import com.example.data.ChapterProgress
-import com.example.data.EducationalCatalog
+import com.example.data.ExtendedCatalog
 import com.example.data.GovtExamCategory
 import com.example.data.LocalizedStrings
 import com.example.data.LocalizedStrings.tr
 import com.example.data.MainTrack
+import com.example.data.StudentPreferences
 import com.example.data.TimetableSlot
 import com.example.ui.components.BrandAsyncImage
-import com.example.ui.components.InfoChipPill
+import com.example.ui.components.ContentBadgePill
+import com.example.ui.components.GlobalSearchBar
 import com.example.ui.components.LanguageTogglePill
 import com.example.ui.components.SectionHeadingRow
 import com.example.ui.components.SoftSectionCard
-import com.example.ui.components.StreakBadge
+import com.example.ui.components.ThemeToggleIconButton
+import com.example.ui.components.XpBadgeChip
+import com.example.ui.theme.AmberStreak
 import com.example.ui.theme.BrandBlue
 import com.example.ui.theme.BrandBlueDark
-import com.example.ui.theme.DeepNavy
-import com.example.ui.theme.EmeraldContainer
+import com.example.ui.theme.BrandPurple
 import com.example.ui.theme.EmeraldSuccess
 import com.example.ui.theme.IndigoAccent
-import com.example.ui.theme.IndigoContainer
 import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SoftBlueTint
-import com.example.ui.theme.TealAccent
-import com.example.ui.theme.TealContainer
-import java.util.Calendar
 
 @Composable
 fun HomeDashboardScreen(
-    displayName: String,
-    language: AppLanguage,
-    streakCount: Int,
+    prefs: StudentPreferences,
     chapterProgress: List<ChapterProgress>,
     timetableSlots: List<TimetableSlot>,
+    announcements: List<AdminAnnouncement>,
     onToggleLanguage: () -> Unit,
+    onToggleDarkMode: () -> Unit,
     onOpenTrack: (MainTrack) -> Unit,
     onOpenGovtCategory: (GovtExamCategory) -> Unit,
-    onOpenAiTeacher: () -> Unit,
-    onOpenPhotoSolver: () -> Unit,
+    onOpenChapter: (ChapterNote) -> Unit,
+    onOpenAiTab: (AiStudioTab) -> Unit,
     onOpenQuiz: () -> Unit,
     onOpenPapers: () -> Unit,
     onOpenTimetable: () -> Unit,
     onToggleSlotDone: (TimetableSlot) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val firstName = displayName.substringBefore(" ").ifBlank {
-        tr(language, "Student", "विद्यार्थी")
-    }
-    val progressMap = chapterProgress.associateBy { it.chapterId }
-    val totalCompleted = chapterProgress.count { it.completed }
-    val totalChapters = EducationalCatalog.chapters.size.coerceAtLeast(1)
+    val lang = prefs.language
+    var searchQuery by remember { mutableStateOf("") }
 
-    val calDay = Calendar.getInstance().get(Calendar.DAY_OF_WEEK)
-    val todayIdx = when (calDay) {
-        Calendar.MONDAY -> 0
-        Calendar.TUESDAY -> 1
-        Calendar.WEDNESDAY -> 2
-        Calendar.THURSDAY -> 3
-        Calendar.FRIDAY -> 4
-        Calendar.SATURDAY -> 5
-        else -> 6
+    val totalChapters = ExtendedCatalog.allChaptersCombined.size.coerceAtLeast(1)
+    val completedChapters = chapterProgress.count { it.completed }
+    val searchResults = remember(searchQuery, lang) {
+        val q = searchQuery.trim().lowercase()
+        if (q.isEmpty()) emptyList()
+        else ExtendedCatalog.allChaptersCombined.filter { ch ->
+            ch.title.en.lowercase().contains(q) ||
+                ch.title.hi.lowercase().contains(q) ||
+                ch.subject.en.lowercase().contains(q) ||
+                ch.subject.hi.lowercase().contains(q) ||
+                ch.summary.en.lowercase().contains(q)
+        }.take(6)
     }
-    val todaysSlots = timetableSlots.filter { it.dayOfWeek.toInt() == todayIdx }.take(3)
 
     Box(
         modifier = modifier
@@ -128,383 +131,291 @@ fun HomeDashboardScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 760.dp),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .widthIn(max = 780.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Top Greeting Header
+            // Top Brand Bar + Theme + Language
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "SM GYAN",
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        )
-                        Text(
-                            text = tr(language, "Hello, $firstName", "नमस्ते, $firstName"),
-                            style = MaterialTheme.typography.headlineMedium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.weight(1f)
                     ) {
-                        StreakBadge(streakCount = streakCount)
-                        LanguageTogglePill(
-                            language = language,
-                            onToggle = onToggleLanguage
-                        )
-                    }
-                }
-            }
-
-            // Hero Banner with AI Teacher & Photo Question Solver
-            item {
-                Surface(
-                    shape = RoundedCornerShape(24.dp),
-                    color = BrandBlueDark,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 178.dp)
-                ) {
-                    Box(modifier = Modifier.fillMaxWidth()) {
-                        BrandAsyncImage(
-                            resId = R.drawable.img_hero_study,
-                            contentDescription = "SM GYAN study banner",
-                            modifier = Modifier.matchParentSize()
-                        )
-                        Box(
-                            modifier = Modifier
-                                .matchParentSize()
-                                .background(
-                                    Brush.horizontalGradient(
-                                        colors = listOf(
-                                            DeepNavy.copy(alpha = 0.92f),
-                                            BrandBlueDark.copy(alpha = 0.72f),
-                                            Color.Transparent
-                                        )
-                                    )
-                                )
-                        )
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            InfoChipPill(
-                                text = tr(language, "AI Study Assistant", "AI अध्ययन सहायक"),
-                                containerColor = Color.White.copy(alpha = 0.2f),
-                                contentColor = PureWhite
+                        Surface(shape = RoundedCornerShape(12.dp), modifier = Modifier.size(40.dp)) {
+                            BrandAsyncImage(R.drawable.img_sm_gyan_logo, "SM GYAN logo", Modifier.fillMaxSize())
+                        }
+                        Column {
+                            Text(
+                                text = "SM GYAN",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = tr(
-                                    language,
-                                    "Snap a question or\nask your AI Teacher",
-                                    "फ़ोटो खींचें या अपने\nAI गुरु से तुरंत पूछें"
-                                ),
-                                style = MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    color = PureWhite
-                                ),
-                                modifier = Modifier.fillMaxWidth(0.75f)
+                                text = tr(lang, "Learn Smart. Achieve More.", "स्मार्ट सीखें। अधिक हासिल करें।"),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Button(
-                                    onClick = onOpenPhotoSolver,
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = PureWhite,
-                                        contentColor = BrandBlueDark
-                                    ),
-                                    shape = RoundedCornerShape(12.dp),
-                                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
-                                    modifier = Modifier
-                                        .heightIn(min = 48.dp)
-                                        .testTag("home_photo_solver_button")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.CameraAlt,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = tr(language, "Photo Solve", "फ़ोटो हल"),
-                                        style = MaterialTheme.typography.labelLarge
-                                    )
-                                }
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = Color.White.copy(alpha = 0.18f),
-                                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.4f)),
-                                    modifier = Modifier
-                                        .heightIn(min = 48.dp)
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .clickable(onClick = onOpenAiTeacher)
-                                        .testTag("home_ai_teacher_button")
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.padding(horizontal = 14.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.AutoAwesome,
-                                            contentDescription = null,
-                                            tint = PureWhite,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        Text(
-                                            text = tr(language, "AI Teacher", "AI गुरु"),
-                                            style = MaterialTheme.typography.labelLarge,
-                                            color = PureWhite
-                                        )
-                                    }
-                                }
-                            }
                         }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        ThemeToggleIconButton(darkMode = prefs.darkMode, onToggle = onToggleDarkMode)
+                        LanguageTogglePill(language = lang, onToggle = onToggleLanguage)
                     }
                 }
             }
 
-            // Three Core Study Tracks
+            // Global Search Bar
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SectionHeadingRow(
-                        title = tr(language, "Your Study Tracks", "आपके मुख्य अध्ययन ट्रैक"),
-                        actionLabel = "$totalCompleted/$totalChapters",
-                        onAction = { onOpenTrack(MainTrack.SCHOOL) }
-                    )
-
-                    val schoolChapters = EducationalCatalog.chapters.filter { it.track == MainTrack.SCHOOL }
-                    val schoolDone = schoolChapters.count { progressMap[it.id]?.completed == true }
-                    val mpChapters = EducationalCatalog.chapters.filter { it.track == MainTrack.MP_BOARD }
-                    val mpDone = mpChapters.count { progressMap[it.id]?.completed == true }
-                    val govtChapters = EducationalCatalog.chapters.filter { it.track == MainTrack.GOVT }
-                    val govtDone = govtChapters.count { progressMap[it.id]?.completed == true }
-
-                    TrackDashboardCard(
-                        icon = Icons.Rounded.School,
-                        iconBg = SoftBlueTint,
-                        iconTint = BrandBlue,
-                        title = LocalizedStrings.trackLabel(MainTrack.SCHOOL, language),
-                        subtitle = tr(language, "Classes 9, 10, 11 & 12 • Chapter Notes", "कक्षा 9, 10, 11 व 12 • अध्याय नोट्स"),
-                        done = schoolDone,
-                        total = schoolChapters.size,
-                        tag = "track_card_school",
-                        onClick = { onOpenTrack(MainTrack.SCHOOL) }
-                    )
-                    TrackDashboardCard(
-                        icon = Icons.Rounded.MenuBook,
-                        iconBg = IndigoContainer,
-                        iconTint = IndigoAccent,
-                        title = LocalizedStrings.trackLabel(MainTrack.MP_BOARD, language),
-                        subtitle = tr(language, "Class 10 & 12 Blueprint, Model & PYQs", "कक्षा 10 व 12 ब्लूप्रिंट, मॉडल एवं पुराने पेपर"),
-                        done = mpDone,
-                        total = mpChapters.size,
-                        tag = "track_card_mp_board",
-                        onClick = { onOpenTrack(MainTrack.MP_BOARD) }
-                    )
-                    TrackDashboardCard(
-                        icon = Icons.Rounded.AccountBalance,
-                        iconBg = TealContainer,
-                        iconTint = TealAccent,
-                        title = LocalizedStrings.trackLabel(MainTrack.GOVT, language),
-                        subtitle = tr(language, "SSC, Railway, Police, Patwari & Banking", "एसएससी, रेलवे, पुलिस, पटवारी एवं बैंकिंग"),
-                        done = govtDone,
-                        total = govtChapters.size,
-                        tag = "track_card_govt",
-                        onClick = { onOpenTrack(MainTrack.GOVT) }
-                    )
-                }
+                GlobalSearchBar(
+                    query = searchQuery,
+                    onQueryChange = { searchQuery = it },
+                    placeholder = tr(lang, "Search chapters, subjects, notes, exams…", "अध्याय, विषय, नोट्स या परीक्षा खोजें…")
+                )
             }
 
-            // Government Exam Categories Quick Strip
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = tr(language, "Government Exam Categories", "सरकारी परीक्षा श्रेणियाँ"),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        GovtExamCategory.entries.forEach { category ->
-                            Surface(
-                                shape = RoundedCornerShape(14.dp),
-                                color = MaterialTheme.colorScheme.surface,
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .clickable { onOpenGovtCategory(category) }
-                                    .testTag("home_govt_${category.id.lowercase()}")
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(8.dp)
-                                            .clip(CircleShape)
-                                            .background(BrandBlue)
-                                    )
-                                    Text(
-                                        text = LocalizedStrings.govtExamLabel(category, language),
-                                        style = MaterialTheme.typography.labelLarge
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Quick Tools Grid: Daily Quiz & PYQ Papers & Timetable
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    QuickActionTile(
-                        icon = Icons.Rounded.Quiz,
-                        title = tr(language, "Daily Quiz", "दैनिक क्विज़"),
-                        subtitle = tr(language, "Test & build streak", "अभ्यास व स्ट्रीक बढ़ाएँ"),
-                        accent = BrandBlue,
-                        accentBg = SoftBlueTint,
-                        onClick = onOpenQuiz,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("home_daily_quiz_card")
-                    )
-                    QuickActionTile(
-                        icon = Icons.Rounded.Description,
-                        title = tr(language, "PYQ Papers", "पुराने पेपर"),
-                        subtitle = tr(language, "Solved sets", "हल प्रश्नपत्र"),
-                        accent = EmeraldSuccess,
-                        accentBg = EmeraldContainer,
-                        onClick = onOpenPapers,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("home_pyq_card")
-                    )
-                }
-            }
-
-            // Today's Study Timetable Preview
-            item {
-                SoftSectionCard {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(SoftBlueTint)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.CalendarMonth,
-                                        contentDescription = null,
-                                        tint = BrandBlue,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                                Column {
-                                    Text(
-                                        text = tr(language, "Today's Timetable", "आज का टाइमटेबल"),
-                                        style = MaterialTheme.typography.titleMedium
-                                    )
-                                    Text(
-                                        text = LocalizedStrings.dayFull(todayIdx, language),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .clickable(onClick = onOpenTimetable)
-                                    .padding(horizontal = 8.dp)
-                                    .testTag("home_open_timetable_button")
-                            ) {
-                                Text(
-                                    text = tr(language, "Manage", "प्रबंधन"),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = BrandBlue
-                                )
-                            }
-                        }
-
-                        if (todaysSlots.isEmpty()) {
+            // Live Search Results
+            if (searchQuery.isNotBlank()) {
+                item {
+                    SoftSectionCard {
+                        if (searchResults.isEmpty()) {
                             Text(
-                                text = tr(
-                                    language,
-                                    "No study sessions scheduled for today. Tap Manage to plan your routine.",
-                                    "आज के लिए कोई अध्ययन सत्र नहीं है। अपनी दिनचर्या बनाने के लिए प्रबंधन पर टैप करें।"
-                                ),
+                                text = tr(lang, "No matching chapters found. Try asking AI Teacher!", "कोई मेल खाता अध्याय नहीं मिला। AI गुरु से पूछें!"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         } else {
-                            todaysSlots.forEach { slot ->
+                            searchResults.forEach { ch ->
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f))
-                                        .padding(horizontal = 6.dp, vertical = 4.dp),
-                                    verticalAlignment = Alignment.CenterVertically
+                                        .heightIn(min = 48.dp)
+                                        .clickable { onOpenChapter(ch) }
+                                        .padding(vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(ch.title.get(lang), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold))
+                                        Text(
+                                            "${ch.subject.get(lang)} • ${ch.classLevel?.let { "Class $it" } ?: ch.govtCategory?.name.orEmpty()}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Hero Blue-Purple Greeting + Progress Card
+            item {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(Brush.linearGradient(listOf(BrandBlueDark, BrandBlue, BrandPurple)))
+                        .padding(18.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = tr(lang, "Namaste, ${prefs.displayName}", "नमस्ते, ${prefs.displayName}"),
+                                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                                    color = PureWhite,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = "Class ${prefs.selectedClass} • ${LocalizedStrings.boardLabel(prefs.selectedBoard, lang)} • ${LocalizedStrings.govtExamLabel(prefs.targetGovtExam, lang)}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = PureWhite.copy(alpha = 0.88f)
+                                )
+                            }
+                            Surface(shape = RoundedCornerShape(999.dp), color = PureWhite.copy(alpha = 0.2f)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                ) {
+                                    Icon(Icons.Rounded.LocalFireDepartment, contentDescription = null, tint = AmberStreak, modifier = Modifier.size(15.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("${prefs.streakCount}d", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = PureWhite)
+                                }
+                            }
+                        }
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            XpBadgeChip(xpPoints = prefs.xpPoints)
+                            Text(
+                                text = tr(lang, "$completedChapters / $totalChapters chapters", "$completedChapters / $totalChapters अध्याय"),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = PureWhite.copy(alpha = 0.9f)
+                            )
+                        }
+
+                        LinearProgressIndicator(
+                            progress = { completedChapters.toFloat() / totalChapters.toFloat() },
+                            color = PureWhite,
+                            trackColor = PureWhite.copy(alpha = 0.25f),
+                            strokeCap = StrokeCap.Round,
+                            modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(999.dp))
+                        )
+                    }
+                }
+            }
+
+            // Latest Announcement Banner
+            announcements.firstOrNull()?.let { ann ->
+                item {
+                    SoftSectionCard(containerColor = MaterialTheme.colorScheme.secondaryContainer) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+                            Icon(Icons.Rounded.Campaign, contentDescription = null, tint = BrandPurple)
+                            Column {
+                                Text(ann.title, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+                                Text(ann.body, style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Unified 3 Study Sections
+            item {
+                SectionHeadingRow(title = tr(lang, "Three Study Sections", "तीन प्रमुख अध्ययन सेक्शन"))
+                Spacer(modifier = Modifier.height(8.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    TrackBannerCard(
+                        icon = Icons.Rounded.School,
+                        title = LocalizedStrings.trackLabel(MainTrack.SCHOOL, lang),
+                        subtitle = LocalizedStrings.trackSubtitle(MainTrack.SCHOOL, lang),
+                        tint = BrandBlue,
+                        onClick = { onOpenTrack(MainTrack.SCHOOL) },
+                        testTag = "home_track_school"
+                    )
+                    TrackBannerCard(
+                        icon = Icons.Rounded.MenuBook,
+                        title = LocalizedStrings.trackLabel(MainTrack.MP_BOARD, lang),
+                        subtitle = LocalizedStrings.trackSubtitle(MainTrack.MP_BOARD, lang),
+                        tint = BrandPurple,
+                        onClick = { onOpenTrack(MainTrack.MP_BOARD) },
+                        testTag = "home_track_mpboard"
+                    )
+                    TrackBannerCard(
+                        icon = Icons.Rounded.AccountBalance,
+                        title = LocalizedStrings.trackLabel(MainTrack.GOVT, lang),
+                        subtitle = LocalizedStrings.trackSubtitle(MainTrack.GOVT, lang),
+                        tint = IndigoAccent,
+                        onClick = { onOpenTrack(MainTrack.GOVT) },
+                        testTag = "home_track_govt"
+                    )
+                }
+            }
+
+            // AI Study Tools Shortcuts
+            item {
+                SectionHeadingRow(title = tr(lang, "AI & Exam Tools", "AI व परीक्षा टूल्स"))
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    QuickToolTile(Icons.Rounded.AutoAwesome, tr(lang, "AI Teacher", "AI गुरु"), BrandPurple) { onOpenAiTab(AiStudioTab.CHAT) }
+                    QuickToolTile(Icons.Rounded.CameraAlt, tr(lang, "Photo Solver", "फ़ोटो हल"), BrandBlue) { onOpenAiTab(AiStudioTab.PHOTO) }
+                    QuickToolTile(Icons.Rounded.NoteAlt, tr(lang, "Notes Maker", "नोट्स मेकर"), IndigoAccent) { onOpenAiTab(AiStudioTab.NOTES) }
+                    QuickToolTile(Icons.Rounded.Quiz, tr(lang, "Mock Tests", "मॉक टेस्ट"), EmeraldSuccess, onOpenQuiz)
+                    QuickToolTile(Icons.Rounded.Description, tr(lang, "Papers", "मॉडल पेपर"), AmberStreak, onOpenPapers)
+                    QuickToolTile(Icons.Rounded.CalendarMonth, tr(lang, "Planner", "प्लानर"), BrandBlueDark, onOpenTimetable)
+                }
+            }
+
+            // Quick Govt Exam Categories
+            item {
+                SectionHeadingRow(title = tr(lang, "Government Exams", "सरकारी परीक्षाएँ"))
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    GovtExamCategory.entries.forEach { cat ->
+                        Surface(
+                            shape = RoundedCornerShape(999.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clickable { onOpenGovtCategory(cat) }
+                        ) {
+                            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 16.dp)) {
+                                Text(LocalizedStrings.govtExamLabel(cat, lang), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold))
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Today's Planner Slots
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(tr(lang, "Today's Study Goals", "आज के अध्ययन लक्ष्य"), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                    Text(
+                        text = tr(lang, "Manage →", "प्रबंधन →"),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable(onClick = onOpenTimetable).padding(8.dp)
+                    )
+                }
+                if (timetableSlots.isEmpty()) {
+                    SoftSectionCard {
+                        Text(
+                            tr(lang, "No study tasks scheduled yet. Tap Manage to build your smart timetable!", "अभी कोई कार्य तय नहीं है। टाइमटेबल बनाने हेतु 'प्रबंधन' दबाएँ।"),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        timetableSlots.take(3).forEach { slot ->
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
                                 ) {
                                     IconButton(onClick = { onToggleSlotDone(slot) }) {
                                         Icon(
                                             imageVector = if (slot.completed) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
-                                            contentDescription = "Toggle session completed",
-                                            tint = if (slot.completed) EmeraldSuccess else MaterialTheme.colorScheme.onSurfaceVariant
+                                            contentDescription = "Toggle task",
+                                            tint = if (slot.completed) EmeraldSuccess else MaterialTheme.colorScheme.primary
                                         )
                                     }
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = slot.title,
-                                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        Text(
-                                            text = "${slot.subject} • ${slot.startTime} – ${slot.endTime}",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
+                                        Text(slot.title, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold))
+                                        Text("${slot.subject} • ${slot.startTime}–${slot.endTime}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
+                                    ContentBadgePill(slot.track)
                                 }
                             }
                         }
@@ -516,135 +427,70 @@ fun HomeDashboardScreen(
 }
 
 @Composable
-private fun TrackDashboardCard(
+private fun TrackBannerCard(
     icon: ImageVector,
-    iconBg: Color,
-    iconTint: Color,
     title: String,
     subtitle: String,
-    done: Int,
-    total: Int,
-    tag: String,
-    onClick: () -> Unit
+    tint: Color,
+    onClick: () -> Unit,
+    testTag: String
 ) {
-    val fraction = if (total > 0) done.toFloat() / total.toFloat() else 0f
-    SoftSectionCard(
-        onClick = onClick,
-        modifier = Modifier.testTag(tag)
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .testTag(testTag)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(14.dp)
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(50.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(iconBg)
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(26.dp)
-                )
-            }
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                )
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    LinearProgressIndicator(
-                        progress = { fraction },
-                        color = iconTint,
-                        trackColor = iconBg,
-                        strokeCap = StrokeCap.Round,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                    )
-                    Text(
-                        text = "$done/$total",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+            Surface(shape = RoundedCornerShape(14.dp), color = tint.copy(alpha = 0.14f), modifier = Modifier.size(48.dp)) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(icon, contentDescription = null, tint = tint)
                 }
             }
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp)
-            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = tint)
         }
     }
 }
 
 @Composable
-private fun QuickActionTile(
+private fun QuickToolTile(
     icon: ImageVector,
-    title: String,
-    subtitle: String,
-    accent: Color,
-    accentBg: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    label: String,
+    tint: Color,
+    onClick: () -> Unit
 ) {
-    SoftSectionCard(
-        onClick = onClick,
-        modifier = modifier
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier
+            .width(104.dp)
+            .heightIn(min = 84.dp)
+            .clickable(onClick = onClick)
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(accentBg)
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.size(22.dp)
-                )
+            Surface(shape = RoundedCornerShape(12.dp), color = tint.copy(alpha = 0.14f), modifier = Modifier.size(38.dp)) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+                }
             }
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(label, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

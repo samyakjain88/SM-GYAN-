@@ -3,4 +3,7 @@
     <cache-path
         name="camera_photos"
         path="camera/" />
+    <cache-path
+        name="exported_pdfs"
+        path="pdfs/" />
 </paths>
