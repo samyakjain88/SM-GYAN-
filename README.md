@@ -109,6 +109,17 @@ Secrets जुड़ने के बाद **Run workflow** चलाते ह
 
 ---
 
+## 5. PWABuilder URL कैसे पाएँ (Vercel Free Deploy Checklist)
+
+AI Studio के preview URLs login-protected होते हैं इसलिए **PWABuilder** में काम नहीं करते। असली public HTTPS URL पाने के लिए:
+
+1. नीचे चैट में दिए गए **GitHub** बटन से यह प्रोजेक्ट अपने GitHub repo में push करें।
+2. [vercel.com](https://vercel.com) खोलें → **Add New → Project** → अपना GitHub repo चुनें (`vercel.json` अपने-आप `web-export/`, `/manifest.json`, `/sw.js` headers और `/api/ai-tutor` सेट कर देगा)।
+3. **Environment Variables** में `GEMINI_API_KEY` जोड़ें और **Deploy** पर क्लिक करें।
+4. Vercel से मिलने वाला live URL (`https://<your-project>.vercel.app/`) कॉपी करें और सीधे [pwabuilder.com](https://www.pwabuilder.com) में paste करके अपना Android/Store package तैयार करें!
+
+---
+
 ## Content Disclaimer / सामग्री सूचना
 
 All preloaded chapters, model papers, marks blueprints, and exam guides are clearly labelled as **Sample / Practice Content** for study purposes. Always verify official exam dates, syllabus updates, eligibility rules, and notifications from official MP Board (`mpbse.nic.in`), CBSE, SSC, Railway, MPPSC, or respective government portals.
