@@ -1,31 +1,99 @@
 {
   "name": "SM GYAN — Learn Smart. Achieve More.",
   "short_name": "SM GYAN",
-  "description": "Bilingual Hindi & English study hub for Classes 9–12 (MP Board & CBSE), Government Exams, Class 10 Syllabus Tracker, Timed Quizzes, Study Planner & Gemini AI Teacher.",
+  "description": "Bilingual Hindi & English AI education hub for Classes 1–12 (MP Board, CBSE & State Boards), 11 Government Exam hubs (UPSC, MPPSC, SSC, Railway, Banking, Police, Army, Patwari, Group 2 & 4, Teaching), Timed Quizzes, Study Planner, Daily Digest & Offline Notes.",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "tabbed",
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "tab_strip": {
+    "home_tab": {
+      "scope_patterns": [
+        {
+          "pathname": "/"
+        },
+        {
+          "pathname": "/index.html"
+        }
+      ]
+    },
+    "new_tab_button": {
+      "url": "./index.html"
+    }
+  },
   "orientation": "portrait-primary",
-  "background_color": "#f6f8fd",
-  "theme_color": "#1d4ed8",
+  "background_color": "#f5f7fc",
+  "theme_color": "#10152f",
   "lang": "en",
+  "dir": "ltr",
   "categories": [
     "education",
     "books"
   ],
+  "prefer_related_applications": false,
   "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ask AI Teacher",
+      "short_name": "AI Teacher",
+      "description": "Ask any doubt in Hindi or English",
+      "url": "./index.html#ai",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
-      "src": "./icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
+      "name": "Mock Tests & Quizzes",
+      "short_name": "Tests",
+      "description": "Practice timed school and govt exam quizzes",
+      "url": "./index.html#tests",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

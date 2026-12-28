@@ -10,8 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="SM GYAN" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -45,6 +46,7 @@
           <button class="nav-btn" data-tab="profile" data-i18n="navProfile">Profile</button>
         </nav>
         <div class="top-actions">
+          <button id="installAppBtn" class="lang-pill hidden" type="button" aria-label="Install SM GYAN App" title="Install App">⬇ Install</button>
           <button id="notifBtn" class="icon-btn" type="button" aria-label="Updates" title="Updates">🔔</button>
           <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Light/Dark Mode" title="Light / Dark">🌙</button>
           <button id="langToggle" class="lang-pill" type="button" aria-label="Switch Language">
@@ -57,6 +59,7 @@
     </header>
 
     <main class="main-content">
+      <div id="offlineBanner" class="banner error hidden" role="status" aria-live="polite"></div>
       <div id="globalBanner" class="banner error hidden" role="alert"></div>
 
       <!-- HOME -->

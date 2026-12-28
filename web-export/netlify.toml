@@ -6,3 +6,9 @@
   from = "/api/ai-tutor"
   to = "/.netlify/functions/ai-tutor"
   status = 200
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Service-Worker-Allowed = "/"

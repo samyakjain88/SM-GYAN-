@@ -2072,11 +2072,62 @@
       }
     });
 
+    setupPwa();
     applyLanguage();
     setTimeout(() => {
       $("splash").classList.add("hidden");
       $("app").classList.remove("hidden");
     }, 650);
+  }
+
+  function setupPwa() {
+    const offlineBanner = $("offlineBanner");
+    const installBtn = $("installAppBtn");
+    let deferredPrompt = null;
+
+    const updateOnlineUi = () => {
+      if (!offlineBanner) return;
+      if (navigator.onLine === false) {
+        offlineBanner.textContent = tr(
+          "Offline mode: Cached lessons, notes & quizzes still work. Live AI requires internet.",
+          "ऑफ़लाइन मोड: कैश्ड पाठ, नोट्स व क्विज़ उपलब्ध हैं। लाइव AI के लिए इंटरनेट ज़रूरी है।"
+        );
+        offlineBanner.classList.remove("hidden");
+      } else {
+        offlineBanner.classList.add("hidden");
+      }
+    };
+    window.addEventListener("online", updateOnlineUi);
+    window.addEventListener("offline", updateOnlineUi);
+    updateOnlineUi();
+
+    window.addEventListener("beforeinstallprompt", (ev) => {
+      ev.preventDefault();
+      deferredPrompt = ev;
+      if (installBtn) {
+        installBtn.textContent = tr("⬇ Install", "⬇ इंस्टॉल");
+        installBtn.classList.remove("hidden");
+      }
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice.catch(() => null);
+        deferredPrompt = null;
+        installBtn.classList.add("hidden");
+      });
+    }
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      if (installBtn) installBtn.classList.add("hidden");
+    });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);
