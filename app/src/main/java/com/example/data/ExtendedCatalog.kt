@@ -251,14 +251,18 @@ object ExtendedCatalog {
     )
 
     val allChaptersCombined: List<ChapterNote> by lazy {
-        EducationalCatalog.chapters + extraChapters
+        Classes1To5AndExamsCatalog.classes1To5Chapters +
+            Classes6To8Catalog.starterChapters +
+            EducationalCatalog.chapters +
+            extraChapters +
+            Classes1To5AndExamsCatalog.extraExamChapters
     }
 
     val allGovtOverviewsCombined: List<GovtExamOverview> by lazy {
-        EducationalCatalog.govtExamOverviews + extraGovtOverviews
+        EducationalCatalog.govtExamOverviews + extraGovtOverviews + Classes1To5AndExamsCatalog.extraExamOverviews
     }
 
     val allQuizzesCombined: List<QuizQuestion> by lazy {
-        EducationalCatalog.quizQuestions + extraQuizzes
+        EducationalCatalog.quizQuestions + extraQuizzes + Classes1To5AndExamsCatalog.extraQuizzes
     }
 }

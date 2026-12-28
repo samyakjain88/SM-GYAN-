@@ -2,9 +2,16 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SM GYAN — Learn Smart. Achieve More.</title>
-  <meta name="description" content="SM GYAN bilingual Hindi & English study hub for Classes 9–12 (MP Board & CBSE), Government Exams, Class 10 Syllabus Tracker, Timed Quizzes, Planner & Gemini AI Teacher." />
+  <meta name="description" content="SM GYAN bilingual Hindi & English AI education app for school boards, Government Exams, syllabus tracker, timed quizzes, planner & Gemini AI Teacher." />
+  <meta name="theme-color" content="#10152f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SM GYAN" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,24 +32,26 @@
       <div class="topbar-inner">
         <div class="brand">
           <div class="logo-mark sm" aria-hidden="true">SM</div>
-          <div>
+          <div style="min-width:0;">
             <div class="brand-name">SM GYAN</div>
             <div class="brand-sub" data-i18n="brandSub">Learn Smart. Achieve More.</div>
           </div>
         </div>
         <nav class="desktop-nav" aria-label="Primary Navigation">
           <button class="nav-btn active" data-tab="home" data-i18n="navHome">Home</button>
-          <button class="nav-btn" data-tab="learn" data-i18n="navLearn">Learn</button>
+          <button class="nav-btn" data-tab="learn" data-i18n="navLearn">Subjects</button>
           <button class="nav-btn" data-tab="ai" data-i18n="navAi">AI Teacher</button>
           <button class="nav-btn" data-tab="tests" data-i18n="navTests">Tests</button>
           <button class="nav-btn" data-tab="profile" data-i18n="navProfile">Profile</button>
         </nav>
         <div class="top-actions">
+          <button id="notifBtn" class="icon-btn" type="button" aria-label="Updates" title="Updates">🔔</button>
           <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Light/Dark Mode" title="Light / Dark">🌙</button>
           <button id="langToggle" class="lang-pill" type="button" aria-label="Switch Language">
             <span class="lang-opt active" data-lang="EN">EN</span>
             <span class="lang-opt" data-lang="HI">हिं</span>
           </button>
+          <button id="profileAvatarBtn" class="avatar-btn" type="button" aria-label="Open Student Profile">S</button>
         </div>
       </div>
     </header>
@@ -52,35 +61,110 @@
 
       <!-- HOME -->
       <section id="tab-home" class="tab-panel active">
-        <input id="globalSearch" class="input" type="search" placeholder="Search chapters, subjects, notes, exams..." aria-label="Search SM GYAN" />
-        <div id="searchResults" class="card stack hidden" style="margin-top:10px;"></div>
-
-        <div class="hero-card" style="margin-top:14px;">
-          <div>
-            <span class="badge-pill" data-i18n="heroBadge">School • MP Board • Govt Exams</span>
-            <h2 class="hero-title" data-i18n="heroTitle">SM GYAN Bilingual Study Hub</h2>
-            <p class="hero-desc" data-i18n="heroDesc">
-              Class 10 Syllabus Tracker, chapter notes, formulas, sample papers, timed quizzes, study planner, and 6-mode Gemini AI Teacher — in Hindi &amp; English.
-            </p>
-            <div class="hero-actions">
-              <button class="btn white" data-goto="learn" data-i18n="ctaLearn">Open Learn Hub</button>
-              <button class="btn outline-light" data-goto="ai" data-i18n="ctaAi">Ask AI Teacher</button>
+        <!-- 1. Compact Learning Banner -->
+        <div class="compact-banner">
+          <div class="compact-banner-top">
+            <div style="flex:1;min-width:200px;">
+              <h2 class="banner-title" data-i18n="bannerGreeting">Ready to learn with SM GYAN?</h2>
+              <p class="banner-sub" id="bannerProgressSub">Class 10 • 0% syllabus done</p>
             </div>
+            <span class="badge-pill" data-i18n="heroBadge">Boards • Govt Exams</span>
           </div>
-          <div class="stats-grid">
-            <div class="stat-box"><div class="stat-num" id="statChapters">0 / 0</div><div class="stat-label" data-i18n="statChapters">Chapters Done</div></div>
-            <div class="stat-box"><div class="stat-num" id="statXp">0 XP</div><div class="stat-label" data-i18n="statXp">Level &amp; XP</div></div>
-            <div class="stat-box"><div class="stat-num" id="statBest">0%</div><div class="stat-label" data-i18n="statBest">Best Accuracy</div></div>
-            <div class="stat-box"><div class="stat-num" id="statStreak">0d</div><div class="stat-label" data-i18n="statStreak">Study Streak</div></div>
+          <div class="banner-actions">
+            <button class="btn white" data-goto="ai" data-i18n="ctaAi">✨ Ask AI Teacher</button>
+            <button id="homeHomeworkBtn" class="banner-stat-pill" type="button" data-i18n="homeworkCta">📘 Homework Help</button>
+            <button class="banner-stat-pill" type="button" data-goto="profile">🔥 <span id="statStreak">0d</span></button>
+            <button class="banner-stat-pill" type="button" data-goto="learn">📚 <span id="statChapters">0/0</span></button>
+            <button class="banner-stat-pill" type="button" data-goto="profile">⚡ <span id="statXp">0 XP</span></button>
+            <button class="banner-stat-pill" type="button" data-goto="tests">🎯 <span id="statBest">0%</span></button>
           </div>
         </div>
 
-        <div class="section-head"><h3 data-i18n="sectionsHeading">Three Study Sections</h3></div>
+        <!-- 2. Smart Search + Wrapped Suggestion Chips -->
+        <div style="margin-top:14px;">
+          <input id="globalSearch" class="input" type="search" placeholder="Search chapters, subjects, notes and exams..." aria-label="Search SM GYAN" />
+          <div class="chip-row" style="margin-top:8px;margin-bottom:0;" id="searchSuggestionChips">
+            <button class="chip" type="button" data-search="Mathematics">Mathematics</button>
+            <button class="chip" type="button" data-search="Science">Science</button>
+            <button class="chip" type="button" data-search="English">English</button>
+            <button class="chip" type="button" data-search="Hindi">Hindi</button>
+            <button class="chip" type="button" data-search="Social">Social Science</button>
+            <button class="chip" type="button" data-search="Sanskrit">Sanskrit</button>
+          </div>
+          <div id="searchResults" class="card stack hidden" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- 3. Prominent AI Teacher Showcase -->
+        <div class="ai-showcase" style="margin-top:16px;">
+          <div class="ai-showcase-head">
+            <div class="ai-avatar-badge" aria-hidden="true">🤖</div>
+            <div style="min-width:0;flex:1;">
+              <h3 style="margin:0;font-size:18px;font-weight:800;" data-i18n="aiShowcaseTitle">AI Teacher Studio</h3>
+              <p style="margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.88);" data-i18n="aiShowcaseDesc">Ask any study question and get step-by-step explanations in Hindi &amp; English.</p>
+            </div>
+          </div>
+          <div class="ai-action-grid">
+            <button class="ai-action-chip" type="button" data-ai-quick="ask">✨ <span data-i18n="aiChipAsk">Ask Question</span></button>
+            <button class="ai-action-chip" type="button" data-ai-quick="steps">💡 <span data-i18n="aiChipSteps">Step-by-Step</span></button>
+            <button class="ai-action-chip" type="button" data-ai-quick="photo">📷 <span data-i18n="aiChipPhoto">Doubt Photo Tip</span></button>
+            <button class="ai-action-chip" type="button" data-ai-quick="lang">🌐 <span data-i18n="aiChipLang">Hindi / English</span></button>
+          </div>
+          <button id="aiContinueBtn" class="ai-continue-btn hidden" type="button">
+            <span id="aiContinueLabel">💬 Continue previous conversation</span>
+            <span style="color:var(--primary);font-weight:800;">→</span>
+          </button>
+        </div>
+
+        <!-- 3.5 Today's Study Mission -->
+        <div class="section-head"><h3 data-i18n="missionHeading">Today's Study Mission</h3></div>
+        <div id="studyMissionCard" class="card mission-card"></div>
+
+        <!-- 4. Continue Learning + Quick Access Hub (My Library & Smart Path) -->
+        <div class="section-head"><h3 data-i18n="continueHeading">Continue Learning</h3></div>
+        <div id="continueLearningCard" class="card"></div>
+        <div class="grid-2" style="margin-top:10px;">
+          <button id="homeOpenLibraryBtn" class="quick-hub-btn" type="button">
+            <span class="tool-icon-box" style="background:var(--primary-soft);">📚</span>
+            <span style="min-width:0;text-align:left;flex:1;">
+              <strong style="display:block;font-size:14px;" data-i18n="myLibraryTitle">My Learning Library</strong>
+              <span class="muted" id="homeLibraryCount" style="font-size:12px;">0 saved items</span>
+            </span>
+            <span style="color:var(--primary);font-weight:800;">→</span>
+          </button>
+          <button id="homeOpenPathBtn" class="quick-hub-btn" type="button">
+            <span class="tool-icon-box" style="background:var(--purple-soft);">🧭</span>
+            <span style="min-width:0;text-align:left;flex:1;">
+              <strong style="display:block;font-size:14px;" data-i18n="smartPathTitle">Smart Learning Path</strong>
+              <span class="muted" style="font-size:12px;" data-i18n="smartPathSub">Soft-guided roadmap</span>
+            </span>
+            <span style="color:var(--purple);font-weight:800;">→</span>
+          </button>
+        </div>
+
+        <!-- 5. Daily Learning Section -->
+        <div class="section-head"><h3 data-i18n="dailyHeading">Daily Learning</h3></div>
+        <div id="dailyLearningGrid" class="grid-daily"></div>
+        <div id="dailyRevisionTip" class="card" style="margin-top:10px;background:var(--purple-soft);border-color:rgba(109,40,217,0.22);"></div>
+        <div id="dailyDigestCard" class="card stack" style="margin-top:12px;"></div>
+
+        <!-- 6. Subject Library (6 cards) -->
+        <div class="section-head">
+          <h3 data-i18n="subjectsHeading">Subject Library</h3>
+          <button class="btn outline" style="min-height:36px;padding:6px 12px;" data-goto="learn" data-i18n="viewAll">All →</button>
+        </div>
+        <div id="homeSubjectGrid" class="grid-subjects"></div>
+
+        <!-- 7. Premium Study Tools (8 cards) -->
+        <div class="section-head"><h3 data-i18n="toolsHeading">Premium Study Tools</h3></div>
+        <div id="homeStudyToolsGrid" class="grid-tools"></div>
+
+        <!-- 8. Preserved Boards & Government Exams -->
+        <div class="section-head"><h3 data-i18n="sectionsHeading">Boards &amp; Government Exams</h3></div>
         <div class="grid-3">
           <div class="card" style="cursor:pointer" data-goto-sub="school">
-            <span class="pill-blue" data-i18n="tagSchool">Classes 9–12</span>
+            <span class="pill-blue" data-i18n="tagSchool">Classes 1–12</span>
             <h4 style="margin:8px 0 4px;" data-i18n="schoolTitle">School Study</h4>
-            <p class="muted" style="margin:0;" data-i18n="schoolSub">Class 10 syllabus tracker, notes, formulas &amp; bookmarks.</p>
+            <p class="muted" style="margin:0;" data-i18n="schoolSub">Syllabus tracker, notes, formulas &amp; bookmarks.</p>
           </div>
           <div class="card" style="cursor:pointer" data-goto-sub="mpboard">
             <span class="pill-ai" data-i18n="tagBoard">MP Board Special</span>
@@ -88,32 +172,31 @@
             <p class="muted" style="margin:0;" data-i18n="boardSub">Sample question papers &amp; chapter weightage overview.</p>
           </div>
           <div class="card" style="cursor:pointer" data-goto-sub="govt">
-            <span class="pill-sample" data-i18n="tagSample">Sample Guides</span>
+            <span class="pill-sample" data-i18n="tagSample">11 Exam Hubs</span>
             <h4 style="margin:8px 0 4px;" data-i18n="govtTitle">Government Exams</h4>
-            <p class="muted" style="margin:0;" data-i18n="govtSub">SSC, Railway, Banking, Police, MP Patwari, MPPSC &amp; Other.</p>
+            <p class="muted" style="margin:0;" data-i18n="govtSub">UPSC, MPPSC, SSC, Railway, Banking, Police, Army, Patwari, Group 2 &amp; 4, Teaching &amp; Other.</p>
           </div>
         </div>
-
-        <div class="section-head"><h3 data-i18n="subjectsHeading">Class 10 Subjects</h3></div>
-        <div id="homeSubjectGrid" class="grid-3"></div>
       </section>
 
-      <!-- LEARN -->
+      <!-- SUBJECTS / LEARN -->
       <section id="tab-learn" class="tab-panel">
         <div class="row-between">
           <div>
-            <h2 style="margin:0;" data-i18n="learnTitle">Learn Hub</h2>
+            <h2 style="margin:0;" data-i18n="learnTitle">Subjects &amp; Learn Hub</h2>
             <p class="muted" style="margin:2px 0 0;" data-i18n="learnSub">Syllabus tracker, sample notes, MP Board papers &amp; Govt Exam guides</p>
           </div>
         </div>
         <div class="chip-row" style="margin-top:12px;">
-          <button class="chip active" data-learn-mode="syllabus" data-i18n="learnSyllabus">Class 10 Syllabus</button>
+          <button class="chip active" data-learn-mode="syllabus" data-i18n="learnSyllabus">Syllabus Tracker</button>
+          <button class="chip" data-learn-mode="roadmap" data-i18n="learnRoadmap">Smart Path</button>
           <button class="chip" data-learn-mode="notes" data-i18n="learnNotes">Chapter Notes</button>
-          <button class="chip" data-learn-mode="papers" data-i18n="learnPapers">Sample Papers</button>
+          <button class="chip" data-learn-mode="papers" data-i18n="learnPapers">Sample Papers &amp; PDFs</button>
           <button class="chip" data-learn-mode="govt" data-i18n="learnGovt">Govt Exams</button>
         </div>
 
         <div id="learnSyllabusView" class="stack"></div>
+        <div id="learnRoadmapView" class="hidden stack"></div>
         <div id="learnNotesView" class="hidden stack">
           <div id="noteSubjectChips" class="chip-row"></div>
           <div id="notesList" class="grid-2"></div>
@@ -132,11 +215,60 @@
             </div>
             <span class="pill-ai" data-i18n="aiSafeBadge">No API Key in Browser</span>
           </div>
+          <div class="row" style="gap:8px;">
+            <select id="aiClassSelect" class="select" style="max-width:230px;" aria-label="Class or Exam">
+              <option value="Class 10 MP Board">Class 10 (MP Board)</option>
+              <option value="Class 1 (State / CBSE)">Class 1 (Foundation)</option>
+              <option value="Class 2 (State / CBSE)">Class 2 (Foundation)</option>
+              <option value="Class 3 (State / CBSE)">Class 3 (Foundation)</option>
+              <option value="Class 4 (State / CBSE)">Class 4 (Foundation)</option>
+              <option value="Class 5 (State / CBSE)">Class 5 (Foundation)</option>
+              <option value="Class 6 MP Board / CBSE">Class 6 (MP Board / CBSE)</option>
+              <option value="Class 7 MP Board / CBSE">Class 7 (MP Board / CBSE)</option>
+              <option value="Class 8 MP Board / CBSE">Class 8 (MP Board / CBSE)</option>
+              <option value="Class 9 MP Board">Class 9 (MP Board)</option>
+              <option value="Class 10 CBSE">Class 10 (CBSE)</option>
+              <option value="Class 10 Other State Board">Class 10 (Other State Board)</option>
+              <option value="Class 11 MP Board / CBSE">Class 11 (MP Board / CBSE)</option>
+              <option value="Class 12 MP Board / CBSE">Class 12 (MP Board / CBSE)</option>
+              <option value="UPSC Civil Services">UPSC Civil Services</option>
+              <option value="MPPSC State Services">MPPSC State Services</option>
+              <option value="SSC (CGL / CHSL / GD)">SSC (CGL / CHSL / GD)</option>
+              <option value="Railway (NTPC / Group D)">Railway (NTPC / Group D)</option>
+              <option value="Banking (IBPS / SBI)">Banking (IBPS / SBI)</option>
+              <option value="MP Police Constable / SI">MP Police Constable / SI</option>
+              <option value="Indian Army (Agniveer / GD)">Indian Army (Agniveer / GD)</option>
+              <option value="MP Patwari">MP Patwari</option>
+              <option value="MP Group 2 & Group 4">MP Group 2 &amp; Group 4</option>
+              <option value="Teaching Exams (TET / CTET)">Teaching Exams (TET / CTET)</option>
+              <option value="Other State Govt Exams">Other State Govt Exams</option>
+            </select>
+            <input id="aiSubjectInput" class="input" style="max-width:180px;" type="text" placeholder="Subject (e.g. Maths)" />
+            <select id="aiLevelSelect" class="select" style="max-width:180px;" aria-label="Teaching Level">
+              <option value="AUTO">Level: Auto</option>
+              <option value="BEGINNER">Level: Beginner</option>
+              <option value="STANDARD">Level: Standard</option>
+              <option value="EXAM_PRO">Level: Exam Pro</option>
+            </select>
+            <button id="aiClearChatBtn" class="btn outline" type="button" style="min-height:44px;">Clear Chat</button>
+          </div>
+          <div class="memory-bar">
+            <label class="memory-toggle">
+              <input id="aiMemoryToggle" type="checkbox" />
+              <span data-i18n="aiMemoryLabel">Remember study sessions (opt-in)</span>
+            </label>
+            <button id="aiClearMemoryBtn" class="btn danger hidden" type="button" style="min-height:36px;padding:4px 12px;font-size:12px;" data-i18n="clearMemory">Clear Memory</button>
+            <span id="aiMemoryHint" class="muted" style="font-size:12px;width:100%;">Off by default — your chat context is not saved across sessions.</span>
+          </div>
           <div id="aiModeChips" class="chip-row"></div>
+          <div id="aiPhotoNoteBanner" class="banner info hidden"></div>
           <div id="aiChatBox" class="chat-box"></div>
-          <div id="aiStatusBanner" class="banner info hidden"></div>
+          <div id="aiStatusBanner" class="banner error hidden">
+            <span id="aiStatusText"></span>
+            <button id="aiRetryBtn" class="btn retry hidden" type="button">Retry</button>
+          </div>
           <form id="aiForm" class="row" style="flex-wrap:nowrap;">
-            <input id="aiInput" class="input" type="text" maxlength="800" placeholder="Ask a question in Hindi or English..." required />
+            <input id="aiInput" class="input" type="text" maxlength="1000" placeholder="Ask a question in Hindi or English..." required />
             <button id="aiSendBtn" class="btn purple" type="submit" data-i18n="sendBtn">Send</button>
           </form>
         </div>
@@ -145,14 +277,14 @@
       <!-- TESTS & PLANNER -->
       <section id="tab-tests" class="tab-panel">
         <div class="chip-row">
-          <button class="chip active" data-tests-mode="quiz" data-i18n="testsQuiz">Tests &amp; Quizzes</button>
+          <button class="chip active" data-tests-mode="quiz" data-i18n="testsQuiz">Mock Tests &amp; Quizzes</button>
           <button class="chip" data-tests-mode="planner" data-i18n="testsPlanner">Smart Study Planner</button>
         </div>
 
         <div id="testsQuizView" class="stack">
           <div class="row-between">
             <div id="quizSubjectChips" class="chip-row" style="margin:0;"></div>
-            <label class="row" style="cursor:pointer;font-size:13px;font-weight:600;">
+            <label class="row" style="cursor:pointer;font-size:13px;font-weight:700;">
               <input id="timedToggle" type="checkbox" />
               <span data-i18n="timedMode">Timed Mode</span>
             </label>
@@ -174,8 +306,9 @@
               </select>
             </div>
             <div class="row">
-              <input id="slotTime" class="input" style="max-width:200px;" type="text" value="06:00 - 07:00 PM" />
+              <input id="slotTime" class="input" style="max-width:210px;" type="text" value="06:00 - 07:00 PM" />
               <button id="addSlotBtn" class="btn primary" type="button" data-i18n="addBtn">Add Task</button>
+              <button id="autoRevisionPlanBtn" class="btn purple" type="button" data-i18n="autoRevPlanBtn">✨ Build Pre-Exam Revision Plan</button>
             </div>
           </div>
           <div id="plannerList" class="stack"></div>
@@ -192,12 +325,29 @@
               <span class="pill-ai" id="profileLevelPill">Level 1 • 0 XP</span>
               <span class="pill-blue" id="profileStreakPill">0d Streak</span>
             </div>
+            <label class="memory-toggle" style="padding:8px 10px;border-radius:12px;background:var(--surface-alt);">
+              <input id="profileMemoryToggle" type="checkbox" />
+              <span data-i18n="aiMemoryLabel">Remember study sessions (opt-in)</span>
+            </label>
+            <button class="btn primary" type="button" id="profileOpenLibraryBtn" data-i18n="openLibraryBtn">📚 Open My Learning Library</button>
             <button class="btn outline" type="button" id="printSummaryBtn" data-i18n="printBtn">Print / Save Notes PDF</button>
             <button class="btn danger" type="button" id="clearDataBtn" data-i18n="clearBtn">Clear All Local Data</button>
           </div>
           <div class="card stack">
             <h3 style="margin:0;" data-i18n="badgesTitle">Badges &amp; Milestones</h3>
             <div id="badgesList" class="stack"></div>
+          </div>
+        </div>
+        <div id="studentReportCard" class="card stack" style="margin-top:12px;"></div>
+        <div id="profileReferralCard" class="card stack" style="margin-top:12px;">
+          <div class="row-between">
+            <h3 style="margin:0;" data-i18n="referralTitle">Invite Friends • Referral Code</h3>
+            <span class="pill-ai" id="referralCodeValue">SMGYAN-0000</span>
+          </div>
+          <p class="muted" style="margin:0;" data-i18n="referralSub">Share your local SM GYAN study code and quiz score cards. No fake rankings — only your real XP &amp; shares are tracked locally.</p>
+          <div class="row-between">
+            <span class="pill-blue" id="sharedCountText">0 results shared</span>
+            <button id="shareReferralBtn" class="btn purple" type="button" data-i18n="shareReferralBtn">Share Invite Code</button>
           </div>
         </div>
         <div class="card stack" style="margin-top:12px;">
@@ -212,12 +362,28 @@
       </section>
     </main>
 
+    <!-- Fixed Docked Bottom Navigation with Elevated Center AI Teacher Button -->
     <nav class="bottom-nav" aria-label="Mobile Navigation">
-      <button class="nav-btn active" data-tab="home" data-i18n="navHome">Home</button>
-      <button class="nav-btn" data-tab="learn" data-i18n="navLearn">Learn</button>
-      <button class="nav-btn" data-tab="ai" data-i18n="navAi">AI</button>
-      <button class="nav-btn" data-tab="tests" data-i18n="navTests">Tests</button>
-      <button class="nav-btn" data-tab="profile" data-i18n="navProfile">Profile</button>
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-ico" aria-hidden="true">🏠</span>
+        <span data-i18n="navHome">Home</span>
+      </button>
+      <button class="nav-btn" data-tab="learn">
+        <span class="nav-ico" aria-hidden="true">📚</span>
+        <span data-i18n="navLearn">Subjects</span>
+      </button>
+      <button class="nav-btn ai-center" data-tab="ai" aria-label="AI Teacher">
+        <span class="ai-center-circle" aria-hidden="true">✨</span>
+        <span data-i18n="navAi">AI Teacher</span>
+      </button>
+      <button class="nav-btn" data-tab="tests">
+        <span class="nav-ico" aria-hidden="true">📝</span>
+        <span data-i18n="navTests">Tests</span>
+      </button>
+      <button class="nav-btn" data-tab="profile">
+        <span class="nav-ico" aria-hidden="true">👤</span>
+        <span data-i18n="navProfile">Profile</span>
+      </button>
     </nav>
   </div>
 
@@ -227,6 +393,7 @@
       <div class="row-between">
         <span class="pill-blue" id="modalSubject"></span>
         <div class="row no-print">
+          <button class="btn outline" id="modalShareBtn" type="button">Share Note</button>
           <button class="btn outline" id="modalBookmarkBtn" type="button">Bookmark</button>
           <button class="btn outline" id="modalPrintBtn" type="button">Print / PDF</button>
           <button class="btn primary" id="modalCloseBtn" type="button">Close</button>
@@ -235,6 +402,19 @@
       <h2 id="modalTitle" style="margin:0;"></h2>
       <p id="modalSummary" style="margin:0;"></p>
       <div id="modalBody" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- My Learning Library Modal -->
+  <div id="libraryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
+    <div class="modal-card stack">
+      <div class="row-between">
+        <h2 id="libraryModalTitle" style="margin:0;" data-i18n="myLibraryTitle">My Learning Library</h2>
+        <button class="btn primary" id="libraryCloseBtn" type="button">Close</button>
+      </div>
+      <div id="libraryTabs" class="chip-row" style="margin-bottom:4px;"></div>
+      <input id="librarySearchInput" class="input" type="search" placeholder="Search saved answers, notes, formulas..." aria-label="Search library" />
+      <div id="libraryBody" class="stack"></div>
     </div>
   </div>
 

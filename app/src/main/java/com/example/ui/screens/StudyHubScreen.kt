@@ -4,10 +4,11 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -38,14 +39,22 @@ import androidx.compose.material.icons.rounded.Functions
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.AltRoute
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.EditNote
+import android.content.Intent
+import com.example.core.PersonalizationEngine
+import com.example.data.ExamReadinessSummary
+import com.example.data.WeakTopicStat
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -87,6 +96,7 @@ import com.example.ui.theme.BrandPurple
 import com.example.ui.theme.EmeraldSuccess
 import com.example.ui.theme.PureWhite
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun StudyHubScreen(
     selectedTrack: MainTrack,
@@ -104,17 +114,35 @@ fun StudyHubScreen(
     onToggleOffline: (String) -> Unit,
     onOpenPapers: () -> Unit,
     onStartTrackQuiz: (QuizFilter) -> Unit,
+    initialSubjectFilter: String? = null,
+    onClearSubjectFilter: () -> Unit = {},
+    weakTopics: Map<String, WeakTopicStat> = emptyMap(),
+    initialRoadmapView: Boolean = false,
+    onHomeworkAssist: (String) -> Unit = {},
+    examReadinessProvider: (GovtExamCategory) -> ExamReadinessSummary? = { null },
     modifier: Modifier = Modifier
 ) {
     var selectedClass by remember { mutableIntStateOf(10) }
     var selectedStream by remember { mutableStateOf(StudyStream.GENERAL) }
     var onlyBookmarked by remember { mutableStateOf(false) }
     var onlyOffline by remember { mutableStateOf(false) }
+    var showRoadmap by remember(initialRoadmapView) { mutableStateOf(initialRoadmapView) }
 
     val progressMap = remember(chapterProgress) { chapterProgress.associateBy { it.chapterId } }
+    val roadmapSteps = remember(selectedTrack, selectedClass, selectedBoard, chapterProgress, weakTopics, initialSubjectFilter) {
+        PersonalizationEngine.buildSmartLearningPath(
+            allChapters = ExtendedCatalog.allChaptersCombined,
+            progressList = chapterProgress,
+            weakTopics = weakTopics,
+            selectedClass = selectedClass,
+            selectedBoard = selectedBoard,
+            track = selectedTrack,
+            subjectFilter = initialSubjectFilter
+        )
+    }
 
     val filteredChapters = remember(
-        selectedTrack, selectedClass, selectedGovtCategory, selectedStream, onlyBookmarked, onlyOffline, chapterProgress, offlineChapterIds
+        selectedTrack, selectedClass, selectedGovtCategory, selectedStream, onlyBookmarked, onlyOffline, chapterProgress, offlineChapterIds, initialSubjectFilter
     ) {
         ExtendedCatalog.allChaptersCombined.filter { ch ->
             val trackMatch = when (selectedTrack) {
@@ -123,9 +151,12 @@ fun StudyHubScreen(
                 MainTrack.MP_BOARD -> ch.track == MainTrack.MP_BOARD || (ch.track == MainTrack.SCHOOL && ch.classLevel == selectedClass)
                 MainTrack.GOVT -> ch.track == MainTrack.GOVT && ch.govtCategory == selectedGovtCategory
             }
+            val subjMatch = initialSubjectFilter.isNullOrBlank() ||
+                ch.subject.en.contains(initialSubjectFilter, ignoreCase = true) ||
+                (initialSubjectFilter == "Mathematics" && ch.subject.en.contains("Math", ignoreCase = true))
             val bmMatch = !onlyBookmarked || progressMap[ch.id]?.bookmarked == true
             val offMatch = !onlyOffline || ch.id in offlineChapterIds
-            trackMatch && bmMatch && offMatch
+            trackMatch && subjMatch && bmMatch && offMatch
         }
     }
 
@@ -139,7 +170,7 @@ fun StudyHubScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 780.dp),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 112.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
@@ -160,9 +191,24 @@ fun StudyHubScreen(
                 }
             }
 
+            if (!initialSubjectFilter.isNullOrBlank()) {
+                item {
+                    FilterChip(
+                        selected = true,
+                        onClick = onClearSubjectFilter,
+                        label = { Text("$initialSubjectFilter ×") },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    )
+                }
+            }
+
             // Track Tabs
             item {
-                Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     MainTrack.entries.forEach { track ->
                         FilterChip(
                             selected = selectedTrack == track,
@@ -178,8 +224,12 @@ fun StudyHubScreen(
             if (selectedTrack == MainTrack.SCHOOL || selectedTrack == MainTrack.MP_BOARD) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(9, 10, 11, 12).forEach { cls ->
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            (1..12).forEach { cls ->
                                 FilterChip(
                                     selected = selectedClass == cls,
                                     onClick = { selectedClass = cls },
@@ -188,8 +238,26 @@ fun StudyHubScreen(
                                 )
                             }
                         }
+                        OutlinedButton(
+                            onClick = { onHomeworkAssist(initialSubjectFilter ?: "Mathematics") },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("study_hub_homework_btn")
+                        ) {
+                            Icon(Icons.Rounded.EditNote, contentDescription = null, modifier = Modifier.size(18.dp), tint = BrandPurple)
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                tr(
+                                    language,
+                                    "Class $selectedClass Homework Assistant (Step-by-Step)",
+                                    "कक्षा $selectedClass होमवर्क सहायक (स्टेप-बाय-स्टेप)"
+                                )
+                            )
+                        }
                         if (selectedClass >= 11 && selectedTrack == MainTrack.SCHOOL) {
-                            Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
                                 listOf(StudyStream.GENERAL, StudyStream.PCM, StudyStream.PCB, StudyStream.COMMERCE, StudyStream.ARTS).forEach { st ->
                                     FilterChip(
                                         selected = selectedStream == st,
@@ -206,7 +274,11 @@ fun StudyHubScreen(
                 item {
                     val overview = ExtendedCatalog.allGovtOverviewsCombined.firstOrNull { it.category == selectedGovtCategory }
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             GovtExamCategory.entries.forEach { cat ->
                                 FilterChip(
                                     selected = selectedGovtCategory == cat,
@@ -217,27 +289,70 @@ fun StudyHubScreen(
                             }
                         }
                         if (overview != null) {
+                            val readiness = examReadinessProvider(selectedGovtCategory)
+                            val negMark = selectedGovtCategory.negativeMarkPerWrong
+                            val negText = if (negMark > 0.0) {
+                                tr(language, "Negative Marking: −$negMark", "नेगेटिव मार्किंग: −$negMark")
+                            } else {
+                                tr(language, "No Negative Marking", "कोई नेगेटिव मार्किंग नहीं")
+                            }
                             SoftSectionCard(containerColor = MaterialTheme.colorScheme.surface) {
-                                Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
                                     Text(overview.title.get(language), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
-                                    ContentBadgePill(tr(language, "Sample Guide", "सैंपल गाइड"), isSample = true)
+                                    ContentBadgePill(negText, isSample = negMark > 0.0)
                                 }
                                 Text(overview.stages.get(language), style = MaterialTheme.typography.bodySmall, color = BrandPurple)
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(overview.eligibilityNote.get(language), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                if (readiness != null) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(
+                                            tr(language, "Exam Readiness", "परीक्षा तैयारी"),
+                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+                                        )
+                                        Text(
+                                            "${readiness.readinessPercent}% (${readiness.completedChapters}/${readiness.totalChapters} ch • ${readiness.quizAttemptsCount} tests)",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                            color = BrandBlue
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    LinearProgressIndicator(
+                                        progress = { readiness.readinessPercent / 100f },
+                                        color = if (readiness.readinessPercent >= 65) EmeraldSuccess else BrandBlue,
+                                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                        modifier = Modifier.fillMaxWidth().height(7.dp)
+                                    )
+                                }
                                 Spacer(modifier = Modifier.height(6.dp))
                                 overview.syllabusTopics.forEach { topic ->
                                     Text("• ${topic.get(language)}", style = MaterialTheme.typography.bodySmall)
                                 }
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    OutlinedButton(onClick = {
-                                        val qf = runCatching { QuizFilter.valueOf(selectedGovtCategory.id) }.getOrDefault(QuizFilter.MIXED)
-                                        onStartTrackQuiz(qf)
-                                    }, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Button(
+                                        onClick = {
+                                            val qf = runCatching { QuizFilter.valueOf(selectedGovtCategory.id) }.getOrDefault(QuizFilter.MIXED)
+                                            onStartTrackQuiz(qf)
+                                        },
+                                        colors = ButtonDefaults.buttonColors(containerColor = BrandPurple, contentColor = PureWhite),
+                                        modifier = Modifier.heightIn(min = 48.dp)
+                                    ) {
                                         Icon(Icons.Rounded.Quiz, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text(tr(language, "Mock Quiz", "मॉक क्विज़"))
+                                        Text(tr(language, "Timed Mock Test", "मॉक टेस्ट"))
                                     }
                                     OutlinedButton(onClick = onOpenPapers, modifier = Modifier.heightIn(min = 48.dp)) {
                                         Icon(Icons.Rounded.Description, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -251,9 +366,20 @@ fun StudyHubScreen(
                 }
             }
 
-            // Quick utility filters (Bookmarks / Offline)
+            // Quick utility filters (Smart Path / Bookmarks / Offline)
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    FilterChip(
+                        selected = showRoadmap,
+                        onClick = { showRoadmap = !showRoadmap },
+                        label = { Text(tr(language, "Smart Learning Path", "स्मार्ट लर्निंग पाथ")) },
+                        leadingIcon = { Icon(Icons.Rounded.AltRoute, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("study_hub_roadmap_toggle")
+                    )
                     FilterChip(
                         selected = onlyBookmarked,
                         onClick = { onlyBookmarked = !onlyBookmarked },
@@ -268,6 +394,99 @@ fun StudyHubScreen(
                         leadingIcon = { Icon(Icons.Rounded.DownloadDone, contentDescription = null, modifier = Modifier.size(16.dp)) },
                         modifier = Modifier.heightIn(min = 48.dp)
                     )
+                }
+            }
+
+            if (showRoadmap && !onlyBookmarked && !onlyOffline) {
+                item {
+                    SoftSectionCard(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f)) {
+                        Text(
+                            text = tr(language, "Soft-Guided Roadmap (All chapters open)", "क्रमबद्ध रोडमैप (सभी अध्याय खुले हैं)"),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                        )
+                        Text(
+                            text = tr(
+                                language,
+                                "Study in the suggested sequence or jump to any topic anytime. Weak subjects from quizzes are flagged automatically.",
+                                "सुझाए गए क्रम में पढ़ें या कभी भी किसी अध्याय पर जाएँ। क्विज़ के कमज़ोर विषय स्वतः चिह्नित होते हैं।"
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                items(roadmapSteps, key = { "roadmap_${it.chapter.id}" }) { step ->
+                    val ch = step.chapter
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (step.isRecommendedNext) BrandBlue.copy(alpha = 0.08f) else MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(
+                            width = if (step.isRecommendedNext) 1.5.dp else 1.dp,
+                            color = if (step.isRecommendedNext) BrandBlue else MaterialTheme.colorScheme.outline
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onOpenChapter(ch) }
+                            .testTag("roadmap_step_${step.stepNumber}")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = when {
+                                    step.completed -> EmeraldSuccess.copy(alpha = 0.16f)
+                                    step.isRecommendedNext -> BrandBlue
+                                    else -> MaterialTheme.colorScheme.surfaceVariant
+                                },
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    if (step.completed) {
+                                        Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = EmeraldSuccess, modifier = Modifier.size(20.dp))
+                                    } else {
+                                        Text(
+                                            text = "${step.stepNumber}",
+                                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold),
+                                            color = if (step.isRecommendedNext) PureWhite else MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            }
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Text(
+                                        text = ch.subject.get(language),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = BrandPurple
+                                    )
+                                    if (step.isRecommendedNext) {
+                                        ContentBadgePill(tr(language, "Recommended Next", "अगला अनुशंसित"), isSample = false)
+                                    }
+                                    if (step.isWeakSubject) {
+                                        ContentBadgePill(
+                                            tr(language, "Focus ${step.weakAccuracyPercent ?: 0}%", "फ़ोकस ${step.weakAccuracyPercent ?: 0}%"),
+                                            isSample = true
+                                        )
+                                    }
+                                }
+                                Text(
+                                    text = ch.title.get(language),
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                                )
+                                Text(
+                                    text = "${ch.estimatedMinutes} min • ${ch.formulas.size} ${tr(language, "formulas", "सूत्र")}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
@@ -453,6 +672,16 @@ fun ChapterNoteDetailScreen(
                             contentDescription = "Bookmark",
                             tint = if (progress?.bookmarked == true) BrandPurple else MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                    }
+                    IconButton(onClick = {
+                        val shareMsg = "SM GYAN Study Note\n${chapter.subject.get(language)} — Ch ${chapter.chapterNumber}: ${chapter.title.get(language)}\n\n$fullText"
+                        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_TEXT, shareMsg)
+                        }
+                        context.startActivity(Intent.createChooser(sendIntent, tr(language, "Share Study Note", "स्टडी नोट शेयर करें")))
+                    }, modifier = Modifier.testTag("chapter_share_note_btn")) {
+                        Icon(Icons.Rounded.Share, contentDescription = tr(language, "Share note", "नोट शेयर करें"), tint = BrandPurple)
                     }
                     IconButton(onClick = {
                         PdfExporter.exportAndShareNotePdf(

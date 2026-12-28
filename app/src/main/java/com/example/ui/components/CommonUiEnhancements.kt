@@ -46,10 +46,13 @@ import com.example.ui.theme.CoralContainer
 import com.example.ui.theme.CoralError
 import com.example.ui.theme.PurpleSoft
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun OfflineStatusBanner(
     isOnline: Boolean,
     language: AppLanguage,
+    onRetryConnection: (() -> Unit)? = null,
+    onOpenSavedNotes: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     AnimatedVisibility(visible = !isOnline, modifier = modifier) {
@@ -60,26 +63,67 @@ fun OfflineStatusBanner(
                 .fillMaxWidth()
                 .testTag("offline_status_banner")
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            androidx.compose.foundation.layout.Column(
+                verticalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.CloudOff,
-                    contentDescription = tr(language, "Offline", "ऑफ़लाइन"),
-                    tint = CoralError,
-                    modifier = Modifier.size(18.dp)
-                )
-                Text(
-                    text = tr(
-                        language,
-                        "Offline mode: Downloaded notes & saved quizzes work. Live AI requires internet.",
-                        "ऑफ़लाइन मोड: डाउनलोड किए नोट्स व सहेजे क्विज़ उपलब्ध हैं। लाइव AI के लिए इंटरनेट आवश्यक है।"
-                    ),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = CoralError
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.CloudOff,
+                        contentDescription = tr(language, "Offline", "ऑफ़लाइन"),
+                        tint = CoralError,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = tr(
+                            language,
+                            "Offline mode: Saved notes & cached digest work. Live AI needs internet.",
+                            "ऑफ़लाइन मोड: सहेजे नोट्स व कैश्ड डाइजेस्ट उपलब्ध हैं। लाइव AI के लिए इंटरनेट ज़रूरी है।"
+                        ),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = CoralError
+                    )
+                }
+                if (onRetryConnection != null || onOpenSavedNotes != null) {
+                    androidx.compose.foundation.layout.FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        if (onRetryConnection != null) {
+                            androidx.compose.material3.OutlinedButton(
+                                onClick = onRetryConnection,
+                                border = BorderStroke(1.dp, CoralError.copy(alpha = 0.6f)),
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("offline_retry_connection_btn")
+                            ) {
+                                Text(
+                                    text = tr(language, "Retry Connection", "पुनः जाँचें"),
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = CoralError
+                                )
+                            }
+                        }
+                        if (onOpenSavedNotes != null) {
+                            androidx.compose.material3.TextButton(
+                                onClick = onOpenSavedNotes,
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("offline_open_saved_notes_btn")
+                            ) {
+                                Text(
+                                    text = tr(language, "Open Saved Notes", "सहेजे नोट्स खोलें"),
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = CoralError
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -200,16 +244,20 @@ fun GlobalSearchBar(
                 }
             }
         },
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(999.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.8f),
             focusedContainerColor = MaterialTheme.colorScheme.surface,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surface
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+            focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant
         ),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 52.dp)
+            .heightIn(min = 54.dp)
             .testTag("global_search_bar")
     )
 }

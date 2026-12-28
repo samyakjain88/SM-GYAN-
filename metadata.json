@@ -1,6 +1,6 @@
 {
   "name": "SM GYAN",
-  "description": "Bilingual (Hindi & English) educational app for Classes 9–12, MP Board, and Govt Exams (SSC, Railway, Police, Patwari, Banking) with AI Teacher, Photo Question Solver, Daily Quiz, PYQs, Timetable, and Progress Tracker.",
+  "description": "Bilingual (Hindi & English) AI education app for Classes 1–12 (MP Board, CBSE & State Boards) and 11 Govt Exams (UPSC, MPPSC, SSC, Railway, Banking, Police, Army, Patwari, Group 2 & 4, Teaching) with AI Teacher, Photo Doubt Solver, Daily Digest, Mock Tests, PYQs, Planner & Offline Notes.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

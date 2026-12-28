@@ -1,6 +1,6 @@
 # SM GYAN — Learn Smart. Achieve More.
 
-**SM GYAN** is a bilingual (**Hindi & English**) AI-powered educational platform designed for **Indian school students (Classes 9–12, MP Board & CBSE)** and **Government Exam aspirants (SSC, Railway, Banking, Police, MP Patwari, MPPSC & Other Exams)**.
+**SM GYAN** is a bilingual (**Hindi & English**) AI-powered educational platform designed for **Indian school students (Classes 1–12, MP Board, CBSE & State Boards)** and **11 Government Exam hubs (UPSC, MPPSC, SSC, Railway, Banking, Police, Army, MP Patwari, MP Group 2 & 4, Teaching & Other Exams)**.
 
 यह रिपॉजिटरी **SM GYAN** के दोनों संस्करणों को एक साथ रखती है:
 1. **Native Android App (`app/`)** — Kotlin + Jetpack Compose + Material 3 (Blue, White & Purple theme, Light/Dark mode, Guest-first + optional Google Sign-In cloud sync, Firebase AI Logic Gemini Teacher, Photo Question Solver, Voice Teacher, Notes Maker + PDF Export, Timed Quizzes, Smart Study Planner, Allowlist-gated Admin Panel, and Disabled-by-default Monetization Preview).
@@ -64,7 +64,8 @@ git push -u origin main
 1. [Vercel](https://vercel.com) पर **Add New → Project** चुनकर इस GitHub repo को import करें (`vercel.json` अपने आप `web-export/` publish करेगा)।
 2. **Settings → Environment Variables** में जोड़ें:
    - `GEMINI_API_KEY` = आपकी Google AI Studio Gemini API Key
-   - `GEMINI_MODEL` = `gemini-2.5-flash` (optional)
+   - `GEMINI_MODEL` = `gemini-4-hydrogen` (optional)
+   - `GEMINI_FALLBACK_MODEL` = `gemini-3.5-flash-lite` (optional)
 3. **Deploy** दबाएँ।
 
 ### Option B — Netlify (AI Teacher सहित)
@@ -84,6 +85,27 @@ git push -u origin main
 3. **Firebase Setup:** अपना `app/google-services.json` और Firebase Console में Debug/Release **SHA-1 / SHA-256** जोड़ें ताकि Google Sign-In और Cloud Sync चल सके।
 4. Real device या emulator पर **Run** करें।
 5. Play Store के लिए अपना Upload Keystore बनाकर **Build → Generate Signed Bundle (AAB)** तैयार करें और Firebase में Release SHA-1/SHA-256 जोड़ें।
+
+---
+
+## 4. Direct APK & AAB Download Link कैसे बनाएँ (GitHub Actions)
+
+यह रिपॉजिटरी `.github/workflows/android-apk.yml` के साथ तैयार है। कोड GitHub पर push होते ही यह अपने-आप installable **Debug APK** बना देगा।
+
+### A. Instant Debug APK Download Link (बिना किसी Secret के)
+1. नीचे चैट में दिए गए **GitHub** बटन से यह प्रोजेक्ट अपने GitHub repo में push करें।
+2. GitHub repo में **Actions → Build SM GYAN APK & AAB** खोलें।
+3. Build पूरा होने पर **Artifacts → `SM-GYAN-debug-apk`** से सीधे `.apk` डाउनलोड करें।
+4. **Permanent shareable link** के लिए `v1.0.0` जैसा tag push करें (`git tag v1.0.0 && git push --tags`) या **Run workflow → `publish_release = true`** चुनें — GitHub **Releases** में सीधा `.apk` download link बन जाएगा!
+
+### B. Signed Release APK & Google Play AAB Enable करें (Optional)
+GitHub Repo → **Settings → Secrets and variables → Actions** में ये 3 Secrets जोड़ें (कभी भी `.jks` या password GitHub पर commit न करें):
+- `RELEASE_KEYSTORE_BASE64` — आपकी `my-upload-key.jks` फ़ाइल का base64 text (`base64 -w 0 my-upload-key.jks`)
+- `STORE_PASSWORD` — Keystore का password
+- `KEY_PASSWORD` — `upload` alias का password
+- *(Optional)* `GOOGLE_SERVICES_JSON_BASE64` — यदि `app/google-services.json` repo में नहीं है।
+
+Secrets जुड़ने के बाद **Run workflow** चलाते ही आपको **Signed Release APK** और **Google Play AAB (`app-release.aab`)** दोनों के download links मिल जाएँगे।
 
 ---
 

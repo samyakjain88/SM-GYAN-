@@ -81,9 +81,9 @@ fun LanguageTogglePill(
     onDarkBackground: Boolean = false
 ) {
     val bgColor = if (onDarkBackground) Color.White.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant
-    val borderColor = if (onDarkBackground) Color.White.copy(alpha = 0.35f) else BorderMist
-    val activeBg = if (onDarkBackground) PureWhite else BrandBlue
-    val activeFg = if (onDarkBackground) BrandBlue else PureWhite
+    val borderColor = if (onDarkBackground) Color.White.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outline
+    val activeBg = if (onDarkBackground) PureWhite else MaterialTheme.colorScheme.primary
+    val activeFg = if (onDarkBackground) BrandBlue else MaterialTheme.colorScheme.onPrimary
     val inactiveFg = if (onDarkBackground) PureWhite.copy(alpha = 0.9f) else MaterialTheme.colorScheme.onSurfaceVariant
 
     Surface(

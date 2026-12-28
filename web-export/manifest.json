@@ -1,0 +1,31 @@
+{
+  "name": "SM GYAN — Learn Smart. Achieve More.",
+  "short_name": "SM GYAN",
+  "description": "Bilingual Hindi & English study hub for Classes 9–12 (MP Board & CBSE), Government Exams, Class 10 Syllabus Tracker, Timed Quizzes, Study Planner & Gemini AI Teacher.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f8fd",
+  "theme_color": "#1d4ed8",
+  "lang": "en",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

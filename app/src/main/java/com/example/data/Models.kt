@@ -8,7 +8,14 @@ import com.google.firebase.firestore.ServerTimestamp
 
 enum class AppLanguage(val code: String, val label: String) {
     EN("EN", "EN"),
-    HI("HI", "हिं");
+    HI("HI", "हिं"),
+    HINGLISH("HINGLISH", "Hing");
+
+    fun next(): AppLanguage = when (this) {
+        EN -> HI
+        HI -> HINGLISH
+        HINGLISH -> EN
+    }
 
     companion object {
         fun fromCode(raw: String?): AppLanguage =
@@ -29,7 +36,8 @@ enum class MainTrack(val id: String) {
 
 enum class BoardType(val id: String) {
     MP_BOARD("MP_BOARD"),
-    CBSE("CBSE");
+    CBSE("CBSE"),
+    OTHER("OTHER");
 
     companion object {
         fun fromRaw(raw: String?): BoardType =
@@ -50,36 +58,44 @@ enum class StudyStream(val id: String) {
     }
 }
 
-enum class GovtExamCategory(val id: String) {
-    SSC("SSC"),
-    RAILWAY("RAILWAY"),
-    POLICE("POLICE"),
-    PATWARI("PATWARI"),
-    BANKING("BANKING"),
-    MPPSC("MPPSC"),
-    OTHER("OTHER");
+enum class GovtExamCategory(val id: String, val negativeMarkPerWrong: Double = 0.25) {
+    UPSC("UPSC", 0.33),
+    MPPSC("MPPSC", 0.0),
+    SSC("SSC", 0.25),
+    RAILWAY("RAILWAY", 0.33),
+    BANKING("BANKING", 0.25),
+    POLICE("POLICE", 0.0),
+    ARMY("ARMY", 0.25),
+    PATWARI("PATWARI", 0.0),
+    MP_GROUP_2_4("MP_GROUP_2_4", 0.0),
+    TEACHING("TEACHING", 0.0),
+    OTHER("OTHER", 0.25);
 
     companion object {
         fun fromRaw(raw: String?): GovtExamCategory =
-            entries.firstOrNull { it.name == raw } ?: SSC
+            entries.firstOrNull { it.name == raw || it.id == raw } ?: SSC
     }
 }
 
-enum class QuizFilter(val id: String) {
-    MIXED("MIXED"),
-    SCHOOL("SCHOOL"),
-    MP_BOARD("MP_BOARD"),
-    SSC("SSC"),
-    RAILWAY("RAILWAY"),
-    POLICE("POLICE"),
-    PATWARI("PATWARI"),
-    BANKING("BANKING"),
-    MPPSC("MPPSC"),
-    OTHER("OTHER");
+enum class QuizFilter(val id: String, val negativeMarkPerWrong: Double = 0.0) {
+    MIXED("MIXED", 0.0),
+    SCHOOL("SCHOOL", 0.0),
+    MP_BOARD("MP_BOARD", 0.0),
+    UPSC("UPSC", 0.33),
+    MPPSC("MPPSC", 0.0),
+    SSC("SSC", 0.25),
+    RAILWAY("RAILWAY", 0.33),
+    BANKING("BANKING", 0.25),
+    POLICE("POLICE", 0.0),
+    ARMY("ARMY", 0.25),
+    PATWARI("PATWARI", 0.0),
+    MP_GROUP_2_4("MP_GROUP_2_4", 0.0),
+    TEACHING("TEACHING", 0.0),
+    OTHER("OTHER", 0.25);
 
     // Maps extended filters to Firestore-safe values when syncing cloud QuizAttempts
     fun toCloudSafeId(): String = when (this) {
-        MPPSC, OTHER -> "GOVT"
+        UPSC, MPPSC, ARMY, MP_GROUP_2_4, TEACHING, OTHER -> "GOVT"
         else -> id
     }
 }
@@ -96,21 +112,122 @@ enum class ChatRole(val id: String) {
 }
 
 enum class AiLearningMode(val id: String) {
+    TEACH_ME("TEACH_ME"),
     EXPLAIN_SIMPLY("EXPLAIN_SIMPLY"),
     STEP_BY_STEP("STEP_BY_STEP"),
+    WHITEBOARD("WHITEBOARD"),
     SHORT_ANSWER("SHORT_ANSWER"),
     DETAILED_ANSWER("DETAILED_ANSWER"),
     EXAM_PREP("EXAM_PREP"),
-    PRACTICE_HINTS("PRACTICE_HINTS")
+    PRACTICE_WITH_ME("PRACTICE_WITH_ME"),
+    QUICK_REVISION("QUICK_REVISION"),
+    PRACTICE_HINTS("PRACTICE_HINTS"),
+    CHECK_UNDERSTANDING("CHECK_UNDERSTANDING"),
+    ENGLISH_COACH("ENGLISH_COACH")
+}
+
+enum class LearningLevel(val id: String) {
+    AUTO("AUTO"),
+    BEGINNER("BEGINNER"),
+    STANDARD("STANDARD"),
+    EXAM_PRO("EXAM_PRO");
+
+    companion object {
+        fun fromRaw(raw: String?): LearningLevel =
+            entries.firstOrNull { it.name == raw || it.id == raw } ?: AUTO
+    }
+}
+
+data class SavedAiAnswer(
+    val id: String,
+    val title: String,
+    val contextTag: String,
+    val content: String,
+    val language: String = "EN",
+    val createdAtMs: Long = System.currentTimeMillis()
+)
+
+data class RoadmapStep(
+    val stepNumber: Int,
+    val chapter: ChapterNote,
+    val completed: Boolean,
+    val bookmarked: Boolean,
+    val isRecommendedNext: Boolean,
+    val isWeakSubject: Boolean,
+    val weakAccuracyPercent: Int? = null
+)
+
+data class StudyMissionTask(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val completed: Boolean
+)
+
+data class DailyStudyMission(
+    val tasks: List<StudyMissionTask>,
+    val completedCount: Int,
+    val totalCount: Int,
+    val streakCount: Int,
+    val recommendedChapter: ChapterNote?,
+    val weakSubject: String?,
+    val weakAccuracyPercent: Int?
+)
+
+data class DailyCurrentAffair(
+    val headline: String,
+    val summary: String,
+    val category: String = "India"
+)
+
+data class DailyGkItem(
+    val question: String,
+    val answer: String,
+    val explanation: String = ""
+)
+
+data class DailyVocabItem(
+    val word: String,
+    val meaning: String,
+    val hindiMeaning: String = "",
+    val example: String = ""
+)
+
+data class DailyDigest(
+    val dateKey: String,
+    val language: String = "EN",
+    val currentAffairs: List<DailyCurrentAffair> = emptyList(),
+    val gkItems: List<DailyGkItem> = emptyList(),
+    val vocabItems: List<DailyVocabItem> = emptyList(),
+    val generatedAtMs: Long = System.currentTimeMillis()
+)
+
+data class ExamReadinessSummary(
+    val exam: GovtExamCategory,
+    val totalChapters: Int,
+    val completedChapters: Int,
+    val quizAttemptsCount: Int,
+    val avgAccuracyPercent: Int,
+    val readinessPercent: Int,
+    val weakestSubject: String? = null
+)
+
+enum class PhotoSolveMode(val id: String) {
+    GENERAL("GENERAL"),
+    MATH_EQUATION("MATH_EQUATION"),
+    SCIENCE_DIAGRAM("SCIENCE_DIAGRAM")
 }
 
 enum class AiNoteType(val id: String) {
     SHORT_NOTES("SHORT_NOTES"),
     MEDIUM_NOTES("MEDIUM_NOTES"),
     DETAILED_NOTES("DETAILED_NOTES"),
+    CHAPTER_SUMMARY("CHAPTER_SUMMARY"),
     IMPORTANT_QA("IMPORTANT_QA"),
     FORMULA_SHEET("FORMULA_SHEET"),
     REVISION_SHEET("REVISION_SHEET"),
+    PRACTICE_WORKSHEET("PRACTICE_WORKSHEET"),
+    MIND_MAP("MIND_MAP"),
     FLASHCARDS("FLASHCARDS")
 }
 
@@ -275,6 +392,143 @@ data class CustomAdminLesson(
     val createdAtMs: Long = System.currentTimeMillis()
 )
 
+enum class ContentProvenance(val id: String) {
+    VERIFIED_PYQ("VERIFIED_PYQ"),
+    ORIGINAL_LICENSED("ORIGINAL_LICENSED"),
+    SAMPLE_PRACTICE("SAMPLE_PRACTICE"),
+    AI_PRACTICE("AI_PRACTICE");
+
+    companion object {
+        fun fromRaw(raw: String?): ContentProvenance =
+            entries.firstOrNull { it.name == raw || it.id == raw } ?: SAMPLE_PRACTICE
+    }
+}
+
+enum class ImportantQuestionType(val id: String) {
+    SHORT_ANSWER("SHORT_ANSWER"),
+    LONG_ANSWER("LONG_ANSWER"),
+    MCQ("MCQ"),
+    REVISION("REVISION"),
+    FORMULA_DEFINITION("FORMULA_DEFINITION"),
+    COMMON_MISTAKE("COMMON_MISTAKE");
+
+    companion object {
+        fun fromRaw(raw: String?): ImportantQuestionType =
+            entries.firstOrNull { it.name == raw || it.id == raw } ?: SHORT_ANSWER
+    }
+}
+
+data class ImportantQuestionItem(
+    val id: String,
+    val board: BoardType = BoardType.MP_BOARD,
+    val classLevel: Int = 10, // 9..12 (0 indicates Govt exam)
+    val subject: BiText,
+    val chapter: BiText,
+    val type: ImportantQuestionType,
+    val question: BiText,
+    val answer: BiText,
+    val explanation: BiText = BiText("", ""),
+    val options: List<BiText> = emptyList(),
+    val correctIndex: Int = 0,
+    val marks: Int = 2,
+    val provenance: ContentProvenance = ContentProvenance.SAMPLE_PRACTICE,
+    val sourceLabel: String = "Sample Practice • Not Verified Official",
+    val sourceYear: Int? = null,
+    val createdAtMs: Long = System.currentTimeMillis()
+)
+
+data class SavedRevisionQuestion(
+    val id: String,
+    val sourceId: String,
+    val subject: String,
+    val prompt: String,
+    val answerOrExplanation: String,
+    val provenance: ContentProvenance = ContentProvenance.SAMPLE_PRACTICE,
+    val savedAtMs: Long = System.currentTimeMillis()
+)
+
+data class CustomTestSeries(
+    val id: String,
+    val title: String,
+    val category: String, // e.g., MP_BOARD, CBSE, SSC, RAILWAY, BANKING, POLICE, PATWARI, MPPSC
+    val classLevel: Int = 10,
+    val durationMinutes: Int = 15,
+    val questionIds: List<String> = emptyList(),
+    val provenance: ContentProvenance = ContentProvenance.ORIGINAL_LICENSED,
+    val sourceAttribution: String = "Admin Original / Licensed Draft",
+    val createdAtMs: Long = System.currentTimeMillis()
+)
+
+data class WeeklyProgressDay(
+    val dateKey: String,
+    val shortLabel: String,
+    val attemptsCount: Int,
+    val questionsAnswered: Int,
+    val avgAccuracyPercent: Int
+)
+
+data class WeeklyProgressReport(
+    val days: List<WeeklyProgressDay> = emptyList(),
+    val totalAttempts: Int = 0,
+    val totalQuestions: Int = 0,
+    val overallAccuracyPercent: Int = 0,
+    val activeDays: Int = 0,
+    val weakestSubject: String? = null
+)
+
+data class MindMapBranch(
+    val title: String,
+    val points: List<String> = emptyList()
+)
+
+data class MindMapData(
+    val id: String,
+    val centralTopic: String,
+    val subject: String,
+    val classLevel: Int = 10,
+    val branches: List<MindMapBranch> = emptyList(),
+    val createdAtMs: Long = System.currentTimeMillis()
+)
+
+data class AiModelPaperSection(
+    val sectionTitle: String,
+    val marksEach: Int,
+    val questions: List<String>
+)
+
+data class AiModelPaper(
+    val id: String,
+    val title: String,
+    val board: BoardType = BoardType.MP_BOARD,
+    val classLevel: Int = 10,
+    val subject: String,
+    val durationMinutes: Int = 180,
+    val totalMarks: Int = 80,
+    val sections: List<AiModelPaperSection> = emptyList(),
+    val provenance: ContentProvenance = ContentProvenance.AI_PRACTICE,
+    val createdAtMs: Long = System.currentTimeMillis()
+)
+
+data class DescriptiveEvaluation(
+    val question: String,
+    val studentAnswer: String,
+    val score: Int,
+    val maxMarks: Int,
+    val strengths: List<String> = emptyList(),
+    val mistakesToFix: List<String> = emptyList(),
+    val improvedModelAnswer: String = "",
+    val feedbackSummary: String = ""
+)
+
+data class UserFeedbackItem(
+    val id: String,
+    val category: String, // FEEDBACK, AI_ERROR, BUG, SUPPORT
+    val message: String,
+    val relatedContext: String = "",
+    val status: String = "OPEN",
+    val createdAtMs: Long = System.currentTimeMillis()
+)
+
 data class StudentPreferences(
     val onboardingCompleted: Boolean = false,
     val darkMode: Boolean = false,
@@ -290,7 +544,20 @@ data class StudentPreferences(
     val xpPoints: Int = 0,
     val streakCount: Int = 0,
     val lastQuizDate: String = "",
-    val leaderboardOptIn: Boolean = false
+    val lastDailyChallengeDate: String = "",
+    val reminderEnabled: Boolean = false,
+    val reminderHour: Int = 19,
+    val reminderMinute: Int = 0,
+    val leaderboardOptIn: Boolean = false,
+    val lastStudiedChapterId: String = "",
+    val aiMemoryEnabled: Boolean = false,
+    val aiMemorySummary: String = "",
+    val learningLevel: LearningLevel = LearningLevel.AUTO,
+    val missionDateKey: String = "",
+    val missionChapterRevised: Boolean = false,
+    val missionWeakPracticed: Boolean = false,
+    val referralCode: String = "",
+    val sharedResultsCount: Int = 0
 )
 
 data class BadgeItem(

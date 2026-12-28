@@ -10,19 +10,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 private val SmGyanLightColorScheme = lightColorScheme(
-    primary = BrandBlue,
+    primary = ElectricBlue,
     onPrimary = PureWhite,
-    primaryContainer = SoftBlueTint,
+    primaryContainer = ElectricBlueSoft,
     onPrimaryContainer = DeepNavy,
-    secondary = BrandPurple,
+    secondary = RoyalPurple,
     onSecondary = PureWhite,
-    secondaryContainer = PurpleSoft,
-    onSecondaryContainer = BrandPurpleDark,
-    tertiary = IndigoAccent,
+    secondaryContainer = RoyalPurpleSoft,
+    onSecondaryContainer = RoyalPurpleDark,
+    tertiary = SkyBlueAccent,
     onTertiary = PureWhite,
-    tertiaryContainer = IndigoContainer,
-    onTertiaryContainer = DeepNavy,
-    background = IceCanvas,
+    tertiaryContainer = SkyBlueSoft,
+    onTertiaryContainer = SkyBlueDark,
+    background = SoftOffWhite,
     onBackground = InkPrimary,
     surface = PureWhite,
     onSurface = InkPrimary,
@@ -33,40 +33,40 @@ private val SmGyanLightColorScheme = lightColorScheme(
     error = CoralError,
     onError = PureWhite,
     errorContainer = CoralContainer,
-    onErrorContainer = CoralError
+    onErrorContainer = Color(0xFF991B1B)
 )
 
 private val SmGyanDarkColorScheme = darkColorScheme(
     primary = DarkPrimary,
     onPrimary = MidnightNavy,
-    primaryContainer = BrandBlueDark,
-    onPrimaryContainer = SoftBlueTint,
-    secondary = DarkPurple,
+    primaryContainer = Color(0xFF1E3A8A),
+    onPrimaryContainer = ElectricBlueSoft,
+    secondary = DarkSecondary,
     onSecondary = MidnightNavy,
     secondaryContainer = DarkPurpleContainer,
-    onSecondaryContainer = PurpleSoft,
-    tertiary = SkyHighlight,
+    onSecondaryContainer = RoyalPurpleSoft,
+    tertiary = DarkTertiary,
     onTertiary = MidnightNavy,
-    tertiaryContainer = DarkSurfaceVariant,
+    tertiaryContainer = DeepNavyElevated,
     onTertiaryContainer = DarkOnSurface,
-    background = DarkBackground,
+    background = DeepNavyBg,
     onBackground = DarkOnSurface,
-    surface = DarkSurface,
+    surface = DeepNavyCard,
     onSurface = DarkOnSurface,
-    surfaceVariant = DarkSurfaceVariant,
+    surfaceVariant = DeepNavyElevated,
     onSurfaceVariant = DarkOnSurfaceVariant,
-    outline = DarkBorder,
-    outlineVariant = DarkBorder,
+    outline = DeepNavyBorder,
+    outlineVariant = DeepNavyBorder,
     error = Color(0xFFF87171),
     onError = MidnightNavy,
-    errorContainer = Color(0xFF4A1B18),
-    onErrorContainer = Color(0xFFFFDAD6)
+    errorContainer = Color(0xFF451A1A),
+    onErrorContainer = Color(0xFFFECACA)
 )
 
 private val SmGyanShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(18.dp),
     large = RoundedCornerShape(22.dp),
     extraLarge = RoundedCornerShape(28.dp)
 )

@@ -2,9 +2,10 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +25,8 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -54,24 +57,37 @@ import com.example.data.AiNoteType
 import com.example.data.AppLanguage
 import com.example.data.LocalizedStrings
 import com.example.data.LocalizedStrings.tr
+import com.example.data.MindMapData
 import com.example.data.SavedAiNote
 import com.example.ui.components.ContentBadgePill
 import com.example.ui.components.ErrorStateBanner
+import com.example.ui.components.FormattedAiText
+import com.example.ui.components.MindMapViewer
 import com.example.ui.components.SoftSectionCard
 import com.example.ui.theme.BrandPurple
 import com.example.ui.theme.PureWhite
 import com.example.viewmodel.AiTaskState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AiNotesMakerPanel(
     language: AppLanguage,
     isOnline: Boolean,
     notesState: AiTaskState,
     savedNotes: List<SavedAiNote>,
+    mindMapState: AiTaskState = AiTaskState.Idle,
+    latestMindMap: MindMapData? = null,
+    savedMindMaps: List<MindMapData> = emptyList(),
+    busyFlashcardsNoteId: String? = null,
     onGenerateNote: (subject: String, topic: String, type: AiNoteType) -> Unit,
+    onRetryNote: () -> Unit,
+    onGenerateMindMap: (subject: String, topic: String) -> Unit = { _, _ -> },
+    onSelectMindMap: (MindMapData) -> Unit = {},
+    onDeleteMindMap: (String) -> Unit = {},
     onUpdateNote: (String, String, String) -> Unit,
     onToggleBookmark: (String) -> Unit,
     onDeleteNote: (String) -> Unit,
+    onGenerateFlashcardsFromNote: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -119,9 +135,10 @@ fun AiNotesMakerPanel(
             )
             Spacer(modifier = Modifier.height(10.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AiNoteType.entries.forEach { t ->
                     FilterChip(
@@ -135,27 +152,84 @@ fun AiNotesMakerPanel(
             Spacer(modifier = Modifier.height(10.dp))
 
             if (notesState is AiTaskState.Error) {
-                ErrorStateBanner(message = notesState.message)
+                ErrorStateBanner(
+                    message = notesState.message,
+                    retryLabel = tr(language, "Retry", "पुनः प्रयास"),
+                    onRetry = onRetryNote
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+
+            val activeLoading = if (selectedType == AiNoteType.MIND_MAP) {
+                mindMapState is AiTaskState.Loading
+            } else {
+                notesState is AiTaskState.Loading
+            }
+            if (selectedType == AiNoteType.MIND_MAP && mindMapState is AiTaskState.Error) {
+                ErrorStateBanner(
+                    message = mindMapState.message,
+                    retryLabel = tr(language, "Retry", "पुनः प्रयास"),
+                    onRetry = { onGenerateMindMap(subject, topic) }
+                )
                 Spacer(modifier = Modifier.height(8.dp))
             }
 
             Button(
-                onClick = { onGenerateNote(subject, topic, selectedType) },
-                enabled = isOnline && topic.isNotBlank() && notesState !is AiTaskState.Loading,
+                onClick = {
+                    if (selectedType == AiNoteType.MIND_MAP) {
+                        onGenerateMindMap(subject, topic)
+                    } else {
+                        onGenerateNote(subject, topic, selectedType)
+                    }
+                },
+                enabled = isOnline && topic.isNotBlank() && !activeLoading,
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = BrandPurple, contentColor = PureWhite),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp).testTag("generate_ai_note_btn")
             ) {
-                if (notesState is AiTaskState.Loading) {
+                if (activeLoading) {
                     CircularProgressIndicator(color = PureWhite, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(tr(language, "Generating…", "बनाया जा रहा है…"))
                 } else {
                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(tr(language, "Generate with Gemini AI", "Gemini AI से बनाएँ"))
+                    Text(
+                        if (selectedType == AiNoteType.MIND_MAP) {
+                            tr(language, "Generate Visual Mind Map", "विज़ुअल माइंड मैप बनाएँ")
+                        } else {
+                            tr(language, "Generate with Gemini AI", "Gemini AI से बनाएँ")
+                        }
+                    )
                 }
             }
+        }
+
+        if (savedMindMaps.isNotEmpty()) {
+            val activeMap = latestMindMap ?: savedMindMaps.first()
+            Text(
+                text = tr(language, "Saved Visual Mind Maps (${savedMindMaps.size})", "सहेजे गए माइंड मैप (${savedMindMaps.size})"),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+            )
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                savedMindMaps.forEach { map ->
+                    FilterChip(
+                        selected = map.id == activeMap.id,
+                        onClick = { onSelectMindMap(map) },
+                        label = { Text(map.centralTopic.take(20)) },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    )
+                }
+            }
+            MindMapViewer(
+                mindMap = activeMap,
+                language = language,
+                onDelete = { onDeleteMindMap(activeMap.id) }
+            )
         }
 
         if (savedNotes.isNotEmpty()) {
@@ -218,11 +292,31 @@ fun AiNotesMakerPanel(
                                 }
                             }
                         } else {
-                            Text(
+                            FormattedAiText(
                                 text = note.content,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface
+                                baseColor = MaterialTheme.colorScheme.onSurface,
+                                accentColor = BrandPurple
                             )
+                        }
+
+                        if (note.flashcards.isEmpty()) {
+                            val isBusy = busyFlashcardsNoteId == note.id
+                            OutlinedButton(
+                                onClick = { onGenerateFlashcardsFromNote(note.id) },
+                                enabled = isOnline && busyFlashcardsNoteId == null,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("make_flashcards_btn_${note.id}")
+                            ) {
+                                if (isBusy) {
+                                    CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(tr(language, "Creating Flashcards…", "फ़्लैशकार्ड बन रहे हैं…"))
+                                } else {
+                                    Icon(Icons.Rounded.Style, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(tr(language, "Generate Flashcards from Note", "इस नोट से फ़्लैशकार्ड बनाएँ"))
+                                }
+                            }
                         }
 
                         Row(
